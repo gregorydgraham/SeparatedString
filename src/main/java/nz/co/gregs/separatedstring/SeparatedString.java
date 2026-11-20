@@ -675,6 +675,28 @@ public class SeparatedString {
   }
 
   /**
+   * Adds all values in the collection to the values within this SeparatedString.
+   *
+   * <p>
+   * A method for processing String/String mappings in particular as they will happen frequently. Due to Java's type-erasure it can't be called "addAll()".
+   * </p>
+   *
+   * <p>
+   * In particular, this method makes it easier to handle the disparity between the String/Object mapping used by Encoder and the String/String mapping produced
+   * by Decoder.
+   * </p>
+   *
+   * @param set a collection of String/String mappings
+   * @return this SeparatedString
+   */
+  public SeparatedString addAll(Set<?> set) {
+    for (Object entry : set) {
+      add(this.format(entry));
+    }
+    return this;
+  }
+
+  /**
    * Adds all map entries to the values within this SeparatedString.
    *
    * @param c a map of objects

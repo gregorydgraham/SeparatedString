@@ -33,6 +33,7 @@ package nz.co.gregs.separatedstring;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -87,6 +88,11 @@ public class Encoder {
 
   public Encoder addAll(List<Object> c) {
     separatedString.addAll(c);
+    return this;
+  }
+
+  public Encoder addAll(Set<?> set) {
+    separatedString.addAll(set);
     return this;
   }
 

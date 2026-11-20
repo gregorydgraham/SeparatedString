@@ -35,8 +35,10 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -194,6 +196,39 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("blart~blort   ~    blurt  "));
     encoder.addAll(List.of("blert   ", "blirt", "  end  of list"));
     assertThat(encoder.encode(), is("blart~blort   ~    blurt  ~blert   ~blirt~  end  of list"));
+  }
+
+  @Test
+  public void testAddAllSet() {
+    final String stringSeparator = "~";
+    Encoder encoder = Builder.start().separatedBy(stringSeparator).encoder();
+    SeparatedString separatedString = encoder.getSeparatedString();
+    assertThat(separatedString.getSeparator(), is(stringSeparator));
+    
+    final Set<String> set1 = Set.of("blart", "blort   ", "    blurt  ");
+    encoder.addAll(set1);
+    
+    /* Testing is more complicated than with lists or arrays
+       because Set re-orders the elements as it likes and we
+       need to keep the ordering from the set to get the 
+       correct encoding.
+    */
+    StringBuilder str = new StringBuilder();
+    String separator = "";
+    for (Iterator<String> iterator1 = set1.iterator(); iterator1.hasNext();) {
+        String next = iterator1.next();
+        str.append(separator).append(next);
+        separator=stringSeparator;
+    }
+    assertThat(encoder.encode(), is(str.toString()));
+    
+    final Set<String> set2 = Set.of("blert   ", "blirt", "  end  of list");
+    encoder.addAll(set2);
+    for (String next : set2) {
+          str.append(separator).append(next);
+          separator=stringSeparator;
+    }
+    assertThat(encoder.encode(), is(str.toString()));
   }
 
   @Test
