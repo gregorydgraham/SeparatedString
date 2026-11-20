@@ -91,7 +91,7 @@ public class Encoder {
     return this;
   }
 
-  public Encoder addAll(Set<?> set) {
+  public Encoder addAll(Collection<?> set) {
     separatedString.addAll(set);
     return this;
   }

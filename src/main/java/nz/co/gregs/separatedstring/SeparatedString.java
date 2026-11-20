@@ -689,7 +689,7 @@ public class SeparatedString {
    * @param set a collection of String/String mappings
    * @return this SeparatedString
    */
-  public SeparatedString addAll(Set<?> set) {
+  public SeparatedString addAll(Collection<?> set) {
     for (Object entry : set) {
       add(this.format(entry));
     }
