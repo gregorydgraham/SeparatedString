@@ -50,9 +50,16 @@ import org.junit.Test;
  */
 public class EncoderTest {
 
+  /**
+   * Default constructor
+   *
+   */
   public EncoderTest() {
   }
 
+  /**
+   * Check default values.
+   */
   @Test
   public void testEncoder() {
     Builder builder = Builder.go();
@@ -105,6 +112,9 @@ public class EncoderTest {
     assertThat(separatedString.isUniqueValuesOnly(), is(false));
   }
 
+  /**
+   * Test creating a Encoder from an existing SeparatedString.
+   */
   @Test
   public void testCreateEncoder() {
     final Encoder encoder = Builder.go().encoder();
@@ -112,6 +122,10 @@ public class EncoderTest {
     assertThat(otherEncoder, notNullValue(Encoder.class));
   }
 
+  /**
+   * Check that a decoder can be created.
+   * 
+   */
   @Test
   public void testCreateDecoder() {
     Builder builder = Builder.start();
@@ -121,6 +135,10 @@ public class EncoderTest {
     assertThat(decoder, notNullValue(Decoder.class));
   }
 
+  /**
+   * Check that a builder can be created.
+   * 
+   */
   @Test
   public void testCreateBuilder() {
     Encoder encoder = Builder.start().encoder();
@@ -129,6 +147,10 @@ public class EncoderTest {
     assertThat(otherBuilder, notNullValue(Builder.class));
   }
 
+  /**
+   * Test inserting values at an index.
+   * 
+   */
   @Test
   public void testAddAllIntList() {
     Encoder encoder = Builder.start().separatedBy(",").withBlanksTrimmed().encoder();
@@ -140,6 +162,10 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("blart,blert,blirt,middle  of list,blort,blurt"));
   }
 
+  /**
+   * Check that trim blanks will remove leading and trailing spaces.
+   * 
+   */
   @Test
   public void testEncodeStringArray() {
     Encoder encoder = Builder.start().separatedBy(",").withBlanksTrimmed().encoder();
@@ -149,6 +175,10 @@ public class EncoderTest {
     assertThat(encoder.encode("blert   ", "blirt", "  end  of list"), is("blert,blirt,end  of list"));
   }
 
+  /**
+   * Check that a list can be encoded.
+   * 
+   */
   @Test
   public void testEncodeList() {
     Encoder encoder = Builder.start().separatedBy(",").withBlanksTrimmed().encoder();
@@ -158,6 +188,10 @@ public class EncoderTest {
     assertThat(encoder.encode(List.of("blert   ", "blirt", "  end  of list")), is("blert,blirt,end  of list"));
   }
 
+  /**
+   * Check that key/value strings can be added individually.
+   * 
+   */
   @Test
   public void testAddStringString() {
     Encoder encoder = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").encoder();
@@ -178,6 +212,10 @@ public class EncoderTest {
 
   }
 
+  /**
+   * Check that encoding can have a default.
+   * 
+   */
   @Test
   public void testEncodeOr() {
     Encoder encoder = Builder.start().withKeyValueSeparator("=").encoder();
@@ -204,28 +242,28 @@ public class EncoderTest {
     Encoder encoder = Builder.start().separatedBy(stringSeparator).encoder();
     SeparatedString separatedString = encoder.getSeparatedString();
     assertThat(separatedString.getSeparator(), is(stringSeparator));
-    
+
     final Set<String> set1 = Set.of("blart", "blort   ", "    blurt  ");
     encoder.addAll(set1);
-    
+
     /* Testing is more complicated than with lists or arrays
        because Set re-orders the elements as it likes and we
        need to keep the ordering from the set to get the 
        correct encoding.
-    */
+     */
     StringBuilder str = new StringBuilder();
     String separator = "";
     for (String next : set1) {
       str.append(separator).append(next);
-      separator=stringSeparator;
+      separator = stringSeparator;
     }
     assertThat(encoder.encode(), is(str.toString()));
-    
+
     final Set<String> set2 = Set.of("blert   ", "blirt", "  end  of list");
     encoder.addAll(set2);
     for (String next : set2) {
-          str.append(separator).append(next);
-          separator=stringSeparator;
+      str.append(separator).append(next);
+      separator = stringSeparator;
     }
     assertThat(encoder.encode(), is(str.toString()));
   }
@@ -611,7 +649,7 @@ public class EncoderTest {
     SeparatedString separatedString = encoder.getSeparatedString();
     assertThat(separatedString.getPrefix(), is("<ul>\n"));
     String describe = encoder.describe();
-    assertThat(describe, is(startsWith( "[strings:=\\[\\], formatters:={}, separator:=\n, prefix:=<ul>\n, suffix:=\n</ul>\n, wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=")));
+    assertThat(describe, is(startsWith("[strings:=\\[\\], formatters:={}, separator:=\n, prefix:=<ul>\n, suffix:=\n</ul>\n, wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=")));
   }
 
   @Test
