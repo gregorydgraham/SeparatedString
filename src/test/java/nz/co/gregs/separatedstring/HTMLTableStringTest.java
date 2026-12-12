@@ -125,10 +125,8 @@ public class HTMLTableStringTest {
     assertThat(table.isNotEmpty(), is(true));
     table.addLine("Alice",null,"Cindy","Dorothy");
     assertThat(table.isNotEmpty(), is(true));
-    System.out.println(table.encode());
     table.removeAll("1","2","3","4","5");
     assertThat(table.isNotEmpty(), is(true));
-    System.out.println(table.encode());
     table.removeAll("Alice","","Cindy","Dorothy");
     assertThat(table.isNotEmpty(), is(false));
   }
@@ -141,10 +139,8 @@ public class HTMLTableStringTest {
     assertThat(table.isNotEmpty(), is(true));
     table.addLine("Alice",null,"Cindy","Dorothy");
     assertThat(table.isNotEmpty(), is(true));
-    System.out.println(table.encode());
     table.removeAll(List.of("1","2","3","4","5"));
     assertThat(table.isNotEmpty(), is(true));
-    System.out.println(table.encode());
     table.removeAll(List.of("Alice","","Cindy","Dorothy"));
     assertThat(table.isNotEmpty(), is(false));
   }
