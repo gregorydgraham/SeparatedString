@@ -51,34 +51,82 @@ public class Decoder {
     separatedString = sep;
   }
 
+  /**
+   * Default creator.
+   *
+   * <p>
+   * Creates a builder with the default options.</p>
+   *
+   * @return
+   */
   public Builder builder() {
     return new Builder(SeparatedString.copy(separatedString));
   }
 
+  /**
+   * Create an encoder that will work with this decoder.
+   * 
+   * @return 
+   */
   public Encoder encoder() {
     return new Encoder(SeparatedString.copy(separatedString));
   }
 
+  /**
+   * Using this decoder, separate the supplied string into its constituent parts.
+   *
+   * @param str
+   * @return the values encoded in the value
+   */
   public List<String> decode(String str) {
     return separatedString.decode(str);
   }
 
+  /**
+   * Using this decoder, separate the supplied string into its constituent parts.
+   *
+   * @param input 
+   * @return the values encoded in the value as a List
+   */
   public List<String> decodeToList(String input) {
     return separatedString.parseToList(input);
   }
 
+  /**
+   * Using this decoder, separate the supplied string into its constituent parts grouped by lines.
+   *
+   * @param input 
+   * @return the values encoded in the value as a List of lines of values
+   */
   public List<List<String>> decodeToLines(String input) {
     return separatedString.parseToLines(input);
   }
 
+  /**
+   * Using this decoder, separate the supplied string into its constituent parts.
+   *
+   * @param input 
+   * @return the values encoded in the value as an Array
+   */
   public String[] decodeToArray(String input) {
     return separatedString.parseToArray(input);
   }
 
+  /**
+   * Using this decoder, separate the supplied string into its constituent parts.
+   *
+   * @param input 
+   * @return the values encoded in the value as a Map
+   */
   public Map<String, String> decodeToMap(String input) {
     return separatedString.parseToMap(input);
   }
 
+  /**
+   * Returns the SeparatedString encapsulated within this object.
+   * 
+   * @return SeparatedString
+   */
   protected SeparatedString getSeparatedString() {
     return separatedString;
   }
