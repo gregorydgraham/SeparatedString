@@ -45,7 +45,8 @@ public class Encoder {
 
   /**
    * Create an Encoder from an existing SpeparatedString.
-   * @param sep 
+   *
+   * @param sep
    */
   protected Encoder(SeparatedString sep) {
     separatedString = sep;
@@ -64,15 +65,15 @@ public class Encoder {
   }
 
   public String encodeOr(String valueIfEmpty) {
-    return separatedString.isEmpty()?valueIfEmpty:separatedString.encode();
+    return separatedString.isEmpty() ? valueIfEmpty : separatedString.encode();
   }
 
   @Override
   public String toString() {
     return separatedString.encode();
   }
-  
-  public String describe(){
+
+  public String describe() {
     return separatedString.describe();
   }
 
@@ -168,10 +169,11 @@ public class Encoder {
    * Inserts the specified elements into the list of known values.
    *
    * <p>
-   * <code>containing(Object...)</code> is a synonym for {@link #addAll(java.lang.String...) } that allows any object class to be added. It would be preferable
-   * to have an <code>addAll(Object...)</code> but that would mask the {@link #addAll(java.lang.String...) } method and make the API more difficult to
-   * understand. Arguably this method is also difficult to understand but I've judged it more important to have obvious access to String addition than the more
-   * obtuse options for random objects.</p>
+   * <code>containing(Object...)</code> is a synonym for {@link #addAll(java.lang.String...) } that allows any object
+   * class to be added. It would be preferable to have an <code>addAll(Object...)</code> but that would mask the {@link #addAll(java.lang.String...)
+   * } method and make the API more difficult to understand. Arguably this method is also difficult to understand but
+   * I've judged it more important to have obvious access to String addition than the more obtuse options for random
+   * objects.</p>
    *
    *
    * @param strings elements to be inserted
@@ -183,22 +185,50 @@ public class Encoder {
     return this;
   }
 
+  /**
+   * Check whether this Encoder contains values.
+   *
+   * @return true if there are values in the encoder.
+   */
   public boolean isNotEmpty() {
     return separatedString.isNotEmpty();
   }
 
+  /**
+   * Check whether this Encoder does NOT contain values.
+   *
+   * @return true if there are NO values in the encoder.
+   */
   public boolean isEmpty() {
     return separatedString.isEmpty();
   }
 
+  /**
+   * Clear the Encoder of the values provided.
+   *
+   * @param c items to remove
+   * @return this Encoder.
+   */
   public SeparatedString removeAll(String... c) {
     return separatedString.removeAll(c);
   }
 
+  /**
+   * Clear the Encoder of the values provided.
+   *
+   * @param baddies items to remove
+   * @return this Encoder.
+   */
   public SeparatedString removeAll(List<Object> baddies) {
     return separatedString.removeAll(baddies);
   }
 
+  /**
+   * Clear the Encoder of the values provided.
+   *
+   * @param c items to remove
+   * @return this Encoder.
+   */
   public SeparatedString removeAll(Map<String, Object> c) {
     return separatedString.removeAll(c);
   }
@@ -216,6 +246,11 @@ public class Encoder {
     return separatedString.remove(index);
   }
 
+  /**
+   * Return the SeparatedString wrapped by this Encoder.
+   *
+   * @return the SeparatedString.
+   */
   protected SeparatedString getSeparatedString() {
     return separatedString;
   }
