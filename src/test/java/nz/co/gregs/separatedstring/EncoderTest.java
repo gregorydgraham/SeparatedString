@@ -216,10 +216,9 @@ public class EncoderTest {
     */
     StringBuilder str = new StringBuilder();
     String separator = "";
-    for (Iterator<String> iterator1 = set1.iterator(); iterator1.hasNext();) {
-        String next = iterator1.next();
-        str.append(separator).append(next);
-        separator=stringSeparator;
+    for (String next : set1) {
+      str.append(separator).append(next);
+      separator=stringSeparator;
     }
     assertThat(encoder.encode(), is(str.toString()));
     
