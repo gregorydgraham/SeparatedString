@@ -43,6 +43,7 @@ import org.junit.Test;
  * Check the Creative Commons website for any details, legalese, and updates.
  */
 /**
+ * Test that HTMLTableString produces something useful.
  *
  * @author gregorygraham
  */
@@ -50,31 +51,31 @@ public class HTMLTableStringTest {
 
   public HTMLTableStringTest() {
   }
-  
+
   @Test
-  public void testSimpleTable(){
+  public void testSimpleTable() {
     HTMLTableString table = new HTMLTableString();
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     String encode = table.encode();
     assertThat(encode, is("<table>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n</table>\n"));
   }
-  
+
   @Test
-  public void testBlankRowTable(){
+  public void testBlankRowTable() {
     HTMLTableString table = new HTMLTableString();
     table.addLine();
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     String encode = table.encode();
     assertThat(encode, is("<table>\n<tr></tr>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n</table>\n"));
   }
-  
+
   @Test
-  public void testNullValue(){
+  public void testNullValue() {
     HTMLTableString table = new HTMLTableString();
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     String encode = table.encode();
     assertThat(encode, is("<table>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n</table>\n"));
-    table.addLine("Alice",null,"Cindy","Dorothy");
+    table.addLine("Alice", null, "Cindy", "Dorothy");
     assertThat(table.getRetainNulls(), is(false));
     assertThat(table.getNullRepresentation(), is("null"));
 
@@ -92,77 +93,77 @@ public class HTMLTableStringTest {
     encode = table.encode();
     assertThat(encode, is("<table>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n<tr><td>Alice</td><td></td><td>Cindy</td><td>Dorothy</td></tr>\n</table>\n"));
   }
-  
+
   @Test
-  public void testIsEmpty(){
+  public void testIsEmpty() {
     HTMLTableString table = new HTMLTableString();
     assertThat(table.isEmpty(), is(true));
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     assertThat(table.isEmpty(), is(false));
-    table.addLine("Alice",null,"Cindy","Dorothy");
+    table.addLine("Alice", null, "Cindy", "Dorothy");
     assertThat(table.isEmpty(), is(false));
     table.withNullsAs("[NULL]");
     assertThat(table.isEmpty(), is(false));
   }
-  
+
   @Test
-  public void testIsNotEmpty(){
+  public void testIsNotEmpty() {
     HTMLTableString table = new HTMLTableString();
     assertThat(table.isNotEmpty(), is(false));
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     assertThat(table.isNotEmpty(), is(true));
-    table.addLine("Alice",null,"Cindy","Dorothy");
+    table.addLine("Alice", null, "Cindy", "Dorothy");
     assertThat(table.isNotEmpty(), is(true));
     table.withNullsAs("[NULL]");
     assertThat(table.isNotEmpty(), is(true));
   }
-  
+
   @Test
-  public void testRemoveAllStringArray(){
+  public void testRemoveAllStringArray() {
     HTMLTableString table = new HTMLTableString();
     assertThat(table.isNotEmpty(), is(false));
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     assertThat(table.isNotEmpty(), is(true));
-    table.addLine("Alice",null,"Cindy","Dorothy");
+    table.addLine("Alice", null, "Cindy", "Dorothy");
     assertThat(table.isNotEmpty(), is(true));
-    table.removeAll("1","2","3","4","5");
+    table.removeAll("1", "2", "3", "4", "5");
     assertThat(table.isNotEmpty(), is(true));
-    table.removeAll("Alice","","Cindy","Dorothy");
+    table.removeAll("Alice", "", "Cindy", "Dorothy");
     assertThat(table.isNotEmpty(), is(false));
   }
-  
+
   @Test
-  public void testRemoveAllList(){
+  public void testRemoveAllList() {
     HTMLTableString table = new HTMLTableString();
     assertThat(table.isNotEmpty(), is(false));
-    table.addLine("1",2,3,4);
+    table.addLine("1", 2, 3, 4);
     assertThat(table.isNotEmpty(), is(true));
-    table.addLine("Alice",null,"Cindy","Dorothy");
+    table.addLine("Alice", null, "Cindy", "Dorothy");
     assertThat(table.isNotEmpty(), is(true));
-    table.removeAll(List.of("1","2","3","4","5"));
+    table.removeAll(List.of("1", "2", "3", "4", "5"));
     assertThat(table.isNotEmpty(), is(true));
-    table.removeAll(List.of("Alice","","Cindy","Dorothy"));
+    table.removeAll(List.of("Alice", "", "Cindy", "Dorothy"));
     assertThat(table.isNotEmpty(), is(false));
   }
-  
+
   @Test
-  public void testFormatting(){
+  public void testFormatting() {
     String ukFormat = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.FULL, FormatStyle.MEDIUM, Chronology.ofLocale(Locale.UK), Locale.UK);
     DateTimeFormatter formatDates = DateTimeFormatter.ofPattern(ukFormat).withZone(ZoneId.systemDefault());
     Instant instant = Instant.parse("2020-02-15T18:35:24.00Z");
-    
+
     HTMLTableString table = new HTMLTableString();
-    table.setFormatFor(Instant.class, (date)->formatDates.format(date));
-    table.addLine(instant,5,6,7);
+    table.setFormatFor(Instant.class, (date) -> formatDates.format(date));
+    table.addLine(instant, 5, 6, 7);
     String encode = table.encode();
-    assertThat(encode, is("<table>\n<tr><td>"+formatDates.format(instant)+"</td><td>5</td><td>6</td><td>7</td></tr>\n</table>\n"));
+    assertThat(encode, is("<table>\n<tr><td>" + formatDates.format(instant) + "</td><td>5</td><td>6</td><td>7</td></tr>\n</table>\n"));
   }
-  
+
   @Test
-  public void testParseToLines(){
+  public void testParseToLines() {
     HTMLTableString table = new HTMLTableString();
-    final Object[] values1 = {"1",2,3,4};
-    final String[] values2 = {"Alice",null,"Cindy","Dorothy"};
+    final Object[] values1 = {"1", 2, 3, 4};
+    final String[] values2 = {"Alice", null, "Cindy", "Dorothy"};
     Object[][] values = {values1, values2};
     table.addLine(values1);
     table.addLine(values2);
@@ -174,11 +175,11 @@ public class HTMLTableStringTest {
       Object[] value = values[i];
       List<String> line = lines.get(i);
       for (int j = 0; j < value.length; j++) {
-        String val = (value[j]==null?"NULL":value[j].toString());
+        String val = (value[j] == null ? "NULL" : value[j].toString());
         String str = line.get(j);
-        assertThat(str, anyOf(is(val),is(table.getNullRepresentation())));
+        assertThat(str, anyOf(is(val), is(table.getNullRepresentation())));
       }
     }
-    
+
   }
 }

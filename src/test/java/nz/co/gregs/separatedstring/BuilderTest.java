@@ -39,14 +39,21 @@ import static org.hamcrest.Matchers.*;
 import org.junit.Test;
 
 /**
+ * Ensure that the builder sets the right parameters.
  *
  * @author gregorygraham
  */
 public class BuilderTest {
 
+  /**
+   * default constructor.
+   */
   public BuilderTest() {
   }
 
+  /**
+   * Test the default values of Builder.
+   */
   @Test
   public void testBuilder() {
     Builder builder = Builder.start();
@@ -75,6 +82,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isUniqueValuesOnly(), is(false));
   }
 
+  /**
+   * Check that an Encoder can be created.
+   */
   @Test
   public void testCreateEncoder() {
     Builder builder = Builder.start();
@@ -83,6 +93,10 @@ public class BuilderTest {
     MatcherAssert.assertThat(encoder, notNullValue(Encoder.class));
   }
 
+  /**
+   * Check that a Decoder can be created.
+   *
+   */
   @Test
   public void testCreateDecoder() {
     Builder builder = Builder.start();
@@ -91,6 +105,10 @@ public class BuilderTest {
     MatcherAssert.assertThat(decoder, notNullValue(Decoder.class));
   }
 
+  /**
+   * Check that a Builder an be created from a SeparatedString
+   *
+   */
   @Test
   public void testCreateBuilder() {
     Builder builder = Builder.start();
@@ -99,6 +117,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(otherBuilder, notNullValue(Builder.class));
   }
 
+  /**
+   * Check that the withTrimmedBlanks method works
+   */
   @Test
   public void testTrimBlanks() {
     Builder builder = Builder.start();
@@ -107,6 +128,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isTrimBlanks(), is(true));
   }
 
+  /**
+   * Check that the {@link Builder#withOnlyUniqueValues() } method works
+   */
   @Test
   public void testWithOnlyUniqueValues() {
     Builder builder = Builder.start();
@@ -115,6 +139,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isUniqueValuesOnly(), is(true));
   }
 
+  /**
+   * Check that the {@link Builder#separatedBy(java.lang.String) } method works
+   */
   @Test
   public void testSeparator() {
     Builder builder = Builder.start();
@@ -123,6 +150,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withEscapeChar(java.lang.String) } method works
+   */
   @Test
   public void testWithEscapeChar() {
     Builder builder = Builder.start();
@@ -131,6 +161,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withKeyValueSeparator(java.lang.String) } method works
+   */
   @Test
   public void testKeyValueSeparator() {
     Builder builder = Builder.start();
@@ -139,6 +172,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getKeyValueSeparator(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#setFormatFor(java.lang.Class, java.util.function.Function) } method works
+   */
   @Test
   public void testSetFormatFor() {
     DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH24:mm:ss").withZone(ZoneOffset.UTC);
@@ -149,6 +185,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getFormatterFor(Instant.now()), is(formatter));
   }
 
+  /**
+   * Check that the {@link Builder#withNullsAs(java.lang.String) } method works
+   */
   @Test
   public void testWithNullAs() {
     Builder builder = Builder.start();
@@ -157,6 +196,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getNullRepresentation(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withNoLoop() } method works
+   */
   @Test
   public void testWithNoLoop() {
     Builder builder = Builder.start();
@@ -174,6 +216,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(false));
   }
 
+  /**
+   * Check that the {@link Builder#withOpenLoop() } method works
+   */
   @Test
   public void testWithOpenLoop() {
     Builder builder = Builder.start();
@@ -184,6 +229,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(false));
   }
 
+  /**
+   * Check that the {@link Builder#withClosedLoop() } method works
+   */
   @Test
   public void testWithClosedLoop() {
     Builder builder = Builder.go();
@@ -194,6 +242,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(true));
   }
 
+  /**
+   * Check that the {@link Builder#withEachTermPrecededAndFollowedWith(java.lang.String) } method works
+   */
   @Test
   public void testWithEachTermPrecededAndFollowedWith() {
     Builder builder = Builder.start();
@@ -203,6 +254,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withEachTermWrappedWith(java.lang.String, java.lang.String) } method works
+   */
   @Test
   public void testWithEachTermWrappedWith() {
     Builder builder = Builder.start();
@@ -212,6 +266,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
   }
 
+  /**
+   * Check that the {@link Builder#withThisBeforeEachTerm(java.lang.String) } method works
+   */
   @Test
   public void testWithThisBeforeEachTerm() {
     Builder builder = Builder.start();
@@ -220,6 +277,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withThisAfterEachTerm(java.lang.String) } method works
+   */
   @Test
   public void testWithThisAfterEachTerm() {
     Builder builder = Builder.start();
@@ -228,6 +288,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withPrefix(java.lang.String) } method works
+   */
   @Test
   public void testWithPrefix() {
     Builder builder = Builder.start();
@@ -236,6 +299,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getPrefix(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withSuffix(java.lang.String) } method works
+   */
   @Test
   public void testWithSuffix() {
     Builder builder = Builder.start();
@@ -244,6 +310,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSuffix(), is("!"));
   }
 
+  /**
+   * Check that the {@link Builder#withNullsRetained(boolean) } method works
+   */
   @Test
   public void testWithNullsRetained() {
     Builder builder = Builder.start();
@@ -252,6 +321,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.isRetainingNulls(), is(true));
   }
 
+  /**
+   * Check that the {@link Builder#withEmptyStringAs(java.lang.String) } method works
+   */
   @Test
   public void testWithEmptyStringAs() {
     Builder builder = Builder.start();
@@ -260,6 +332,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEmptyValue(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withLineEndSequence(java.lang.String) } method works
+   */
   @Test
   public void testWithLineEndSequence() {
     Builder builder = Builder.start();
@@ -268,6 +343,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getLineEnd(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#withLineStartSequence(java.lang.String) } method works
+   */
   @Test
   public void testWithLineStartSequence() {
     Builder builder = Builder.start();
@@ -276,6 +354,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getLineStart(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#csv() } format is correct
+   */
   @Test
   public void testCSV() {
     Builder csv = Builder.csv();
@@ -287,6 +368,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getKeyValueSeparator(), is("="));
   }
 
+  /**
+   * Check that the {@link Builder#tsv() } format is correct.
+   */
   @Test
   public void testTSV() {
     Builder tsv = Builder.tsv();
@@ -299,6 +383,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getKeyValueSeparator(), is("="));
   }
 
+  /**
+   * Check that the {@link Builder#htmlOrderedList() } format is correct.
+   */
   @Test
   public void testHtmlOrderedList() {
     Builder tsv = Builder.htmlOrderedList();
@@ -311,6 +398,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSuffix(), is("\n</ol>\n"));
   }
 
+  /**
+   * Check that the {@link Builder#htmlUnorderedList() } format is correct.
+   */
   @Test
   public void testHtmlUnorderedList() {
     Builder tsv = Builder.htmlUnorderedList();
@@ -323,6 +413,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSuffix(), is("\n</ul>\n"));
   }
 
+  /**
+   * Check that the {@link Builder#startsWith(java.lang.String) } method works.
+   */
   @Test
   public void testStartsWith() {
     Builder builder = Builder.go().startsWith("~");
@@ -330,6 +423,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getPrefix(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#forSeparator(java.lang.String) } method works.
+   */
   @Test
   public void testForSeparator() {
     Builder builder = Builder.forSeparator("~");
@@ -337,6 +433,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is("~"));
   }
 
+  /**
+   * Check that the {@link Builder#bySpaces() } method works.
+   */
   @Test
   public void testBySpaces() {
     Builder builder = Builder.bySpaces();
@@ -344,6 +443,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is(" "));
   }
 
+  /**
+   * Check that the {@link Builder#byCommas() } method works
+   */
   @Test
   public void testByCommas() {
     Builder builder = Builder.byCommas();
@@ -351,6 +453,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is(","));
   }
 
+  /**
+   * Check that the {@link Builder#byCommaSpace() } method works.
+   */
   @Test
   public void testByCommaSpace() {
     Builder builder = Builder.byCommaSpace();
@@ -358,6 +463,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is(", "));
   }
 
+  /**
+   * Check that the {@link Builder#byCommasWithQuotedTermsAndBackslashEscape() } method works.
+   */
   @Test
   public void testByCommasWithQuotedTermsAndBackslashEscape() {
     Builder builder = Builder.byCommasWithQuotedTermsAndBackslashEscape();
@@ -368,6 +476,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is("\\"));
   }
 
+  /**
+   * Check that the {@link Builder#byCommasWithQuotedTermsAndDoubleBackslashEscape() } method works.
+   */
   @Test
   public void testByCommasWithQuotedTermsAndDoubleBackslashEscape() {
     Builder builder = Builder.byCommasWithQuotedTermsAndDoubleBackslashEscape();
@@ -378,6 +489,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is("\\\\"));
   }
 
+  /**
+   * Check that the {@link Builder#byTabs() } format works.
+   */
   @Test
   public void testByTabs() {
     Builder builder = Builder.byTabs();
@@ -388,6 +502,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
   }
 
+  /**
+   * Check that the {@link Builder#byLines() } format is correct.
+   */
   @Test
   public void testByLines() {
     Builder builder = Builder.byLines();
@@ -398,6 +515,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
   }
 
+  /**
+   * Check that the {@link Builder#spaceSeparated() } format is correct.
+   */
   @Test
   public void testSpaceSeparated() {
     Builder builder = Builder.spaceSeparated();
@@ -408,6 +528,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
   }
 
+  /**
+   * Check that the {@link Builder#commaSeparated() } format is correct.
+   */
   @Test
   public void testCommaSeparated() {
     Builder builder = Builder.commaSeparated();
@@ -418,6 +541,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
   }
 
+  /**
+   * Check that the {@link Builder#tabSeparated() } format is correct.
+   */
   @Test
   public void testTabSeparated() {
     Builder builder = Builder.tabSeparated();
@@ -428,6 +554,9 @@ public class BuilderTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
   }
 
+  /**
+   * Check that the {@link Builder#lineSeparated() } format is correct.
+   */
   @Test
   public void testLineSeparated() {
     Builder builder = Builder.lineSeparated();

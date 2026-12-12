@@ -39,7 +39,8 @@ import static org.hamcrest.Matchers.*;
 import org.junit.Test;
 
 /**
- *
+ * Test decoder methods.
+ * 
  * @author Gregory Graham
  */
 public class DecoderTest {

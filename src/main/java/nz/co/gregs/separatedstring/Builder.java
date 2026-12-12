@@ -83,10 +83,19 @@ public class Builder {
     return new Builder();
   }
 
+  /**
+   * default constructor.
+   *
+   */
   protected Builder() {
     this.separatedString = new SeparatedString();
   }
 
+  /**
+   * create a builder from an existing SeparatedString.
+   * 
+   * @param separatedString 
+   */
   protected Builder(SeparatedString separatedString) {
     this.separatedString = separatedString;
   }
@@ -644,6 +653,11 @@ public class Builder {
     return byLines();
   }
 
+  /**
+   * Returns the encapsulated SeparatedString.
+   *
+   * @return
+   */
   protected SeparatedString getSeparatedString() {
     return separatedString;
   }

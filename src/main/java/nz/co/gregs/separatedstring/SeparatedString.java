@@ -1486,7 +1486,7 @@ public class SeparatedString {
   }
 
   /**
-   *
+   * Returns the list of substitutions that have been defined.
    *
    * @return the list of replacement sequences
    */
@@ -1535,6 +1535,8 @@ public class SeparatedString {
   }
 
   /**
+   * Tests whether this encoder restricts values to only being processed once per value.
+   * 
    * @return the uniqueValuesOnly
    */
   protected boolean isUniqueValuesOnly() {

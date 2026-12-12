@@ -39,6 +39,7 @@ import static org.hamcrest.Matchers.*;
 import org.junit.Test;
 
 /**
+ * SeparatedString tests
  *
  * @author gregorygraham
  */

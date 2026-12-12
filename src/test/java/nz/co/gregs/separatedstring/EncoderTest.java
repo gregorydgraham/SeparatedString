@@ -45,6 +45,7 @@ import static org.hamcrest.Matchers.*;
 import org.junit.Test;
 
 /**
+ * Test encoder methods.
  *
  * @author Gregory Graham
  */

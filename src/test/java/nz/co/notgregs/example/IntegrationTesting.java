@@ -39,6 +39,7 @@ import static org.hamcrest.Matchers.is;
 import org.junit.Test;
 
 /**
+ * Integration testing.
  *
  * @author gregorygraham
  */

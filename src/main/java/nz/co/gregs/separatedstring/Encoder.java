@@ -33,7 +33,6 @@ package nz.co.gregs.separatedstring;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -44,6 +43,10 @@ public class Encoder {
 
   private final SeparatedString separatedString;
 
+  /**
+   * Create an Encoder from an existing SpeparatedString.
+   * @param sep 
+   */
   protected Encoder(SeparatedString sep) {
     separatedString = sep;
   }

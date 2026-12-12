@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
+ * The class used to interpret a string encode with {@link SeparatedString#encode() }
  *
  * @author gregorygraham
  */
@@ -41,6 +42,11 @@ public class Decoder {
 
   private final SeparatedString separatedString;
 
+  /**
+   * Create a Decoder from an existing SeparatedString.
+   *
+   * @param sep
+   */
   protected Decoder(SeparatedString sep) {
     separatedString = sep;
   }
