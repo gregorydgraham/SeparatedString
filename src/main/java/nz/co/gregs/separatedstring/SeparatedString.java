@@ -354,8 +354,15 @@ public class SeparatedString {
         } else {
           // now get the formatted value
           String entryString = formatStringEntry(entry);
-          if (trimBlanks && entryString.isEmpty()) {
-            // if it's empty and we're trimming blanks we don't need to handle the value any further
+          if (entryString.isEmpty()) {
+            if(trimBlanks){
+              // if it's empty and we're trimming blanks we don't need to handle the value any further
+              break;
+            }
+            if(!this.useWhenEmpty.isEmpty()){
+              entryString = useWhenEmpty;
+            }
+            // if it's empty and we're not trimming blanks or substituting empties, just treat "" like a normal value
           }
           if (isUniqueValuesOnly() && previousElements.contains(entryString)) {
             // this has already occurred so skip to the next loop
