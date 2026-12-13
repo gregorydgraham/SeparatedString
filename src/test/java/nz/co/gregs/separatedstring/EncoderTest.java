@@ -124,7 +124,7 @@ public class EncoderTest {
 
   /**
    * Check that a decoder can be created.
-   * 
+   *
    */
   @Test
   public void testCreateDecoder() {
@@ -137,7 +137,7 @@ public class EncoderTest {
 
   /**
    * Check that a builder can be created.
-   * 
+   *
    */
   @Test
   public void testCreateBuilder() {
@@ -149,7 +149,7 @@ public class EncoderTest {
 
   /**
    * Test inserting values at an index.
-   * 
+   *
    */
   @Test
   public void testAddAllIntList() {
@@ -164,7 +164,7 @@ public class EncoderTest {
 
   /**
    * Check that trim blanks will remove leading and trailing spaces.
-   * 
+   *
    */
   @Test
   public void testEncodeStringArray() {
@@ -177,7 +177,7 @@ public class EncoderTest {
 
   /**
    * Check that a list can be encoded.
-   * 
+   *
    */
   @Test
   public void testEncodeList() {
@@ -190,7 +190,7 @@ public class EncoderTest {
 
   /**
    * Check that key/value strings can be added individually.
-   * 
+   *
    */
   @Test
   public void testAddStringString() {
@@ -214,7 +214,7 @@ public class EncoderTest {
 
   /**
    * Check that encoding can have a default.
-   * 
+   *
    */
   @Test
   public void testEncodeOr() {
@@ -225,6 +225,10 @@ public class EncoderTest {
     assertThat(encoder.encodeOr("this is empty"), is("a=1 b=2"));
   }
 
+  /**
+   * Check that all of a list can be added.
+   *
+   */
   @Test
   public void testAddAll() {
     Encoder encoder = Builder.start().separatedBy("~").encoder();
@@ -236,6 +240,10 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("blart~blort   ~    blurt  ~blert   ~blirt~  end  of list"));
   }
 
+  /**
+   * Check that all of a set can be added.
+   *
+   */
   @Test
   public void testAddAllSet() {
     final String stringSeparator = "~";
@@ -268,6 +276,10 @@ public class EncoderTest {
     assertThat(encoder.encode(), is(str.toString()));
   }
 
+  /**
+   * Check that all of a set can be added.
+   *
+   */
   @Test
   public void testAddStringObject() {
     Encoder encoder = Builder.start().withEscapeChar("~").withKeyValueSeparator(":>").encoder();
@@ -280,6 +292,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("a:>1 b:>2.3 c:>1970-01-01T00:00:00Z d:>~:>"));
   }
 
+  /**
+   * Check that a map of key/value pairs can be successfully added and processed when the values are arbitrary objects.
+   */
   @Test
   public void testAddAllObjectMapMap() {
     Encoder encoder = Builder.start().withKeyValueSeparator("~").encoder();
@@ -294,6 +309,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("a~1 b~2.3 c~1970-01-01T00:00:00Z d~:>"));
   }
 
+  /**
+   * Check that a map of String key/value pairs can be successfully added and processed.
+   */
   @Test
   public void testAddAllMap() {
     Encoder encoder = Builder.start().withKeyValueSeparator("~").encoder();
@@ -308,28 +326,25 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("a~1 b~2.3 c~1970-01-01T00:00:00Z d~:>"));
   }
 
+  /**
+   * Check that lines can be added to the encoder.
+   */
   @Test
   public void testAddLineStringArray() {
-    DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH24:mm").withZone(ZoneOffset.UTC);
-    final Function<Instant, String> formatter = d -> DATETIME_FORMAT.format(d);
-    Encoder encoder = Builder.start().setFormatFor(Instant.class, formatter).encoder();
-    SeparatedString separatedString = encoder.getSeparatedString();
-    assertThat(separatedString.getFormatterFor(Instant.now()), is(formatter));
+    Encoder encoder = Builder.start().encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
             .addLine("a", "b", "c", "d", "e")
-            .addLine()
             .addLine("1", "2", "3");
-    assertThat(encoder.encode(), is("a b c d e\na b c d e\n\n1 2 3\n"));
+    assertThat(encoder.encode(), is("a b c d e\na b c d e\n1 2 3\n"));
   }
 
+  /**
+   * Check that blank lines can be added to the encoder.
+   */
   @Test
   public void testAddLine() {
-    DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH24:mm").withZone(ZoneOffset.UTC);
-    final Function<Instant, String> formatter = d -> DATETIME_FORMAT.format(d);
-    Encoder encoder = Builder.start().setFormatFor(Instant.class, formatter).encoder();
-    SeparatedString separatedString = encoder.getSeparatedString();
-    assertThat(separatedString.getFormatterFor(Instant.now()), is(formatter));
+    Encoder encoder = Builder.start().encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
             .addLine("a", "b", "c", "d", "e")
@@ -338,6 +353,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("a b c d e\na b c d e\n\n1 2 3\n"));
   }
 
+  /**
+   * Check that a formatter and list of objects can be added using the addAll() method.
+   */
   @Test
   public void testAddAllFunctionList() {
     DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mmZ").withZone(ZoneOffset.UTC);
@@ -350,6 +368,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("1970-01-01 00:00+0000,1970-01-12 13:46+0000"));
   }
 
+  /**
+   * Check that a formatter and array of objects can be added using the addAll() method.
+   */
   @Test
   public void testAddAllFunctionArray() {
     DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mmZ").withZone(ZoneOffset.UTC);
@@ -361,6 +382,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("1970-01-01 00:00+0000,1970-01-12 13:46+0000"));
   }
 
+  /**
+   * Check that String values can be added at specific indexes.
+   */
   @Test
   public void testAddIntString() {
     Encoder encoder = Builder.start().withNullsAs("~").encoder();
@@ -375,6 +399,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("blart blert blirt blort blurt ~"));
   }
 
+  /**
+   * Check that Object values can be added at specific indexes.
+   */
   @Test
   public void testAddIntObject() {
     Builder builder = Builder.start();
@@ -400,6 +427,9 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("1970-01-01T00:00:00Z 1 java.awt.Color[r=255,g=0,b=0] java.awt.Color[r=255,g=0,b=0]"));
   }
 
+  /**
+   * Check that String values can be added in encounter order.
+   */
   @Test
   public void testAddString() {
     Builder builder = Builder.start();
@@ -420,6 +450,12 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("Anna Bob Carmen Anna Dave"));
   }
 
+  /**
+   * Check that arbitrary type values can be added in encounter order.
+   *
+   * <p>
+   * Also check that a closed loop is closed</p>
+   */
   @Test
   public void testAddObject() {
     Builder builder = Builder.go();
@@ -440,6 +476,12 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("java.awt.Color[r=255,g=0,b=0] java.awt.Color[r=0,g=255,b=0] java.awt.Color[r=0,g=0,b=255] java.awt.Color[r=255,g=0,b=0] java.awt.Color[r=0,g=0,b=0] java.awt.Color[r=255,g=0,b=0]"));
   }
 
+  /**
+   * Check that arbitrary type values can be added in encounter order using the containing method.
+   *
+   * <p>
+   * Also check that a wrap before and after is performed.</p>
+   */
   @Test
   public void testContainingObjectArray() {
     Builder builder = Builder.start();
@@ -457,6 +499,12 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("~java.awt.Color[r=255,g=0,b=0]~ ~java.awt.Color[r=0,g=255,b=0]~ ~java.awt.Color[r=0,g=0,b=255]~ ~java.awt.Color[r=255,g=0,b=0]~ ~java.awt.Color[r=0,g=0,b=0]~"));
   }
 
+  /**
+   * Check that isNotEmpty returns true when there are values in the encoder and vice versa.
+   *
+   * <p>
+   * Also check that wrap before and after can be different values</p>
+   */
   @Test
   public void testIsNotEmpty() {
     Builder builder = Builder.start();
@@ -473,6 +521,12 @@ public class EncoderTest {
 
   }
 
+  /**
+   * Check that isEmpty is false when there are values in the encoder and vice versa.
+   *
+   * <p>
+   * Also check that wrap before does not require wrap after.</p>
+   */
   @Test
   public void testIsEmpty() {
     Builder builder = Builder.start();
@@ -488,6 +542,12 @@ public class EncoderTest {
 
   }
 
+  /**
+   * Check that removeAll() clears the encoder when using String values.
+   *
+   * <p>
+   * Also check that wrap after does not wrap before</p>
+   */
   @Test
   public void testRemoveAllStringArray() {
     Builder builder = Builder.start();
@@ -502,6 +562,12 @@ public class EncoderTest {
     assertThat(encoder.encode(), is(""));
   }
 
+  /**
+   * Check that removeAll() can remove a list of values.
+   *
+   * <p>
+   * Also check that the prefix is added in front of the full encoding</p>
+   */
   @Test
   public void testRemoveAllList() {
     Builder builder = Builder.start();
@@ -521,6 +587,13 @@ public class EncoderTest {
     assertThat(encoder.encode(), is(""));
   }
 
+  /**
+   * Check that removeAll() can remove a map of key/values.
+   *
+   * <p>
+   * Also check that the suffix is the last part of the full encoding, and that the default key/value separator does not
+   * add anything.</p>
+   */
   @Test
   public void testRemoveAllMap() {
     Builder builder = Builder.start();
@@ -545,6 +618,12 @@ public class EncoderTest {
     assertThat(encoder.encode(), is(""));
   }
 
+  /**
+   * Check that remove(int) can remove from a specific index.
+   *
+   * <p>
+   * Also check that nulls can be retained</p>
+   */
   @Test
   public void testRemoveInt() {
     Builder builder = Builder.start();
@@ -553,10 +632,12 @@ public class EncoderTest {
     assertThat(separatedString.isRetainingNulls(), is(true));
 
     Encoder encoder = builder.encoder();
-    encoder.addAll("red", "green", "blue");
-    assertThat(encoder.encode(), is("red green blue"));
+    encoder.addAll("red", "green", "blue", null);
+    assertThat(encoder.encode(), is("red green blue null"));
     encoder.remove(0);
-    assertThat(encoder.encode(), is("green blue"));
+    assertThat(encoder.encode(), is("green blue null"));
+    encoder.remove(1);
+    assertThat(encoder.encode(), is("green null"));
     encoder.remove(1);
     assertThat(encoder.encode(), is("green"));
     encoder.remove(1);
@@ -565,12 +646,25 @@ public class EncoderTest {
     assertThat(encoder.encode(), is(""));
   }
 
+  /**
+   * Check that empty string substitution works.
+   */
   @Test
   public void testWithEmptyStringAs() {
     Builder builder = Builder.start();
-    builder.withEmptyStringAs("~");
     SeparatedString separatedString = builder.getSeparatedString();
+    assertThat(separatedString.getEmptyValue(), is(""));
+    
+    Encoder encoder = builder.encoder().addAll("Before an empty string", "", "after an empty string");
+    assertThat(encoder.encode(), is("Before an empty string  after an empty string"));
+   
+    builder = Builder.start();
+    builder.withEmptyStringAs("~");
+    separatedString = builder.getSeparatedString();
     assertThat(separatedString.getEmptyValue(), is("~"));
+    
+    encoder = builder.encoder().addAll("Before an empty string", "", "after an empty string");
+    assertThat(encoder.encode(), is("Before an empty string ~ after an empty string"));
   }
 
   @Test
