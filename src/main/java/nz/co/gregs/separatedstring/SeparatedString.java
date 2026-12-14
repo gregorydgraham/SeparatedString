@@ -43,8 +43,9 @@ import nz.co.gregs.separatedstring.util.StringEntry;
  * Simple access to creating a string of a variety of strings separated by a common character or sequence.
  *
  * <p>
- * A common pattern is to add string elements to a longer string with a format similar to: prefix|element1|separator|element2|suffix. For instance a file path
- * has prefix "/", separator "/", and suffix "". This class allows for convenient object-oriented processing of this pattern.
+ * A common pattern is to add string elements to a longer string with a format similar to:
+ * prefix|element1|separator|element2|suffix. For instance a file path has prefix "/", separator "/", and suffix "".
+ * This class allows for convenient object-oriented processing of this pattern.
  *
  * <p>
  * Advanced features allow for proper CSV formatting including quoting and escaping.
@@ -84,7 +85,8 @@ public class SeparatedString {
   private String lineStart = "";
 
   /**
-   * Start creating your SeparatedString with a Builder, then turn it into an Encoder or Decoder to process Objects and String.
+   * Start creating your SeparatedString with a Builder, then turn it into an Encoder or Decoder to process Objects and
+   * String.
    *
    * @return a builder for making a SeparatedString.
    */
@@ -93,7 +95,8 @@ public class SeparatedString {
   }
 
   /**
-   * Start creating your SeparatedString with a Builder, then turn it into an Encoder or Decoder to process Objects and String.
+   * Start creating your SeparatedString with a Builder, then turn it into an Encoder or Decoder to process Objects and
+   * String.
    *
    * @return a builder for making a SeparatedString.
    */
@@ -147,6 +150,17 @@ public class SeparatedString {
       }
     }
     return encoder.encode();
+  }
+
+  public SeparatedString startLine() {
+    strings.add(StringEntry.getStartOfLineMarker());
+    return this;
+  }
+
+  public SeparatedString endLine() {
+    checkLineEndIsSet();
+    strings.add(StringEntry.getEndOfLineMarker());
+    return this;
   }
 
   public enum ClosedLoop {
@@ -204,7 +218,8 @@ public class SeparatedString {
    * The main reason this library, and class, exists. Sets the separator to use when processing.</p>
    *
    * <p>
-   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").encode()} will produce a string like "alice,bob,claire".
+   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").encode()} will produce a
+   * string like "alice,bob,claire".
    *
    * @param separator the character(s) to be placed between each element
    * @return this SeparatedString with the separator set
@@ -223,10 +238,11 @@ public class SeparatedString {
    * While not vital, it is recommended that you set an escape sequence</p>
    *
    * <p>
-   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").withEscapeChar("\\").encode()} will produce a string like
-   * "alice,bob,claire". A more useful example though would be
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEscapeChar("\\").encode()} which would produce
-   * "smith\, alice,staines\, bob,sullivan\, claire" allowing the {@link #decode(java.lang.String) } to faithfully reproduce the correct values.</p>
+   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").withEscapeChar("\\").encode()}
+   * will produce a string like "alice,bob,claire". A more useful example though would be
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEscapeChar("\\").encode()}
+   * which would produce "smith\, alice,staines\, bob,sullivan\, claire" allowing the {@link #decode(java.lang.String) }
+   * to faithfully reproduce the correct values.</p>
    *
    * @param esc the character(s) to be placed before special character sequences
    * @return this SeparatedString
@@ -243,9 +259,10 @@ public class SeparatedString {
    * For use with maps</p>
    *
    * <p>
-   * For maps to be reasonably encoded there needs to be a relationship between the key and the value. SeparatedString uses the keyValueSeparator to encode this
-   * relationship. Assuming a map of (mother-&gt;Alice, father-&gt;Bob) {@code separatedString.addAll(map).withKeyValueSeparator("=").separatedBy(",")} would
-   * produce "mother=Alice,father=Bob".</p>
+   * For maps to be reasonably encoded there needs to be a relationship between the key and the value. SeparatedString
+   * uses the keyValueSeparator to encode this relationship. Assuming a map of (mother-&gt;Alice, father-&gt;Bob)
+   * {@code separatedString.addAll(map).withKeyValueSeparator("=").separatedBy(",")} would produce
+   * "mother=Alice,father=Bob".</p>
    *
    * @param probablyEquals the character(s) to be placed between each key and it's associated value
    * @return this separatedString
@@ -259,7 +276,8 @@ public class SeparatedString {
    * Attempts to decode the provided string using the settings of this SeparatedString.
    *
    * <p>
-   * For instance {@code separatedString.separatedBy(",").decode("alice,bob,claire")} would produce a list consisting of "alice","bob", and "claire"</p>
+   * For instance {@code separatedString.separatedBy(",").decode("alice,bob,claire")} would produce a list consisting of
+   * "alice","bob", and "claire"</p>
    *
    * @param str a string consisting of separated values
    * @return a list of values from the string found using the settings of this SeparatedString
@@ -355,11 +373,11 @@ public class SeparatedString {
           // now get the formatted value
           String entryString = formatStringEntry(entry);
           if (entryString.isEmpty()) {
-            if(trimBlanks){
+            if (trimBlanks) {
               // if it's empty and we're trimming blanks we don't need to handle the value any further
               break;
             }
-            if(!this.useWhenEmpty.isEmpty()){
+            if (!this.useWhenEmpty.isEmpty()) {
               entryString = useWhenEmpty;
             }
             // if it's empty and we're not trimming blanks or substituting empties, just treat "" like a normal value
@@ -418,7 +436,8 @@ public class SeparatedString {
    * Sets the formatter to use for the object.
    *
    * <p>
-   * Normally the toString() method is called on the object, when that does not produce the correct results use this method to supply a better method.</p>
+   * Normally the toString() method is called on the object, when that does not produce the correct results use this
+   * method to supply a better method.</p>
    *
    * @param <T> the type of the object to be formatted
    * @param clazz the class of the object to formatted
@@ -663,12 +682,13 @@ public class SeparatedString {
    * Adds all values in the collection to the values within this SeparatedString.
    *
    * <p>
-   * A method for processing String/String mappings in particular as they will happen frequently. Due to Java's type-erasure it can't be called "addAll()".
+   * A method for processing String/String mappings in particular as they will happen frequently. Due to Java's
+   * type-erasure it can't be called "addAll()".
    * </p>
    *
    * <p>
-   * In particular, this method makes it easier to handle the disparity between the String/Object mapping used by Encoder and the String/String mapping produced
-   * by Decoder.
+   * In particular, this method makes it easier to handle the disparity between the String/Object mapping used by
+   * Encoder and the String/String mapping produced by Decoder.
    * </p>
    *
    * @param parsed a collection of String/String mappings
@@ -685,12 +705,13 @@ public class SeparatedString {
    * Adds all values in the collection to the values within this SeparatedString.
    *
    * <p>
-   * A method for processing String/String mappings in particular as they will happen frequently. Due to Java's type-erasure it can't be called "addAll()".
+   * A method for processing String/String mappings in particular as they will happen frequently. Due to Java's
+   * type-erasure it can't be called "addAll()".
    * </p>
    *
    * <p>
-   * In particular, this method makes it easier to handle the disparity between the String/Object mapping used by Encoder and the String/String mapping produced
-   * by Decoder.
+   * In particular, this method makes it easier to handle the disparity between the String/Object mapping used by
+   * Encoder and the String/String mapping produced by Decoder.
    * </p>
    *
    * @param set a collection of String/String mappings
@@ -707,7 +728,8 @@ public class SeparatedString {
    * Adds all map entries to the values within this SeparatedString.
    *
    * @param c a map of objects
-   * @param keyValueSeparator the key/value separator to use during processing (overrides any previous key/value separator)
+   * @param keyValueSeparator the key/value separator to use during processing (overrides any previous key/value
+   * separator)
    * @return this SeparatedString
    * @deprecated use {@link #withKeyValueSeparator(java.lang.String)} to set the key/value separator
    */
@@ -738,12 +760,11 @@ public class SeparatedString {
    * @return this SeparatedString
    */
   public SeparatedString addLine(Object... strs) {
-    strings.add(StringEntry.getStartOfLineMarker());
+    startLine();
     for (Object str : strs) {
       strings.add(new StringEntry(str));
     }
-    strings.add(StringEntry.getEndOfLineMarker());
-    checkLineEndIsSet();
+    endLine();
     return this;
   }
 
@@ -751,18 +772,18 @@ public class SeparatedString {
    * Adds a line marker to the current contents of the SeparatedString.
    *
    * <p>
-   * Line markers are used to separate rows of values and should generally be used with the {@link #addLine(java.lang.String...) } method to add all the values
-   * at once.</p>
+   * Line markers are used to separate rows of values and should generally be used with the {@link #addLine(java.lang.String...)
+   * } method to add all the values at once.</p>
    *
    * <p>
-   * However this method allows you to make full use of all the SeparatedString methods, then complete the line with <code>addLine()</code></p>
+   * However this method allows you to make full use of all the SeparatedString methods, then complete the line with
+   * <code>addLine()</code></p>
    *
    * @return this SeparatedString
    */
   public SeparatedString addLine() {
-    strings.add(StringEntry.getStartOfLineMarker());
-    strings.add(StringEntry.getEndOfLineMarker());
-    checkLineEndIsSet();
+    startLine();
+    endLine();
     return this;
   }
 
@@ -834,8 +855,8 @@ public class SeparatedString {
   }
 
   /**
-   * Inserts the specified element at the specified position in this list.Shifts the element currently at that position (if any) and any subsequent elements to
-   * the right (adds one to their indices).
+   * Inserts the specified element at the specified position in this list.Shifts the element currently at that position
+   * (if any) and any subsequent elements to the right (adds one to their indices).
    *
    * @param index index at which the specified element is to be inserted
    * @param element element to be inserted
@@ -848,8 +869,8 @@ public class SeparatedString {
   }
 
   /**
-   * Inserts the specified element at the specified position in this list.Shifts the element currently at that position (if any) and any subsequent elements to
-   * the right (adds one to their indices).
+   * Inserts the specified element at the specified position in this list.Shifts the element currently at that position
+   * (if any) and any subsequent elements to the right (adds one to their indices).
    *
    * @param index index at which the specified element is to be inserted
    * @param element element to be inserted
@@ -897,10 +918,11 @@ public class SeparatedString {
    * Inserts the specified elements into the list of known values.
    *
    * <p>
-   * <code>containing(Object...)</code> is a synonym for {@link #addAll(java.lang.String...) } that allows any object class to be added. It would be preferable
-   * to have an <code>addAll(Object...)</code> but that would mask the {@link #addAll(java.lang.String...) } method and make the API more difficult to
-   * understand. Arguably this method is also difficult to understand but I've judged it more important to have obvious access to String addition than the more
-   * obtuse options for random objects.</p>
+   * <code>containing(Object...)</code> is a synonym for {@link #addAll(java.lang.String...) } that allows any object
+   * class to be added. It would be preferable to have an <code>addAll(Object...)</code> but that would mask the {@link #addAll(java.lang.String...)
+   * } method and make the API more difficult to understand. Arguably this method is also difficult to understand but
+   * I've judged it more important to have obvious access to String addition than the more obtuse options for random
+   * objects.</p>
    *
    *
    * @param strings elements to be inserted
@@ -921,7 +943,8 @@ public class SeparatedString {
    * For instance a classical CSV could a "," - "a,b,c,d,e" where as date string might use a "/" - "2022/02/13</p>
    *
    * <p>
-   * SeparatedString uses a String as the separator so more complex values are supported: ", " for instance produces the much prettier "a, b, c, d, e"</p>
+   * SeparatedString uses a String as the separator so more complex values are supported: ", " for instance produces the
+   * much prettier "a, b, c, d, e"</p>
    *
    * @return the separator value
    */
@@ -933,7 +956,8 @@ public class SeparatedString {
    * Returns the string to be placed added BEFORE all other values in the SeparatedString
    *
    * <p>
-   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code> for example.</p>
+   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code>
+   * for example.</p>
    *
    *
    * @return the prefix
@@ -988,7 +1012,8 @@ public class SeparatedString {
    * Instructs the SeparatedString to repeat the first element at the end if necessary.
    *
    * <p>
-   * While closed loops are unusual for most applications, this is useful when defining polygons in some GIS systems.</p>
+   * While closed loops are unusual for most applications, this is useful when defining polygons in some GIS
+   * systems.</p>
    *
    * <p>
    * Note: that for the list 1,2,3 this option will produce 1,2,3,1 as the trailing 1 is "closing the loop".</p>
@@ -1020,13 +1045,14 @@ public class SeparatedString {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermPrecededAndFollowedWith("|").encode()} would
-   * produce "|smith, alice|,|staines, bob|,|sullivan, claire|" allowing {@link #decode(java.lang.String)
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermPrecededAndFollowedWith("|").encode()}
+   * would produce "|smith, alice|,|staines, bob|,|sullivan, claire|" allowing {@link #decode(java.lang.String)
    * } to report the values correctly.</p>
    *
    * @param wrapAroundEachTerm the character sequence to be placed before and after every value
@@ -1042,13 +1068,14 @@ public class SeparatedString {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermWrappedWith("{","}").encode()} would produce
-   * "{smith, alice},{staines, bob},{sullivan, claire}" allowing {@link #decode(java.lang.String)
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermWrappedWith("{","}").encode()}
+   * would produce "{smith, alice},{staines, bob},{sullivan, claire}" allowing {@link #decode(java.lang.String)
    * } to report the values correctly.</p>
    *
    * @param beforeEachTerm the character sequence to be placed before every value
@@ -1065,13 +1092,15 @@ public class SeparatedString {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term null
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisBeforeEachTerm("[").encode()} would produce
-   * "[smith, alice,[staines, bob,[sullivan, claire" allowing {@link #decode(java.lang.String)} to report the values correctly.</p>
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisBeforeEachTerm("[").encode()}
+   * would produce "[smith, alice,[staines, bob,[sullivan, claire" allowing {@link #decode(java.lang.String)} to report
+   * the values correctly.</p>
    *
    * <p>
    * You should probably also use {@link #withThisAfterEachTerm(java.lang.String)
@@ -1090,13 +1119,15 @@ public class SeparatedString {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link #decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term null
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisAfterEachTerm("]").encode()} would produce
-   * "smith, alice],staines, bob],sullivan, claire]" allowing {@link #decode(java.lang.String)} to report the values correctly.</p>
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisAfterEachTerm("]").encode()}
+   * would produce "smith, alice],staines, bob],sullivan, claire]" allowing {@link #decode(java.lang.String)} to report
+   * the values correctly.</p>
    *
    * <p>
    * You should probably also use {@link #withThisBeforeEachTerm(java.lang.String)
@@ -1115,7 +1146,8 @@ public class SeparatedString {
    * Adds a value to be placed at the beginning of the string before any values.
    *
    * <p>
-   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code> for example.</p>
+   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code>
+   * for example.</p>
    *
    * @param placeAtTheBeginningOfTheString the very first item in the encoded result
    * @return this SeparatedString
@@ -1129,7 +1161,8 @@ public class SeparatedString {
    * Adds a value to be placed at the very end of the encoded string/
    *
    * <p>
-   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code> for example.</p>
+   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code>
+   * for example.</p>
    *
    * @param placeAtTheEndOfTheString the last item in the encode result
    * @return this SeparatedString
@@ -1145,7 +1178,8 @@ public class SeparatedString {
    * <p>
    * Defaults to false.</p>
    *
-   * @param addNullsAsNull TRUE if null values should be added as "null" empty strings, FALSE if null values should be replaced with the empty string "".
+   * @param addNullsAsNull TRUE if null values should be added as "null" empty strings, FALSE if null values should be
+   * replaced with the empty string "".
    * @return this SeparatedString
    */
   public SeparatedString withNullsRetained(boolean addNullsAsNull) {
@@ -1355,7 +1389,8 @@ public class SeparatedString {
   }
 
   /**
-   * Decode the string assuming it conforms to this SeparatedString's encoding scheme, and return the values found as an array.
+   * Decode the string assuming it conforms to this SeparatedString's encoding scheme, and return the values found as an
+   * array.
    *
    * @param input the string to be decoded
    * @return the values found
@@ -1365,7 +1400,8 @@ public class SeparatedString {
   }
 
   /**
-   * Decode the string assuming it conforms to this SeparatedString's encoding scheme, and return the values found as an array.
+   * Decode the string assuming it conforms to this SeparatedString's encoding scheme, and return the values found as an
+   * array.
    *
    * @param input the string to be decoded
    * @return the values found
@@ -1483,7 +1519,8 @@ public class SeparatedString {
    * Returns the value used when there is no value.
    *
    * <p>
-   * If there is a special value to use when there is no value, &lt;NULL&gt; for instance, {@link #useWhenEmpty(java.lang.String) }
+   * If there is a special value to use when there is no value, &lt;NULL&gt; for instance, {@link #useWhenEmpty(java.lang.String)
+   * }
    * sets the value to be used and this method is used to retrieve that value.</p>
    *
    * @return the empty value
@@ -1543,7 +1580,7 @@ public class SeparatedString {
 
   /**
    * Tests whether this encoder restricts values to only being processed once per value.
-   * 
+   *
    * @return the uniqueValuesOnly
    */
   protected boolean isUniqueValuesOnly() {

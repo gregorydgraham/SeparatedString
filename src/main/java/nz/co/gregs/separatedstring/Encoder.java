@@ -100,6 +100,12 @@ public class Encoder {
     return this;
   }
 
+  /**
+   *  Adds the key/value pair to the values to be encoded.
+   * @param key
+   * @param value
+   * @return this encoder
+   */
   public Encoder add(String key, String value) {
     separatedString.add(key, value);
     return this;
@@ -253,6 +259,16 @@ public class Encoder {
    */
   protected SeparatedString getSeparatedString() {
     return separatedString;
+  }
+
+  public Encoder endLine() {
+    separatedString.endLine();
+    return this;
+  }
+
+  public Encoder startLine() {
+    separatedString.startLine();
+    return this;
   }
 
 }

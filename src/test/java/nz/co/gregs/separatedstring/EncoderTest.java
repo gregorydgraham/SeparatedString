@@ -667,20 +667,31 @@ public class EncoderTest {
     assertThat(encoder.encode(), is("Before an empty string ~ after an empty string"));
   }
 
+  /**
+   * check that we can add a line end sequence
+   */
   @Test
   public void testWithLineEndSequence() {
     Builder builder = Builder.start();
-    builder.withLineEndSequence("~");
+    builder.withLineEndSequence("!~");
     SeparatedString separatedString = builder.getSeparatedString();
-    assertThat(separatedString.getLineEnd(), is("~"));
+    assertThat(separatedString.getLineEnd(), is("!~"));
+    
+    Encoder encoder = builder.encoder().addAll("one", "two");
+    assertThat(encoder.encode(), is("one two"));
+    assertThat(encoder.addLine("three","four").encode(), is("one twothree four!~"));
   }
 
   @Test
   public void testWithLineStartSequence() {
     Builder builder = Builder.start();
-    builder.withLineStartSequence("~");
+    builder.withLineStartSequence("~!");
     SeparatedString separatedString = builder.getSeparatedString();
-    assertThat(separatedString.getLineStart(), is("~"));
+    assertThat(separatedString.getLineStart(), is("~!"));
+    
+    Encoder encoder = builder.encoder().addAll("one", "two");
+    assertThat(encoder.encode(), is("one two"));
+    assertThat(encoder.addLine("three","four").encode(), is("one two~!three four\n"));
   }
 
   @Test
@@ -692,6 +703,17 @@ public class EncoderTest {
     assertThat(separatedString.getWrapAfter(), is("\""));
     assertThat(separatedString.getEscapeChar(), is("\\"));
     assertThat(separatedString.getKeyValueSeparator(), is("="));
+    
+    Encoder encoder = csv.encoder().addLine("one", "two");
+    assertThat(encoder.encode(), is("\"one\", \"two\"\n"));
+    assertThat(encoder.addLine("three","four").encode(), is("\"one\", \"two\"\n\"three\", \"four\"\n"));
+    
+    encoder = csv.encoder().addAll("one", "two");
+    assertThat(encoder.encode(), is("\"one\", \"two\""));
+    encoder.endLine();
+    SeparatedString separatedString1 = encoder.getSeparatedString();
+    assertThat(encoder.encode(), is("\"one\", \"two\"\n"));
+    assertThat(encoder.addLine("three","four").encode(), is("\"one\", \"two\"\n\"three\", \"four\"\n"));
   }
 
   @Test
