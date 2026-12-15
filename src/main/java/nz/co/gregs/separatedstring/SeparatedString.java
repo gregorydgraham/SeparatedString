@@ -515,8 +515,7 @@ public class SeparatedString {
     // the key/value relationship is handled by the <String, String> entry class
     // and duplicate etc handling is covered in addToList()
     List<Escape> list = new ArrayList<>(8);
-    list.add(Escape.of(escapeChar, escapeChar+escapeChar));
-    list.add(Escape.insideWrapping(escapeChar, escapeChar+escapeChar));
+    list.add(Escape.everywhere(escapeChar, escapeChar+escapeChar));
     list.add(Escape.of(separator, escapeChar + separator));
     list.add(Escape.of(keyValueSeparator, escapeChar + keyValueSeparator));
     list.add(Escape.of(prefix, escapeChar + prefix));
