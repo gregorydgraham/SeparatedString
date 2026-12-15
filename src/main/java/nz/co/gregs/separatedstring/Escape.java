@@ -45,13 +45,13 @@ package nz.co.gregs.separatedstring;
 public class Escape {
 
   private String escapeSquence = "";
-  private Escape.Location requiredInQuotes = Location.NONE;
+  private Escape.Location location = Location.NONE;
   private String replacement = "";
 
   private Escape(String esc, String replace, Escape.Location locn) {
     this.escapeSquence = esc;
     this.replacement = replace;
-    this.requiredInQuotes = locn;
+    this.location = locn;
   }
 
   public static Escape everywhere(String esc, String replacement) {
@@ -87,14 +87,14 @@ public class Escape {
     if (escapeSquence == null || escapeSquence.isEmpty()) {
       return false;
     }
-    if (requiredInQuotes.equals(Location.ALL)) {
+    if (location.equals(Location.ALL)) {
       return true;
     }
-    if (requiredInQuotes.equals(Location.INSIDEWRAPPING) && isInQuotes) {
+    if (location.equals(Location.INSIDEWRAPPING) && isInQuotes) {
       return true;
     }
     // else make sure it outside quotes and applicable to non-quoted terms
-    return requiredInQuotes.equals(Location.OUTSIDEWRAPPING) && !isInQuotes;
+    return location.equals(Location.OUTSIDEWRAPPING) && !isInQuotes;
   }
 
   public String replace(String str) {
