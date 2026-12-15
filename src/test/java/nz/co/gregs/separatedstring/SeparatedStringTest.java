@@ -33,6 +33,8 @@ package nz.co.gregs.separatedstring;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 import org.hamcrest.MatcherAssert;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -255,6 +257,19 @@ public class SeparatedStringTest {
   }
 
   /**
+   * Test that symmetric wrapping can be identified easily.
+   */
+  @Test
+  public void testHasSymetricWrapping() {
+    Builder builder = SeparatedString.builder();
+    builder.withEachTermPrecededAndFollowedWith("~");
+    SeparatedString separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
+    assertThat(separatedString.hasSymetricWrapping(), is(true));
+  }
+
+  /**
    * Test that termWrapping can be set with 2 values.
    */
   @Test
@@ -266,6 +281,18 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
   }
 
+  /**
+   * Test that symmetric wrapping can be identified easily.
+   */
+  @Test
+  public void testHasAsymetricWrapping() {
+    Builder builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith("~", "!");
+    SeparatedString separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
+    assertThat(separatedString.hasAsymetricWrapping(), is(true));
+  }
   /**
    * Test that wrappingBefore can be set easily
    */
@@ -308,6 +335,16 @@ public class SeparatedStringTest {
     builder.withSuffix("!");
     SeparatedString separatedString = builder.getSeparatedString();
     MatcherAssert.assertThat(separatedString.getSuffix(), is("!"));
+  }
+  
+  /**
+   * Test that suffix can be set easily
+   */
+  @Test
+  public void testEndsWith() {
+    SeparatedString sepStr = SeparatedString.builder().getSeparatedString();
+    sepStr.endsWith("!");
+    MatcherAssert.assertThat(sepStr.getSuffix(), is("!"));
   }
 
   /**
