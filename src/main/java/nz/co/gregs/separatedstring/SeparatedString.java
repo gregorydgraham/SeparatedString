@@ -64,6 +64,13 @@ import nz.co.gregs.separatedstring.util.StringEntry;
  */
 public class SeparatedString {
 
+  private static final Builder DESCRIBE_BUILDER = Builder
+          .forSeparator(", ")
+          .withKeyValueSeparator(":=")
+          .withEscapeChar("\\")
+          .withPrefix("DESCRIBE:")
+          .withSuffix("!DESCRIBE");
+  
   private final ArrayList<StringEntry> strings = new ArrayList<>();
   private final HashMap<Class<?>, Function<?, String>> formatters = new HashMap<>();
 
@@ -86,6 +93,12 @@ public class SeparatedString {
   SeparatedString() {
   }
 
+  /**
+   * Create new SeperatedString based on the one provided.
+   *
+   * @param old an existing SeparatedString.
+   * @return a new similar SeparatedString.
+   */
   protected static SeparatedString copy(SeparatedString old) {
     return duplicateSettingsOf(old);
   }
@@ -136,20 +149,43 @@ public class SeparatedString {
     return newVersion;
   }
 
+  /**
+   * Create a String describing the settings of this SeparatedString.
+   *
+   * @return a string reflecting the contents and settings of this SeparatedString.
+   */
   protected String describe() {
-    final Class<? extends SeparatedString> aClass = getClass();
+    return SeparatedString.describe(this);
+//    final Class<? extends SeparatedString> aClass = getClass();
+//    Field[] fields = aClass.getDeclaredFields();
+//    Encoder encoder = DESCRIBE_BUILDER.encoder();
+//    for (Field field : fields) {
+//      try {
+//        field.setAccessible(true);
+//        encoder.add(field.getName(), field.get(this).toString());
+//      } catch (IllegalArgumentException | IllegalAccessException ex) {
+//        System.out.println("WHOOPS: " + field.getName() + " threw " + ex.getLocalizedMessage());
+//        Logger.getLogger(Encoder.class.getName()).log(Level.SEVERE, null, ex);
+//      }
+//    }
+//    return encoder.encode();
+  }
+  
+  /**
+   * Create a String describing the settings of the provided Object.
+   *
+   * @return a string reflecting the contents and settings of the object.
+   */
+  public static String describe(Object object) {
+    final Class<?> aClass = object.getClass();
     Field[] fields = aClass.getDeclaredFields();
-    Encoder encoder = Builder
-            .forSeparator(", ")
-            .withKeyValueSeparator(":=")
-            .withEscapeChar("\\")
-            .withPrefix("DESCRIBE:")
-            .withSuffix("!DESCRIBE")
-            .encoder();
+    Encoder encoder = DESCRIBE_BUILDER.encoder();
     for (Field field : fields) {
       try {
         field.setAccessible(true);
-        encoder.add(field.getName(), field.get(this).toString());
+        encoder.add(field.getName(), field.get(object).toString());
+      } catch(java.lang.reflect.InaccessibleObjectException ex){
+        // do nothing because it's protected harder than usual and thus none of our business
       } catch (IllegalArgumentException | IllegalAccessException ex) {
         System.out.println("WHOOPS: " + field.getName() + " threw " + ex.getLocalizedMessage());
         Logger.getLogger(Encoder.class.getName()).log(Level.SEVERE, null, ex);

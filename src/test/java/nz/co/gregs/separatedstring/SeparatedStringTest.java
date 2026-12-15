@@ -35,6 +35,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.function.Function;
 import org.hamcrest.MatcherAssert;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import org.junit.Test;
 
@@ -363,4 +364,82 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getPrefix(), is("~"));
   }
 
+  /**
+   * check that describe() method works like expected
+   */
+  @Test
+  public void testDescribe() {
+    String line = System.getProperty("line.separator");
+    SeparatedString sepString = Builder.htmlUnorderedList().getSeparatedString();
+    String describe = sepString.describe();
+    assertThat(describe, startsWith(
+            "DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            ", strings:=[], formatters:={}, separator:=" + line
+            + ", prefix:=<ul>" + line
+            + ", suffix:=" + line
+            + "</ul>" + line
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+
+    sepString = Builder.htmlOrderedList().getSeparatedString();
+    describe = sepString.describe();
+    assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            ", strings:=[], formatters:={}, separator:=" + line
+            + ", prefix:=<ol>" + line
+            + ", suffix:=" + line
+            + "</ol>" + line
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+
+    sepString = Builder.csv().getSeparatedString();
+    describe = sepString.describe();
+    assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+  }
+
+  /**
+   * check that describe(Object) method works like expected
+   */
+  @Test
+  public void testDescribeObject() {
+    String line = System.getProperty("line.separator");
+    SeparatedString sepString = Builder.htmlUnorderedList().getSeparatedString();
+    String describe = SeparatedString.describe(sepString);
+    assertThat(describe, startsWith(
+            "DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            ", strings:=[], formatters:={}, separator:=" + line
+            + ", prefix:=<ul>" + line
+            + ", suffix:=" + line
+            + "</ul>" + line
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+
+    sepString = Builder.htmlOrderedList().getSeparatedString();
+    describe = SeparatedString.describe(sepString);
+    assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            ", strings:=[], formatters:={}, separator:=" + line
+            + ", prefix:=<ol>" + line
+            + ", suffix:=" + line
+            + "</ol>" + line
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+
+    sepString = Builder.csv().getSeparatedString();
+    describe = SeparatedString.describe(sepString);
+    assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
+    assertThat(describe, containsString(
+            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, is(endsWith("!DESCRIBE")));
+
+    describe = SeparatedString.describe(line);
+    assertThat(describe, startsWith("DESCRIBE:CASE_INSENSITIVE_ORDER:=java.lang.String$CaseInsensitiveComparator"));
+    assertThat(describe, containsString(", UNICODE_CASEFOLD_ORDER:=java.lang.String$FoldCaseComparator"));
+    assertThat(describe, endsWith("!DESCRIBE"));
+  }
 }
