@@ -379,7 +379,7 @@ public class SeparatedStringTest {
             + ", prefix:=<ul>" + line
             + ", suffix:=" + line
             + "</ul>" + line
-            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     sepString = Builder.htmlOrderedList().getSeparatedString();
@@ -390,14 +390,14 @@ public class SeparatedStringTest {
             + ", prefix:=<ol>" + line
             + ", suffix:=" + line
             + "</ol>" + line
-            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     sepString = Builder.csv().getSeparatedString();
     describe = sepString.describe();
     assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
     assertThat(describe, containsString(
-            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
   }
 
@@ -416,7 +416,7 @@ public class SeparatedStringTest {
             + ", prefix:=<ul>" + line
             + ", suffix:=" + line
             + "</ul>" + line
-            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     sepString = Builder.htmlOrderedList().getSeparatedString();
@@ -427,14 +427,14 @@ public class SeparatedStringTest {
             + ", prefix:=<ol>" + line
             + ", suffix:=" + line
             + "</ol>" + line
-            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     sepString = Builder.csv().getSeparatedString();
     describe = SeparatedString.describe(sepString);
     assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
     assertThat(describe, containsString(
-            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+            "strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     describe = SeparatedString.describe(line);

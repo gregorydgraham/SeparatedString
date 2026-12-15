@@ -797,19 +797,19 @@ public class EncoderTest {
     Encoder encoder = Builder.htmlUnorderedList().encoder();
     String describe = encoder.describe();
     assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
-    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=" + line + ", prefix:=<ul>" + line + ", suffix:=" + line + "</ul>" + line + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:="));
+    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=" + line + ", prefix:=<ul>" + line + ", suffix:=" + line + "</ul>" + line + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:="));
     assertThat(describe, endsWith("!DESCRIBE"));
 
     encoder = Builder.htmlOrderedList().encoder();
     describe = encoder.describe();
     assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
-    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=" + line + ", prefix:=<ol>" + line + ", suffix:=" + line + "</ol>" + line + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=" + line + ", prefix:=<ol>" + line + ", suffix:=" + line + "</ol>" + line + ", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, endsWith("!DESCRIBE"));
 
     encoder = Builder.csv().encoder();
     describe = encoder.describe();
     assertThat(describe, startsWith("DESCRIBE:DESCRIBE_BUILDER:=nz.co.gregs.separatedstring.Builder@"));
-    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
+    assertThat(describe, containsString("strings:=[], formatters:={}, separator:=\\, , prefix:=, suffix:=, wrapBefore:=\", wrapAfter:=\", escapeChar:=\\\\, useWhenEmpty:=, keyValueSeparator:==, loop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,"));
     assertThat(describe, endsWith("!DESCRIBE"));
   }
 
