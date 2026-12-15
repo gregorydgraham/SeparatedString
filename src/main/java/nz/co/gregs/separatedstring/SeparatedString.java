@@ -156,24 +156,12 @@ public class SeparatedString {
    */
   protected String describe() {
     return SeparatedString.describe(this);
-//    final Class<? extends SeparatedString> aClass = getClass();
-//    Field[] fields = aClass.getDeclaredFields();
-//    Encoder encoder = DESCRIBE_BUILDER.encoder();
-//    for (Field field : fields) {
-//      try {
-//        field.setAccessible(true);
-//        encoder.add(field.getName(), field.get(this).toString());
-//      } catch (IllegalArgumentException | IllegalAccessException ex) {
-//        System.out.println("WHOOPS: " + field.getName() + " threw " + ex.getLocalizedMessage());
-//        Logger.getLogger(Encoder.class.getName()).log(Level.SEVERE, null, ex);
-//      }
-//    }
-//    return encoder.encode();
   }
   
   /**
    * Create a String describing the settings of the provided Object.
    *
+   * @param object
    * @return a string reflecting the contents and settings of the object.
    */
   public static String describe(Object object) {
