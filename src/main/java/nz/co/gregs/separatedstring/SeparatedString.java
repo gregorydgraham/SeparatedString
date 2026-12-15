@@ -766,22 +766,6 @@ public class SeparatedString {
   }
 
   /**
-   * Adds all map entries to the values within this SeparatedString.
-   *
-   * @param c a map of objects
-   * @param keyValueSeparator the key/value separator to use during processing (overrides any previous key/value
-   * separator)
-   * @return this SeparatedString
-   * @deprecated use {@link #withKeyValueSeparator(java.lang.String)} to set the key/value separator
-   */
-  @Deprecated
-  public SeparatedString addAll(Map<String, Object> c, String keyValueSeparator) {
-    withKeyValueSeparator(keyValueSeparator);
-    addAllObjectMap(c);
-    return this;
-  }
-
-  /**
    * Adds all values to the values within this SeparatedString.
    *
    * @param strs several strings to be added as values
