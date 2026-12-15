@@ -54,16 +54,37 @@ public class Escape {
     this.location = locn;
   }
 
+  /**
+   * Makes a new Escape that will be applied everywhere within the SeparatedString.
+   *
+   * @param esc the String to replace
+   * @param replacement the String to substitute in instead.
+   * @return a new Escape to apply thru-out the SeparatedString
+   */
   public static Escape everywhere(String esc, String replacement) {
-    Escape escape = new Escape(esc, replacement,Location.ALL);
+    Escape escape = new Escape(esc, replacement, Location.ALL);
     return escape;
   }
 
+  /**
+   * Makes a new Escape that will be applied outside wraps/quotes within the SeparatedString.
+   *
+   * @param esc the String to replace
+   * @param replacement the String to substitute in instead.
+   * @return a new Escape to apply outside the wrapped parts of the SeparatedString
+   */
   public static Escape of(String esc, String replacement) {
-    Escape escape = new Escape(esc, replacement,Location.OUTSIDEWRAPPING);
+    Escape escape = new Escape(esc, replacement, Location.OUTSIDEWRAPPING);
     return escape;
   }
 
+  /**
+   * Makes a new Escape that will be applied when values are wrapped/quoted within the SeparatedString.
+   *
+   * @param esc the String to replace
+   * @param replacement the String to substitute in instead.
+   * @return a new Escape to apply within quoted values of the SeparatedString
+   */
   public static Escape insideWrapping(String esc, String replacement) {
     Escape escape = new Escape(esc, replacement, Location.INSIDEWRAPPING);
     return escape;
@@ -76,6 +97,13 @@ public class Escape {
     return string.contains(string);
   }
 
+  /**
+   * Checks to find the escape sequence within the string.
+   *
+   * @param string the String that may need escape sequences replaced.
+   * @param isInQuotes indicates whether, or not, the String is within a wrapped value of the SeparatedString.
+   * @return true if the escape sequence needs to be replaced in the String.
+   */
   public boolean occursIn(String string, Boolean isInQuotes) {
     if (!isRequired(isInQuotes)) {
       return false;
@@ -97,14 +125,16 @@ public class Escape {
     return location.equals(Location.OUTSIDEWRAPPING) && !isInQuotes;
   }
 
-  public String replace(String str) {
-    if (occursIn(str)) {
-      return str.replace(escapeSquence, replacement);
-    } else {
-      return str;
-    }
-  }
-
+  /**
+   * Replaces the escape sequence if necessary and returns the updated String.
+   * 
+   * <p>
+   * Replacement may not occur if it is not necessary.</p>
+   *
+   * @param str the String to check
+   * @param isInQuotes whether not the String is within a wrapped value
+   * @return the updated String
+   */
   public String replace(String str, boolean isInQuotes) {
     if (occursIn(str, isInQuotes)) {
       return str.replace(escapeSquence, replacement);
@@ -113,12 +143,8 @@ public class Escape {
     }
   }
 
-  public String getReplacement() {
-    return replacement;
-  }
-
   private static enum Location {
-    ALL,INSIDEWRAPPING,OUTSIDEWRAPPING,NONE;
+    ALL, INSIDEWRAPPING, OUTSIDEWRAPPING, NONE;
   }
 
 }
