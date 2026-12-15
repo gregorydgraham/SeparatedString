@@ -45,9 +45,16 @@ import org.junit.Test;
  */
 public class SeparatedStringTest {
 
+  /**
+   * Default constructor.
+   */
   public SeparatedStringTest() {
   }
 
+  /**
+   * Test that the default builder has the correct defaults.
+   *
+   */
   @Test
   public void testBuilder() {
     Builder builder = SeparatedString.builder();
@@ -76,6 +83,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isUniqueValuesOnly(), is(false));
   }
 
+  /**
+   * Test that an encoder can be made from a builder.
+   */
   @Test
   public void testCreateEncoder() {
     Builder builder = SeparatedString.builder();
@@ -84,6 +94,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(encoder, notNullValue(Encoder.class));
   }
 
+  /**
+   * Test that an decoder can be made from a builder.
+   */
   @Test
   public void testCreateDecoder() {
     Builder builder = SeparatedString.builder();
@@ -92,6 +105,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(decoder, notNullValue(Decoder.class));
   }
 
+  /**
+   * Test creating a builder from a SeparatedString
+   */
   @Test
   public void testCreateBuilder() {
     Builder builder = SeparatedString.builder();
@@ -100,6 +116,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(otherBuilder, notNullValue(Builder.class));
   }
 
+  /**
+   * Test that trimBlanks can be set correctly
+   */
   @Test
   public void testTrimBlanks() {
     Builder builder = SeparatedString.builder();
@@ -108,6 +127,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isTrimBlanks(), is(true));
   }
 
+  /**
+   * Test that onlyUniqueValues can be set correctly
+   */
   @Test
   public void testWithOnlyUniqueValues() {
     Builder builder = SeparatedString.getBuilder();
@@ -116,6 +138,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isUniqueValuesOnly(), is(true));
   }
 
+  /**
+   * Test that separator can be set correctly
+   */
   @Test
   public void testSeparator() {
     Builder builder = SeparatedString.builder();
@@ -124,6 +149,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getSeparator(), is("~"));
   }
 
+  /**
+   * Test that escapeChar can be set correctly
+   */
   @Test
   public void testWithEscapeChar() {
     Builder builder = SeparatedString.builder();
@@ -132,6 +160,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is("~"));
   }
 
+  /**
+   * Test that keyValueSeparator can be set correctly
+   */
   @Test
   public void testKeyValueSeparator() {
     Builder builder = SeparatedString.builder();
@@ -140,6 +171,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getKeyValueSeparator(), is("~"));
   }
 
+  /**
+   * Test that formatFor can be set correctly
+   */
   @Test
   public void testSetFormatFor() {
     DateTimeFormatter DATETIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH24:mm:ss").withZone(ZoneOffset.UTC);
@@ -150,6 +184,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getFormatterFor(Instant.now()), is(formatter));
   }
 
+  /**
+   * Test that nullsAs can be set correctly
+   */
   @Test
   public void testWithNullAs() {
     Builder builder = SeparatedString.builder();
@@ -158,6 +195,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getNullRepresentation(), is("~"));
   }
 
+  /**
+   * Test that noLoop can be set correctly
+   */
   @Test
   public void testWithNoLoop() {
     Builder builder = SeparatedString.builder();
@@ -175,6 +215,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(false));
   }
 
+  /**
+   * Test that openLoop can be set correctly
+   */
   @Test
   public void testWithOpenLoop() {
     Builder builder = SeparatedString.builder();
@@ -185,6 +228,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(false));
   }
 
+  /**
+   * Test that closedLoop can be set correctly
+   */
   @Test
   public void testWithClosedLoop() {
     Builder builder = SeparatedString.builder();
@@ -195,6 +241,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isClosedLoop(), is(true));
   }
 
+  /**
+   * Test that termWrapping can be set easily.
+   */
   @Test
   public void testWithEachTermPrecededAndFollowedWith() {
     Builder builder = SeparatedString.builder();
@@ -204,6 +253,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
   }
 
+  /**
+   * Test that termWrapping can be set with 2 values.
+   */
   @Test
   public void testWithEachTermWrappedWith() {
     Builder builder = SeparatedString.builder();
@@ -213,6 +265,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
   }
 
+  /**
+   * Test that wrappingBefore can be set easily
+   */
   @Test
   public void testWithThisBeforeEachTerm() {
     Builder builder = SeparatedString.builder();
@@ -221,6 +276,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
   }
 
+  /**
+   * Test that wrappingAfter can be set easily
+   */
   @Test
   public void testWithThisAfterEachTerm() {
     Builder builder = SeparatedString.builder();
@@ -229,6 +287,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
   }
 
+  /**
+   * Test that prefix can be set easily
+   */
   @Test
   public void testWithPrefix() {
     Builder builder = SeparatedString.builder();
@@ -237,6 +298,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getPrefix(), is("~"));
   }
 
+  /**
+   * Test that suffix can be set easily
+   */
   @Test
   public void testWithSuffix() {
     Builder builder = SeparatedString.builder();
@@ -245,6 +309,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getSuffix(), is("!"));
   }
 
+  /**
+   * Test that nullsRetained can be set easily
+   */
   @Test
   public void testWithNullsRetained() {
     Builder builder = SeparatedString.builder();
@@ -253,6 +320,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.isRetainingNulls(), is(true));
   }
 
+  /**
+   * Test that empty String replacement can be set easily
+   */
   @Test
   public void testWithEmptyStringAs() {
     Builder builder = SeparatedString.builder();
@@ -261,6 +331,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getEmptyValue(), is("~"));
   }
 
+  /**
+   * Test that lineEnding can be set easily
+   */
   @Test
   public void testWithLineEndSequence() {
     Builder builder = SeparatedString.builder();
@@ -269,6 +342,9 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getLineEnd(), is("~"));
   }
 
+  /**
+   * Test that lineStart can be set easily
+   */
   @Test
   public void testWithLineStartSequence() {
     Builder builder = SeparatedString.builder();
@@ -277,12 +353,14 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getLineStart(), is("~"));
   }
 
+  /**
+   * Test that prefix can be set easily using startsWith(String)
+   */
   @Test
   public void testStartsWith() {
     Builder builder = SeparatedString.builder().startsWith("~");
     SeparatedString separatedString = builder.getSeparatedString();
     MatcherAssert.assertThat(separatedString.getPrefix(), is("~"));
   }
-
 
 }
