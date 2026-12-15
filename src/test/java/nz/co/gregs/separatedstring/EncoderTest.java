@@ -331,12 +331,13 @@ public class EncoderTest {
    */
   @Test
   public void testAddLineStringArray() {
+    String line = System.getProperty("line.separator");
     Encoder encoder = Builder.start().encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
             .addLine("a", "b", "c", "d", "e")
             .addLine("1", "2", "3");
-    assertThat(encoder.encode(), is("a b c d e\na b c d e\n1 2 3\n"));
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + "1 2 3" + line));
   }
 
   /**
@@ -344,13 +345,14 @@ public class EncoderTest {
    */
   @Test
   public void testAddLine() {
+    String line = System.getProperty("line.separator");
     Encoder encoder = Builder.start().encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
             .addLine("a", "b", "c", "d", "e")
             .addLine()
             .addLine("1", "2", "3");
-    assertThat(encoder.encode(), is("a b c d e\na b c d e\n\n1 2 3\n"));
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
   }
 
   /**
@@ -687,6 +689,7 @@ public class EncoderTest {
    */
   @Test
   public void testWithLineStartSequence() {
+    String line = System.getProperty("line.separator");
     Builder builder = Builder.start();
     builder.withLineStartSequence("~!");
     SeparatedString separatedString = builder.getSeparatedString();
@@ -694,7 +697,7 @@ public class EncoderTest {
 
     Encoder encoder = builder.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("one two"));
-    assertThat(encoder.addLine("three", "four").encode(), is("one two~!three four\n"));
+    assertThat(encoder.addLine("three", "four").encode(), is("one two~!three four" + line));
   }
 
   /**
@@ -702,6 +705,8 @@ public class EncoderTest {
    */
   @Test
   public void testCSV() {
+        String line = System.getProperty("line.separator");
+
     Builder csv = Builder.csv();
     SeparatedString separatedString = csv.getSeparatedString();
     assertThat(separatedString.getSeparator(), is(", "));
@@ -711,14 +716,14 @@ public class EncoderTest {
     assertThat(separatedString.getKeyValueSeparator(), is("="));
 
     Encoder encoder = csv.encoder().addLine("one", "two");
-    assertThat(encoder.encode(), is("\"one\", \"two\"\n"));
-    assertThat(encoder.addLine("three", "four").encode(), is("\"one\", \"two\"\n\"three\", \"four\"\n"));
+    assertThat(encoder.encode(), is("\"one\", \"two\""+line));
+    assertThat(encoder.addLine("three", "four").encode(), is("\"one\", \"two\""+line+"\"three\", \"four\""+line));
 
     encoder = csv.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("\"one\", \"two\""));
     encoder.endLine();
-    assertThat(encoder.encode(), is("\"one\", \"two\"\n"));
-    assertThat(encoder.addLine("three", "four").encode(), is("\"one\", \"two\"\n\"three\", \"four\"\n"));
+    assertThat(encoder.encode(), is("\"one\", \"two\""+line));
+    assertThat(encoder.addLine("three", "four").encode(), is("\"one\", \"two\""+line+"\"three\", \"four\""+line));
   }
 
   /**
@@ -741,14 +746,15 @@ public class EncoderTest {
    */
   @Test
   public void testHtmlOrderedList() {
+    String line = System.getProperty("line.separator");
     Builder tsv = Builder.htmlOrderedList();
     SeparatedString separatedString = tsv.getSeparatedString();
 
-    assertThat(separatedString.getSeparator(), is("\n"));
+    assertThat(separatedString.getSeparator(), is(line));
     assertThat(separatedString.getWrapBefore(), is("<li>"));
     assertThat(separatedString.getWrapAfter(), is("</li>"));
-    assertThat(separatedString.getPrefix(), is("<ol>\n"));
-    assertThat(separatedString.getSuffix(), is("\n</ol>\n"));
+    assertThat(separatedString.getPrefix(), is("<ol>"+line));
+    assertThat(separatedString.getSuffix(), is(line+"</ol>"+line));
   }
 
   /**
@@ -756,14 +762,15 @@ public class EncoderTest {
    */
   @Test
   public void testHtmlUnorderedList() {
+    String line = System.getProperty("line.separator");
     Builder tsv = Builder.htmlUnorderedList();
     SeparatedString separatedString = tsv.getSeparatedString();
 
-    assertThat(separatedString.getSeparator(), is("\n"));
+    assertThat(separatedString.getSeparator(), is(line));
     assertThat(separatedString.getWrapBefore(), is("<li>"));
     assertThat(separatedString.getWrapAfter(), is("</li>"));
-    assertThat(separatedString.getPrefix(), is("<ul>\n"));
-    assertThat(separatedString.getSuffix(), is("\n</ul>\n"));
+    assertThat(separatedString.getPrefix(), is("<ul>"+line));
+    assertThat(separatedString.getSuffix(), is(line+"</ul>"+line));
   }
 
   /**
@@ -771,13 +778,14 @@ public class EncoderTest {
    */
   @Test
   public void testStartsWith() {
+    String line = System.getProperty("line.separator");
     Builder builder = Builder.go().startsWith("~");
     SeparatedString separatedString = builder.getSeparatedString();
     assertThat(separatedString.getPrefix(), is("~"));
 
     Encoder encoder = builder.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("~one two"));
-    assertThat(encoder.addLine("three", "four").encode(), is("~one twothree four\n"));
+    assertThat(encoder.addLine("three", "four").encode(), is("~one twothree four"+line));
   }
 
   /**
@@ -785,14 +793,15 @@ public class EncoderTest {
    */
   @Test
   public void testDescribe() {
+    String line = System.getProperty("line.separator");
     Encoder encoder = Builder.htmlUnorderedList().encoder();
     String describe = encoder.describe();
-    assertThat(describe, is(startsWith("DESCRIBE:strings:=[], formatters:={}, separator:=\n, prefix:=<ul>\n, suffix:=\n</ul>\n, wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=")));
+    assertThat(describe, is(startsWith("DESCRIBE:strings:=[], formatters:={}, separator:="+line+", prefix:=<ul>"+line+", suffix:="+line+"</ul>"+line+", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=")));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     encoder = Builder.htmlOrderedList().encoder();
     describe = encoder.describe();
-    assertThat(describe, is(startsWith("DESCRIBE:strings:=[], formatters:={}, separator:=\n, prefix:=<ol>\n, suffix:=\n</ol>\n, wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,")));
+    assertThat(describe, is(startsWith("DESCRIBE:strings:=[], formatters:={}, separator:="+line+", prefix:=<ol>"+line+", suffix:="+line+"</ol>"+line+", wrapBefore:=<li>, wrapAfter:=</li>, escapeChar:=, useWhenEmpty:=, keyValueSeparator:=, closedLoop:=NotLoop, trimBlanks:=false, retainNulls:=false, retainNullString:=null, uniqueValuesOnly:=false, lineEnd:=, lineStart:=,")));
     assertThat(describe, is(endsWith("!DESCRIBE")));
 
     encoder = Builder.csv().encoder();
@@ -806,17 +815,18 @@ public class EncoderTest {
    */
   @Test
   public void testForSeparator() {
+    String line = System.getProperty("line.separator");
     Builder builder = Builder.forSeparator("~");
     SeparatedString separatedString = builder.getSeparatedString();
     assertThat(separatedString.getSeparator(), is("~"));
 
     Encoder encoder = builder.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("one~two"));
-    assertThat(encoder.addLine("three", "four").encode(), is("one~twothree~four\n"));
+    assertThat(encoder.addLine("three", "four").encode(), is("one~twothree~four"+line));
 
     encoder = builder.encoder().addLine("one", "two");
-    assertThat(encoder.encode(), is("one~two\n"));
-    assertThat(encoder.addLine("three", "four").encode(), is("one~two\nthree~four\n"));
+    assertThat(encoder.encode(), is("one~two"+line));
+    assertThat(encoder.addLine("three", "four").encode(), is("one~two"+line+"three~four"+line));
 
     encoder = builder.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("one~two"));
@@ -912,6 +922,45 @@ public class EncoderTest {
     assertThat(decoded, contains("Yes,", "this", "works."));
   }
 
+  /**
+   * Test that quoting and escape char work properly when using commplicated quotes.
+   *
+   * <p>
+   * This is quite tricky as the natural tendency is to use " but that gets confused with Java's desire to use \s. When
+   * looking at it thru the debugger it looks like a mess of double quotes and backslashes</p>
+   *
+   * <p>
+   * So here we use the "t" and "s" as they're very common and will need escaping within the values.</p>
+   */
+  @Test
+  public void testThatQuotingAndEscapingWorksWithComplicatedValues() {
+    Builder builder = Builder
+            .byCommaSpace()
+            .withEachTermWrappedWith("t\"", "\"s")
+            .withEscapeChar("~!");
+    SeparatedString separatedString = builder.getSeparatedString();
+    assertThat(separatedString.getSeparator(), is(", "));
+    assertThat(separatedString.getWrapBefore(), is("t\""));
+    assertThat(separatedString.getWrapAfter(), is("\"s"));
+    assertThat(separatedString.getEscapeChar(), is("~!"));
+
+    Encoder encoder = builder.encoder().addAll("Yes,", "this", "works.");
+    String encoded = encoder.encode();
+    assertThat(encoded, is("t\"Yes,\"s, t\"this\"s, t\"works.\"s"));
+    List<String> decoded = builder.decoder().decode(encoded);
+    assertThat(decoded, contains("Yes,", "this", "works."));
+
+    encoder = builder.encoder().addAll("Ye\"s,", "t\"hi\"s", "work\"s.");
+    encoded = encoder.encode();
+    assertThat(encoded, is("t\"Ye~!\"s,\"s, t\"t\"hi~!\"s\"s, t\"work~!\"s.\"s"));
+    decoded = builder.decoder().decode(encoded);
+    assertThat(decoded, contains("Ye\"s,", "t\"hi\"s", "work\"s."));
+  }
+
+  /**
+   * Test that the testByCommasWithQuotedTermsAndDoubleBackslashEscape() separates values with a single comma, quotes
+   * terms, and also uses a double backslash as the escape character.
+   */
   @Test
   public void testByCommasWithQuotedTermsAndDoubleBackslashEscape() {
     Builder builder = Builder.byCommasWithQuotedTermsAndDoubleBackslashEscape();
@@ -928,6 +977,9 @@ public class EncoderTest {
     assertThat(decoded, contains("Yes,", "\"this\"", "works."));
   }
 
+  /**
+   * Test that Builder.byTabs() produces the correct encoding and can be decoded from the same Builder.
+   */
   @Test
   public void testByTabs() {
     Builder builder = Builder.byTabs();
@@ -936,16 +988,30 @@ public class EncoderTest {
     assertThat(separatedString.getWrapBefore(), is(""));
     assertThat(separatedString.getWrapAfter(), is(""));
     assertThat(separatedString.getEscapeChar(), is(""));
+
+    Encoder encoder = builder.encoder().addAll("Yes,", "this", "works.");
+    assertThat(encoder.encode(), is("Yes,\tthis\tworks."));
+    assertThat(builder.decoder().decode(encoder.encode()), contains("Yes,", "this", "works."));
+
   }
 
+  /**
+   * Test that Builder.byLines() produces the correct encoding and can be decoded from the same Builder.
+   */
   @Test
   public void testByLines() {
+    String line = System.getProperty("line.separator");
+
     Builder builder = Builder.byLines();
     SeparatedString separatedString = builder.getSeparatedString();
-    assertThat(separatedString.getSeparator(), is("\n"));
+    assertThat(separatedString.getSeparator(), is(line));
     assertThat(separatedString.getWrapBefore(), is(""));
     assertThat(separatedString.getWrapAfter(), is(""));
     assertThat(separatedString.getEscapeChar(), is(""));
+
+    Encoder encoder = builder.encoder().addAll("Yes,", "this", "works.");
+    assertThat(encoder.encode(), is("Yes," + line + "this" + line + "works."));
+    assertThat(builder.decoder().decode(encoder.encode()), contains("Yes,", "this", "works."));
   }
 
   @Test
@@ -980,9 +1046,10 @@ public class EncoderTest {
 
   @Test
   public void testLineSeparated() {
+    String line = System.getProperty("line.separator");
     Builder builder = Builder.lineSeparated();
     SeparatedString separatedString = builder.getSeparatedString();
-    assertThat(separatedString.getSeparator(), is("\n"));
+    assertThat(separatedString.getSeparator(), is(line));
     assertThat(separatedString.getWrapBefore(), is(""));
     assertThat(separatedString.getWrapAfter(), is(""));
     assertThat(separatedString.getEscapeChar(), is(""));
