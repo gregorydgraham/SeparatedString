@@ -94,7 +94,7 @@ public class Builder {
   /**
    * create a builder from an existing SeparatedString.
    * 
-   * @param separatedString 
+   * @param separatedString the existing SeparatedString to base this Builder on
    */
   protected Builder(SeparatedString separatedString) {
     this.separatedString = separatedString;
@@ -656,7 +656,7 @@ public class Builder {
   /**
    * Returns the encapsulated SeparatedString.
    *
-   * @return
+   * @return the SeparatedString this builder is based on.
    */
   protected SeparatedString getSeparatedString() {
     return separatedString;
