@@ -15,8 +15,8 @@ public class StringEntry {
   private static StringEntry START_OF_LINE_MARKER = new StringEntry();
 
   private boolean hasKey = false;
-  private String key;
-  private Object entry;
+  private String key = null;
+  private Object entry = null;
 
   private StringEntry() {
   }
