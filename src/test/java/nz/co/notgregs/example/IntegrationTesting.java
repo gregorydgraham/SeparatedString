@@ -45,10 +45,18 @@ import org.junit.Test;
  */
 public class IntegrationTesting {
   
+  /**
+   * Default constructor.
+   */
   public IntegrationTesting(){
     
   }
   
+  /**
+   * 
+   * Test that encoding and decoding works with awkward values using an Encoder as the central variable.
+   *
+   */
   @Test
   public void firstTest(){
     final Encoder sepString = Builder
@@ -77,6 +85,11 @@ public class IntegrationTesting {
     assertThat(parsed[7], is("Albert \"The Pain\" Hallsburg"));
   }
   
+  /**
+   * 
+   * Test that encoding and decoding works with awkward values using an Builder as the central variable.
+   *
+   */
   @Test
   public void builderEncoderDecoderTest(){
     final Builder builder = Builder.byTabs()
