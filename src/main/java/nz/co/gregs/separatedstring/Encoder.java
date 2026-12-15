@@ -367,8 +367,7 @@ public class Encoder {
    *
    *
    * @param strings elements to be inserted
-   * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
+   * @return this Encoder 
    */
   public Encoder containing(Object... strings) {
     separatedString.containing(strings);
