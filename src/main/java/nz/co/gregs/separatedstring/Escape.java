@@ -1,33 +1,71 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * Copyright 2026 Gregory Graham.
+ *
+ * Commercial licenses are available, please contact info@gregs.co.nz for details.
+ * 
+ * This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. 
+ * To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-sa/4.0/ 
+ * or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+ * 
+ * You are free to:
+ *     Share - copy and redistribute the material in any medium or format
+ *     Adapt - remix, transform, and build upon the material
+ * 
+ *     The licensor cannot revoke these freedoms as long as you follow the license terms.               
+ *     Under the following terms:
+ *                 
+ *         Attribution - 
+ *             You must give appropriate credit, provide a link to the license, and indicate if changes were made. 
+ *             You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+ *         NonCommercial - 
+ *             You may not use the material for commercial purposes.
+ *         ShareAlike - 
+ *             If you remix, transform, or build upon the material, 
+ *             you must distribute your contributions under the same license as the original.
+ *         No additional restrictions - 
+ *             You may not apply legal terms or technological measures that legally restrict others from doing anything the 
+ *             license permits.
+ * 
+ * Check the Creative Commons website for any details, legalese, and updates.
  */
 package nz.co.gregs.separatedstring;
 
 /**
+ * A class to encapsulate escape sequences.
  *
- * @author greg
+ * <p>
+ * For instance, changing " to \" so it can be used in a String.</p>
+ *
+ * <p>
+ * A more practical example is Escape.of(",", "/,") which might be used to replaced awkward commas in a CSV that doesn't
+ * use quoting.</p>
+ *
+ * @author Gregory Graham
  */
 public class Escape {
 
   private String escapeSquence = "";
-  private boolean requiredInQuotes = false;
+  private Escape.Location requiredInQuotes = Location.NONE;
   private String replacement = "";
 
-  private Escape(String esc, String replace) {
+  private Escape(String esc, String replace, Escape.Location locn) {
     this.escapeSquence = esc;
     this.replacement = replace;
+    this.requiredInQuotes = locn;
+  }
+
+  public static Escape everywhere(String esc, String replacement) {
+    Escape escape = new Escape(esc, replacement,Location.ALL);
+    return escape;
   }
 
   public static Escape of(String esc, String replacement) {
-    Escape escape = new Escape(esc, replacement);
-    escape.requiredInQuotes = false;
+    Escape escape = new Escape(esc, replacement,Location.OUTSIDEWRAPPING);
     return escape;
   }
 
   public static Escape insideWrapping(String esc, String replacement) {
-    Escape escape = new Escape(esc, replacement);
-    escape.requiredInQuotes = true;
+    Escape escape = new Escape(esc, replacement, Location.INSIDEWRAPPING);
     return escape;
   }
 
@@ -49,11 +87,14 @@ public class Escape {
     if (escapeSquence == null || escapeSquence.isEmpty()) {
       return false;
     }
-    if (requiredInQuotes && isInQuotes) {
+    if (requiredInQuotes.equals(Location.ALL)) {
+      return true;
+    }
+    if (requiredInQuotes.equals(Location.INSIDEWRAPPING) && isInQuotes) {
       return true;
     }
     // else make sure it outside quotes and applicable to non-quoted terms
-    return !requiredInQuotes && !isInQuotes;
+    return requiredInQuotes.equals(Location.OUTSIDEWRAPPING) && !isInQuotes;
   }
 
   public String replace(String str) {
@@ -74,6 +115,10 @@ public class Escape {
 
   public String getReplacement() {
     return replacement;
+  }
+
+  private static enum Location {
+    ALL,INSIDEWRAPPING,OUTSIDEWRAPPING,NONE;
   }
 
 }
