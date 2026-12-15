@@ -70,7 +70,7 @@ public class SeparatedString {
           .withEscapeChar("\\")
           .withPrefix("DESCRIBE:")
           .withSuffix("!DESCRIBE");
-  
+
   private final ArrayList<StringEntry> strings = new ArrayList<>();
   private final HashMap<Class<?>, Function<?, String>> formatters = new HashMap<>();
 
@@ -82,7 +82,7 @@ public class SeparatedString {
   private String escapeChar = "";
   private String useWhenEmpty = "";
   private String keyValueSeparator = "";
-  private Loopiness closedLoop = Loopiness.NotLoop;
+  private Loopiness loop = Loopiness.NotLoop;
   private boolean trimBlanks = false;
   private boolean retainNulls = false;
   private String retainNullString = "null";
@@ -139,7 +139,7 @@ public class SeparatedString {
     newVersion.escapeChar = sepString.escapeChar;
     newVersion.useWhenEmpty = sepString.useWhenEmpty;
     newVersion.keyValueSeparator = sepString.keyValueSeparator;
-    newVersion.closedLoop = sepString.closedLoop;
+    newVersion.loop = sepString.loop;
     newVersion.trimBlanks = sepString.trimBlanks;
     newVersion.retainNulls = sepString.retainNulls;
     newVersion.retainNullString = sepString.getNullRepresentation();
@@ -157,11 +157,11 @@ public class SeparatedString {
   protected String describe() {
     return SeparatedString.describe(this);
   }
-  
+
   /**
    * Create a String describing the settings of the provided Object.
    *
-   * @param object
+   * @param object the object to describe
    * @return a string reflecting the contents and settings of the object.
    */
   public static String describe(Object object) {
@@ -172,7 +172,7 @@ public class SeparatedString {
       try {
         field.setAccessible(true);
         encoder.add(field.getName(), field.get(object).toString());
-      } catch(java.lang.reflect.InaccessibleObjectException ex){
+      } catch (java.lang.reflect.InaccessibleObjectException ex) {
         // do nothing because it's protected harder than usual and thus none of our business
       } catch (IllegalArgumentException | IllegalAccessException ex) {
         System.out.println("WHOOPS: " + field.getName() + " threw " + ex.getLocalizedMessage());
@@ -182,11 +182,29 @@ public class SeparatedString {
     return encoder.encode();
   }
 
+  /**
+   * Add a start line entry into this SeparatedString.
+   *
+   * <p>
+   * It's probably better to use the {@link #addLine(java.lang.String...) addLine(...)} methods instead of 
+   * {@link #startLine() } and {@link #endLine() }.
+   *
+   * @return this SeparatedString
+   */
   public SeparatedString startLine() {
     strings.add(StringEntry.getStartOfLineMarker());
     return this;
   }
 
+  /**
+   * Add a end line entry into this SeparatedString.
+   *
+   * <p>
+   * It's probably better to use the {@link #addLine(java.lang.String...) addLine(...)} methods instead of 
+   * {@link #startLine() } and {@link #endLine() }.
+   *
+   * @return this SeparatedString
+   */
   public SeparatedString endLine() {
     checkLineEndIsSet();
     strings.add(StringEntry.getEndOfLineMarker());
@@ -412,12 +430,12 @@ public class SeparatedString {
         }
       }
 
-      if (Loopiness.isClosed(this.closedLoop) && firstEntry != null && !firstEntry.equals(currentEntry)) {
+      if (Loopiness.isClosed(this.loop) && firstEntry != null && !firstEntry.equals(currentEntry)) {
         strs.append(sep).append(firstEntry);
       }
 
       String infix = strs.toString();
-      if (Loopiness.isOpen(this.closedLoop) && firstEntry != null && firstEntry.equals(currentEntry)) {
+      if (Loopiness.isOpen(this.loop) && firstEntry != null && firstEntry.equals(currentEntry)) {
         infix = infix.replaceAll(sep + currentEntry + "$", "");
       }
       return getPrefix() + infix + getSuffix();
@@ -435,12 +453,12 @@ public class SeparatedString {
     return build.toString();
   }
 
-  protected <T> String formatEntryValue(T value, List<Escape> replacements) {
+  private <T> String formatEntryValue(T value, List<Escape> replacements) {
     String string = format(value);
     return replaceSequencesInString(string, replacements, usesQuotes());
   }
 
-  protected <T> String formatEntryKey(String key, List<Escape> replacements) {
+  private <T> String formatEntryKey(String key, List<Escape> replacements) {
     if (key != null) {
       return replaceSequencesInString(key, replacements, usesQuotes()) + getKeyValueSeparator();
     } else {
@@ -448,7 +466,7 @@ public class SeparatedString {
     }
   }
 
-  protected boolean usesQuotes() {
+  private boolean usesQuotes() {
     return wrapAfter != null
             && wrapBefore != null
             && !wrapAfter.isEmpty()
@@ -497,6 +515,14 @@ public class SeparatedString {
     return result;
   }
 
+  /**
+   * Return the formatter that will be used to format objects of type T.
+   *
+   * @param <T> the Class of the object to be formatted
+   * @param object the object to be formatted
+   * @return the formatter function that will be used to format objects of type T
+   */
+  @SuppressWarnings("unchecked")
   protected <T> Function<T, String> getFormatterFor(T object) {
     return (Function<T, String>) formatters.get(object.getClass());
   }
@@ -875,10 +901,10 @@ public class SeparatedString {
    *
    * @param index index at which the specified element is to be inserted
    * @param element element to be inserted
-   * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(int index, String element) {
+  public SeparatedString add(int index, String element) throws IndexOutOfBoundsException {
     strings.add(index, StringEntry.of(element));
     return this;
   }
@@ -889,10 +915,10 @@ public class SeparatedString {
    *
    * @param index index at which the specified element is to be inserted
    * @param element element to be inserted
-   * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(int index, Object element) {
+  public SeparatedString add(int index, Object element) throws IndexOutOfBoundsException {
     strings.add(index, StringEntry.of(element));
     return this;
   }
@@ -901,10 +927,10 @@ public class SeparatedString {
    * Inserts the specified element into the list of known values.
    *
    * @param string element to be inserted
-   * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(String string) {
+  public SeparatedString add(String string) throws IndexOutOfBoundsException {
     if (string == null) {
       strings.add(null);
     } else {
@@ -917,10 +943,10 @@ public class SeparatedString {
    * Inserts the specified element into the list of known values.
    *
    * @param string element to be inserted
-   * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(Object string) {
+  public SeparatedString add(Object string) throws IndexOutOfBoundsException{
     if (string == null) {
       strings.add(null);
     } else {
@@ -941,7 +967,7 @@ public class SeparatedString {
    *
    *
    * @param strings elements to be inserted
-   * @return this
+   * @return this SeparatedString
    */
   public SeparatedString containing(Object... strings) {
     for (Object string : strings) {
@@ -1035,7 +1061,7 @@ public class SeparatedString {
    * @return this SeparatedString
    */
   public SeparatedString withClosedLoop() {
-    this.closedLoop = Loopiness.Closed;
+    this.loop = Loopiness.Closed;
     return this;
   }
 
@@ -1051,7 +1077,7 @@ public class SeparatedString {
    * @return this SeparatedString
    */
   public SeparatedString withOpenLoop() {
-    this.closedLoop = Loopiness.Open;
+    this.loop = Loopiness.Open;
     return this;
   }
 
@@ -1556,24 +1582,70 @@ public class SeparatedString {
     return retainNulls;
   }
 
+  /**
+   * return the character sequence that will be used to indicate the end of a line.
+   *
+   * <p>
+   * Usually this is System.lineSeparator() but it can be changed to anything.</p>
+   *
+   * <p>
+   * If you do change it, remember to include System.lineSeparator() if you require an actual "\n" equivalent</p>
+   *
+   * @return the characters used to indicate the end of a line.
+   */
   protected String getLineEnd() {
     return lineEnd;
   }
 
+  /**
+   * return the character sequence that will be used to indicate the beginning of a line.
+   *
+   * <p>
+   * Usually this is empty but it can be changed to anything.</p>
+   *
+   * @return the characters used to indicate the start of a line.
+   */
   protected String getLineStart() {
     return lineStart;
   }
 
+  /**
+   * Set the character sequence that will be used to indicate the beginning of a line.
+   *
+   * <p>
+   * Usually this is empty but it can be changed to anything.</p>
+   *
+   * @param lineStartSequence the character to place at the beginning of a line.
+   * @return this SeparatedString
+   */
   public SeparatedString withLineStartSequence(String lineStartSequence) {
     lineStart = lineStartSequence;
     return this;
   }
 
+  /**
+   * Set the character sequence that will be used to indicate the end of a line.
+   *
+   * <p>
+   * Usually this is System.lineSeparator() but it can be changed to anything.</p>
+   *
+   * <p>
+   * If you do change it, remember to include System.lineSeparator() if you require an actual "\n" equivalent</p>
+   *
+   * @param lineEndSequence the characters that will be used to end a line (including any System.lineSeparator()
+   * required)
+   * @return the characters used to indicate the end of a line.
+   */
   public SeparatedString withLineEndSequence(String lineEndSequence) {
     this.lineEnd = lineEndSequence;
     return this;
   }
 
+  /**
+   * Returns the string the SeparatedString will use instead of "null" for null values.
+   *
+   * @return the intended representation of null values in the encoded output.
+   */
   public String getNullRepresentation() {
     return retainNullString;
   }
@@ -1587,20 +1659,47 @@ public class SeparatedString {
     return uniqueValuesOnly;
   }
 
+  /**
+   * Returns true if the SeparatedString will start and end with the same entry.
+   *
+   * <p>
+   * if necessary, the first entry will be repeated at the end of the loop during encoding.</p>
+   *
+   * @return true if the SeparatedString is a closed loop
+   */
   protected boolean isClosedLoop() {
-    return Loopiness.Closed.equals(closedLoop);
+    return Loopiness.isClosed(loop);
   }
 
+  /**
+   * Returns true if the SeparatedString will start and end with the same entry.
+   *
+   * <p>
+   * The encoded string will be treated as an open loop and the last entry will be removed if it matches the first
+   * entry.</p>
+   *
+   * @return true if the SeparatedString is an open loop
+   */
   protected boolean isOpenLoop() {
-    return Loopiness.Open.equals(closedLoop);
+    return Loopiness.isOpen(loop);
   }
 
+  /**
+   * Returns true if the SeparatedString is not a loop and will not be altered to form a loop.
+   *
+   * @return true if the SeparatedString is not a loop
+   */
   protected boolean isNotLoop() {
-    return Loopiness.NotLoop.equals(closedLoop);
+    return Loopiness.isNotALoop(loop);
   }
 
-  protected SeparatedString withNoLoop() {
-    closedLoop = Loopiness.NotLoop;
+  /**
+   * Change this SeparatedString so that it does not behave as a loop.
+   *
+   * @return this SeparatedString.
+   */
+  public SeparatedString withNoLoop() {
+    loop = Loopiness.NotLoop;
     return this;
   }
 
@@ -1613,6 +1712,10 @@ public class SeparatedString {
 
     private static boolean isOpen(Loopiness closedLoop) {
       return Open.equals(closedLoop);
+    }
+
+    private static boolean isNotALoop(Loopiness closedLoop) {
+      return NotLoop.equals(closedLoop);
     }
   }
 
