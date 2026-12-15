@@ -45,7 +45,7 @@ public class Decoder {
   /**
    * Create a Decoder from an existing SeparatedString.
    *
-   * @param sep
+   * @param sep an existing SeparatedString.
    */
   protected Decoder(SeparatedString sep) {
     separatedString = sep;
@@ -57,16 +57,20 @@ public class Decoder {
    * <p>
    * Creates a builder with the default options.</p>
    *
-   * @return
+   * @return a new Builder
    */
   public Builder builder() {
     return new Builder(SeparatedString.copy(separatedString));
   }
 
   /**
-   * Create an encoder that will work with this decoder.
-   * 
-   * @return 
+   * Create a SeparatedString Encoder using the information from this Decoder.
+   *
+   * <p>
+   * Note that the information is copied, not shared: alterations to the Encoder or Decoder will not change the other
+   * object.</p>
+   *
+   * @return a new Encoder.
    */
   public Encoder encoder() {
     return new Encoder(SeparatedString.copy(separatedString));
@@ -75,7 +79,7 @@ public class Decoder {
   /**
    * Using this decoder, separate the supplied string into its constituent parts.
    *
-   * @param str
+   * @param str an encoded String
    * @return the values encoded in the value
    */
   public List<String> decode(String str) {
@@ -85,7 +89,7 @@ public class Decoder {
   /**
    * Using this decoder, separate the supplied string into its constituent parts.
    *
-   * @param input 
+   * @param input the encoded String to be decoded
    * @return the values encoded in the value as a List
    */
   public List<String> decodeToList(String input) {
@@ -95,7 +99,7 @@ public class Decoder {
   /**
    * Using this decoder, separate the supplied string into its constituent parts grouped by lines.
    *
-   * @param input 
+   * @param input the encoded String to decode
    * @return the values encoded in the value as a List of lines of values
    */
   public List<List<String>> decodeToLines(String input) {
@@ -105,7 +109,7 @@ public class Decoder {
   /**
    * Using this decoder, separate the supplied string into its constituent parts.
    *
-   * @param input 
+   * @param input the encoded String to decode
    * @return the values encoded in the value as an Array
    */
   public String[] decodeToArray(String input) {
@@ -115,7 +119,7 @@ public class Decoder {
   /**
    * Using this decoder, separate the supplied string into its constituent parts.
    *
-   * @param input 
+   * @param input the encoded String to decode
    * @return the values encoded in the value as a Map
    */
   public Map<String, String> decodeToMap(String input) {
@@ -124,8 +128,8 @@ public class Decoder {
 
   /**
    * Returns the SeparatedString encapsulated within this object.
-   * 
-   * @return SeparatedString
+   *
+   * @return SeparatedString the SeparatedString underlying this Decoder
    */
   protected SeparatedString getSeparatedString() {
     return separatedString;
