@@ -36,8 +36,17 @@ import java.util.Map;
 import java.util.function.Function;
 
 /**
+ * Used to encode lists of Strings and other Objects using the underlying SeparatedString.
  *
- * @author gregorygraham
+ * <p>
+ * Important methods include {@link #encode() }, {@link #encode(java.lang.String...) }, and {@link #addAll(java.lang.String...)
+ * }</p>
+ *
+ * <p>
+ * please note: while Encoder (and SeparatedString generally) supports line based additions, it is recommend that
+ * add(...) and addLine(...) be used separately as there is no robust support for commingled additions.</p>
+ *
+ * @author Gregory Graham
  */
 public class Encoder {
 
@@ -46,64 +55,143 @@ public class Encoder {
   /**
    * Create an Encoder from an existing SpeparatedString.
    *
-   * @param sep
+   * @param sep an existing SeparatedString to use with this encoder.
    */
   protected Encoder(SeparatedString sep) {
     separatedString = sep;
   }
 
+  /**
+   * Create a SeparatedString Builder using the information from this Encoder.
+   *
+   * <p>
+   * Note that the information is copied, not shared: alterations to the Encoder or Builder will not change the other
+   * object.</p>
+   *
+   * @return a new Builder.
+   */
   public Builder builder() {
     return new Builder(SeparatedString.copy(separatedString));
   }
 
+  /**
+   * Create a SeparatedString Decoder using the information from this Encoder.
+   *
+   * <p>
+   * Note that the information is copied, not shared: alterations to the Encoder or Decoder will not change the other
+   * object.</p>
+   *
+   * @return a new Decoder.
+   */
   public Decoder decoder() {
     return new Decoder(SeparatedString.copy(separatedString));
   }
 
+  /**
+   * Perform the encoding using the current state of this Encoder.
+   *
+   * @return an encoded String with the values and format of this Encoder.
+   */
   public String encode() {
     return separatedString.encode();
   }
 
+  /**
+   * Perform the encoding using the current state of this Encoder or return the parameter if the encoding is empty.
+   *
+   * @param valueIfEmpty the value to use if there is no encoding.
+   * @return an encoded String with the values and format of this Encoder, or the value provided.
+   */
   public String encodeOr(String valueIfEmpty) {
     return separatedString.isEmpty() ? valueIfEmpty : separatedString.encode();
   }
 
+  /**
+   * Perform the encoding using the current state of this Encoder.
+   *
+   * @return an encoded String with the values and format of this Encoder.
+   */
   @Override
   public String toString() {
     return separatedString.encode();
   }
 
+  /**
+   * Return a string describing the contents of this Encoder.
+   *
+   * @return an encoded String describing the contents of this Encoder
+   */
   public String describe() {
     return separatedString.describe();
   }
 
+  /**
+   * Perform the encoding using the Strings provided.
+   *
+   * <p>
+   * Only the Strings provided will be encoded, values {@link #add(java.lang.String) added} to the Encoder are
+   * ignored.</p>
+   *
+   * @param strs the Strings to encode.
+   * @return an encoded String with the provided values and format of this Encoder.
+   */
   public String encode(String... strs) {
     return separatedString.encode(strs);
   }
 
+  /**
+   * Perform the encoding using the Objects provided.
+   *
+   * <p>
+   * Only the Objects provided will be encoded, values {@link #add(java.lang.String) added} to the Encoder are
+   * ignored.</p>
+   *
+   * @param strs the Objects to encode.
+   * @return an encoded String with the provided values and format of this Encoder.
+   */
   public String encode(List<Object> strs) {
     return separatedString.encode(strs);
   }
 
+  /**
+   * Adds all items in the collection to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param index the index of where to insert the collection, 0 based.
+   * @param c the collection to be entirely inserted
+   * @return this Encoder
+   */
   public Encoder addAll(int index, Collection<?> c) {
     separatedString.addAll(index, c);
     return this;
   }
 
+  /**
+   * Adds all items in the list to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param c the collection to be entirely inserted
+   * @return this Encoder
+   */
   public Encoder addAll(List<Object> c) {
     separatedString.addAll(c);
     return this;
   }
 
+  /**
+   * Adds all items in the collection to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param set the collection to be entirely inserted
+   * @return this Encoder
+   */
   public Encoder addAll(Collection<?> set) {
     separatedString.addAll(set);
     return this;
   }
 
   /**
-   *  Adds the key/value pair to the values to be encoded.
-   * @param key
-   * @param value
+   * Adds the key/value pair to the values to be encoded.
+   *
+   * @param key the label for the value.
+   * @param value the value for the key.
    * @return this encoder
    */
   public Encoder add(String key, String value) {
@@ -111,63 +199,159 @@ public class Encoder {
     return this;
   }
 
+  /**
+   * Adds the key/value pair to the values to be encoded.
+   *
+   * @param key the label for the value.
+   * @param value the value for the key.
+   * @return this encoder
+   */
   public Encoder add(String key, Object value) {
     separatedString.add(key, value);
     return this;
   }
 
-  public Encoder addAllObjectMap(Map<String, Object> c) {
-    separatedString.addAllObjectMap(c);
+  /**
+   * Adds all items in the Map, as key/value pairs, to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param map the Map to be entirely inserted
+   * @return this Encoder
+   */
+  public Encoder addAllObjectMap(Map<String, Object> map) {
+    separatedString.addAllObjectMap(map);
     return this;
   }
 
-  public Encoder addAll(Map<String, String> c) {
-    separatedString.addAll(c);
+  /**
+   * Adds all items in the Map, as key/value pairs, to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param map the Map to be entirely inserted
+   * @return this Encoder
+   */
+  public Encoder addAll(Map<String, String> map) {
+    separatedString.addAll(map);
     return this;
   }
 
+  /**
+   * Adds Strings to this Encoder as a line.
+   *
+   * <p>
+   * If you're creating a multi-line CSV file (or similar), this will method will correct terminate and start the
+   * lines.</p>
+   *
+   * <p>
+   * It is not recommend to mix addLine(...) and add(...) in the same code even though {@link #startLine() } and 
+   * {@link #endLine() } are available.</p>
+   *
+   * @param strs Strings to add as a line
+   * @return this encoder
+   */
   public Encoder addLine(String... strs) {
     separatedString.addLine(strs);
     return this;
   }
 
+  /**
+   * Adds a blank line to this Encoder as a line.
+   *
+   * <p>
+   * If you're creating a multi-line CSV file (or similar), this will method will correct terminate and start the
+   * lines.</p>
+   *
+   * <p>
+   * It is not recommend to mix addLine(...) and add(...) in the same code even though {@link #startLine() } and 
+   * {@link #endLine() } are available.</p>
+   *
+   * @return this encoder
+   */
   public Encoder addLine() {
     separatedString.addLine();
     return this;
   }
 
+  /**
+   * Adds all the Strings to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param strs the Strings to be inserted.
+   * @return this Encoder
+   */
   public Encoder addAll(String... strs) {
     separatedString.addAll(strs);
     return this;
   }
 
+  /**
+   * Adds all the Objects, after formatting with the stringProcessor, to this Encoder for future
+   * {@link #encode() encoding}.
+   *
+   * @param <TYPE> the common Class shared by all the objects
+   * @param stringProcessor a formatter function that changes TYPE into String
+   * @param objects the objects to be formatted and added
+   * @return this Encoder
+   */
   public <TYPE> Encoder addAll(Function<TYPE, String> stringProcessor, TYPE... objects) {
     separatedString.addAll(stringProcessor, objects);
     return this;
   }
 
+  /**
+   * Adds all the Objects, after formatting with the stringProcessor, to this Encoder for future
+   * {@link #encode() encoding}.
+   *
+   * @param <TYPE> the common Class shared by all the objects
+   * @param stringProcessor a formatter function that changes TYPE into String
+   * @param objects the objects to be formatted and added
+   * @return this Encoder
+   */
   public <TYPE> Encoder addAll(Function<TYPE, String> stringProcessor, List<TYPE> objects) {
     separatedString.addAll(stringProcessor, objects);
     return this;
   }
 
+  /**
+   * Adds this String to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param index the index of where to insert the collection, 0 based.
+   * @param element the String to be inserted
+   * @return this Encoder
+   */
   public Encoder add(int index, String element) {
     separatedString.add(index, element);
     return this;
   }
 
+  /**
+   * Adds this Object to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param index the index of where to insert the collection, 0 based.
+   * @param element the Object to be inserted
+   * @return this Encoder
+   */
   public Encoder add(int index, Object element) {
     separatedString.add(index, element);
     return this;
   }
 
+  /**
+   * Adds this String to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param string the String to be inserted
+   * @return this Encoder
+   */
   public Encoder add(String string) {
     separatedString.add(string);
     return this;
   }
 
-  public Encoder add(Object string) {
-    separatedString.add(string);
+  /**
+   * Adds this Object to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param element the String to be inserted
+   * @return this Encoder
+   */
+  public Encoder add(Object element) {
+    separatedString.add(element);
     return this;
   }
 
@@ -261,11 +445,29 @@ public class Encoder {
     return separatedString;
   }
 
+  /**
+   * Add an end-of-line sequence to the Encoder.
+   *
+   * <p>
+   * It's probably better to add all your values using an {@link #addLine(java.lang.String...) } instead as keeping
+   * track of the additions, end-of-lines, and start-of-lines is what SeparatedString is trying to avoid.</p>
+   *
+   * @return this Encoder
+   */
   public Encoder endLine() {
     separatedString.endLine();
     return this;
   }
 
+  /**
+   * Add a start-of-line sequence to the Encoder.
+   *
+   * <p>
+   * It's probably better to add all your values using an {@link #addLine(java.lang.String...) } instead as keeping
+   * track of the additions, end-of-lines, and start-of-lines is what SeparatedString is trying to avoid.</p>
+   *
+   * @return this Encoder
+   */
   public Encoder startLine() {
     separatedString.startLine();
     return this;
