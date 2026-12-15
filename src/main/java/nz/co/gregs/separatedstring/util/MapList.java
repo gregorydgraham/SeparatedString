@@ -6,7 +6,6 @@
 package nz.co.gregs.separatedstring.util;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 /**
  * A map that cares about the order of insertion, or a List that takes 2 values?
