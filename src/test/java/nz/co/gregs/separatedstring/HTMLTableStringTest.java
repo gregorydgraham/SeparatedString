@@ -49,9 +49,15 @@ import org.junit.Test;
  */
 public class HTMLTableStringTest {
 
+  /**
+   * Default constructor.
+   */
   public HTMLTableStringTest() {
   }
 
+  /**
+   * Make a simple table for simple values.
+   */
   @Test
   public void testSimpleTable() {
     HTMLTableString table = new HTMLTableString();
@@ -60,6 +66,9 @@ public class HTMLTableStringTest {
     assertThat(encode, is("<table>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n</table>\n"));
   }
 
+  /**
+   * Make a simple table for simple values with a blank row.
+   */
   @Test
   public void testBlankRowTable() {
     HTMLTableString table = new HTMLTableString();
@@ -69,6 +78,9 @@ public class HTMLTableStringTest {
     assertThat(encode, is("<table>\n<tr></tr>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n</table>\n"));
   }
 
+  /**
+   * Use NULLs with the table successfully.
+   */
   @Test
   public void testNullValue() {
     HTMLTableString table = new HTMLTableString();
@@ -94,6 +106,9 @@ public class HTMLTableStringTest {
     assertThat(encode, is("<table>\n<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>\n<tr><td>Alice</td><td></td><td>Cindy</td><td>Dorothy</td></tr>\n</table>\n"));
   }
 
+  /**
+   * Check that isEmpty correctly reports the status of the tables quantity.
+   */
   @Test
   public void testIsEmpty() {
     HTMLTableString table = new HTMLTableString();
@@ -106,6 +121,9 @@ public class HTMLTableStringTest {
     assertThat(table.isEmpty(), is(false));
   }
 
+  /**
+   * Check that isNotEmpty correctly reports the status of the tables quantity.
+   */
   @Test
   public void testIsNotEmpty() {
     HTMLTableString table = new HTMLTableString();
@@ -118,6 +136,9 @@ public class HTMLTableStringTest {
     assertThat(table.isNotEmpty(), is(true));
   }
 
+  /**
+   * Check that we can clear the table's contents using removeAll(String...).
+   */
   @Test
   public void testRemoveAllStringArray() {
     HTMLTableString table = new HTMLTableString();
@@ -132,6 +153,9 @@ public class HTMLTableStringTest {
     assertThat(table.isNotEmpty(), is(false));
   }
 
+  /**
+   * Check that we can clear the table's contents using removeAll(List&lt;String&gt;).
+   */
   @Test
   public void testRemoveAllList() {
     HTMLTableString table = new HTMLTableString();
@@ -146,6 +170,9 @@ public class HTMLTableStringTest {
     assertThat(table.isNotEmpty(), is(false));
   }
 
+  /**
+   * check that formatters can be used successfully.
+   */
   @Test
   public void testFormatting() {
     String ukFormat = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.FULL, FormatStyle.MEDIUM, Chronology.ofLocale(Locale.UK), Locale.UK);
@@ -159,6 +186,10 @@ public class HTMLTableStringTest {
     assertThat(encode, is("<table>\n<tr><td>" + formatDates.format(instant) + "</td><td>5</td><td>6</td><td>7</td></tr>\n</table>\n"));
   }
 
+  /**
+   * Check that we can decode a table to lines.
+ *
+   */
   @Test
   public void testParseToLines() {
     HTMLTableString table = new HTMLTableString();
