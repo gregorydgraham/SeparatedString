@@ -408,19 +408,6 @@ public class Builder {
   }
 
   /**
-   * Provides a value to be used whenever the encoded result would be empty.
-   *
-   * @param string a string to use instead of returning an empty string while encoding.
-   * @return this SeparatedString
-   * @deprecated use {@link #withEmptyStringAs(java.lang.String) } instead.
-   */
-  @Deprecated
-  public final Builder useWhenEmpty(String string) {
-    separatedString.useWhenEmpty(string);
-    return this;
-  }
-
-  /**
    * The character sequence that should be at the beginning of every line, probably nothing.
    * 
    * @param lineStartSequence the sequence used at the beginning of a line 

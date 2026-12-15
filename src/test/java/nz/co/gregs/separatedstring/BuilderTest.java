@@ -311,6 +311,17 @@ public class BuilderTest {
   }
 
   /**
+   * Check that the {@link Builder#withSuffix(java.lang.String) } method works
+   */
+  @Test
+  public void testEndsWith() {
+    Builder builder = Builder.start();
+    builder.endsWith("!");
+    SeparatedString separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getSuffix(), is("!"));
+  }
+
+  /**
    * Check that the {@link Builder#withNullsRetained(boolean) } method works
    */
   @Test
