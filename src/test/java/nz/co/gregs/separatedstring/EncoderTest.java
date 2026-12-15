@@ -1018,7 +1018,7 @@ public class EncoderTest {
    * Check that spaceSeparated() produces values separated by spaces and can be decoded easily.
    *
    * <p>
-   * also check that spaces can be escaped if necessary.<p>
+   * also check that spaces can be escaped if necessary.</p>
    */
   @Test
   public void testSpaceSeparated() {
@@ -1043,7 +1043,7 @@ public class EncoderTest {
    * Check that commaSeparated() produces values separated by commas and can be decoded easily.
    *
    * <p>
-   * also check that comma escaping works.<p>
+   * also check that comma escaping works.</p>
    */
   @Test
   public void testCommaSeparated() {
