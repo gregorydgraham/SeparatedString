@@ -75,13 +75,20 @@ public class SeparatedString {
   private String escapeChar = "";
   private String useWhenEmpty = "";
   private String keyValueSeparator = "";
-  private ClosedLoop closedLoop = ClosedLoop.NotLoop;
+  private Loopiness closedLoop = Loopiness.NotLoop;
   private boolean trimBlanks = false;
   private boolean retainNulls = false;
   private String retainNullString = "null";
   private boolean uniqueValuesOnly = false;
   private String lineEnd = "";
   private String lineStart = "";
+
+  SeparatedString() {
+  }
+
+  protected static SeparatedString copy(SeparatedString old) {
+    return duplicateSettingsOf(old);
+  }
 
   /**
    * Start creating your SeparatedString with a Builder, then turn it into an Encoder or Decoder to process Objects and
@@ -160,25 +167,6 @@ public class SeparatedString {
     checkLineEndIsSet();
     strings.add(StringEntry.getEndOfLineMarker());
     return this;
-  }
-
-  public enum ClosedLoop {
-    Closed, Open, NotLoop;
-
-    private static boolean isClosed(ClosedLoop closedLoop) {
-      return Closed.equals(closedLoop);
-    }
-
-    private static boolean isOpen(ClosedLoop closedLoop) {
-      return Open.equals(closedLoop);
-    }
-  }
-
-  SeparatedString() {
-  }
-
-  protected static SeparatedString copy(SeparatedString old) {
-    return duplicateSettingsOf(old);
   }
 
   /**
@@ -400,12 +388,12 @@ public class SeparatedString {
         }
       }
 
-      if (ClosedLoop.isClosed(this.closedLoop) && firstEntry != null && !firstEntry.equals(currentEntry)) {
+      if (Loopiness.isClosed(this.closedLoop) && firstEntry != null && !firstEntry.equals(currentEntry)) {
         strs.append(sep).append(firstEntry);
       }
 
       String infix = strs.toString();
-      if (ClosedLoop.isOpen(this.closedLoop) && firstEntry != null && firstEntry.equals(currentEntry)) {
+      if (Loopiness.isOpen(this.closedLoop) && firstEntry != null && firstEntry.equals(currentEntry)) {
         infix = infix.replaceAll(sep + currentEntry + "$", "");
       }
       return getPrefix() + infix + getSuffix();
@@ -514,7 +502,7 @@ public class SeparatedString {
     // the key/value relationship is handled by the <String, String> entry class
     // and duplicate etc handling is covered in addToList()
     List<Escape> list = new ArrayList<>(8);
-    list.add(Escape.everywhere(escapeChar, escapeChar+escapeChar));
+    list.add(Escape.everywhere(escapeChar, escapeChar + escapeChar));
     list.add(Escape.of(separator, escapeChar + separator));
     list.add(Escape.of(keyValueSeparator, escapeChar + keyValueSeparator));
     list.add(Escape.of(prefix, escapeChar + prefix));
@@ -1023,7 +1011,7 @@ public class SeparatedString {
    * @return this SeparatedString
    */
   public SeparatedString withClosedLoop() {
-    this.closedLoop = ClosedLoop.Closed;
+    this.closedLoop = Loopiness.Closed;
     return this;
   }
 
@@ -1039,7 +1027,7 @@ public class SeparatedString {
    * @return this SeparatedString
    */
   public SeparatedString withOpenLoop() {
-    this.closedLoop = ClosedLoop.Open;
+    this.closedLoop = Loopiness.Open;
     return this;
   }
 
@@ -1363,20 +1351,6 @@ public class SeparatedString {
 
   }
 
-  private class ParseResults {
-
-    private final List<List<String>> lines = new ArrayList<>();
-    private final List<String> values = new ArrayList<>();
-
-    public List<List<String>> getLines() {
-      return lines;
-    }
-
-    public List<String> getValues() {
-      return values;
-    }
-  }
-
   private void checkUniquenessRequirementsAndAdd(List<String> list, String candidate, Set<String> previousEntries, List<String> currentLine) {
     if (isUniqueValuesOnly()) {
       if (!previousEntries.contains(candidate)) {
@@ -1590,20 +1564,46 @@ public class SeparatedString {
   }
 
   protected boolean isClosedLoop() {
-    return ClosedLoop.Closed.equals(closedLoop);
+    return Loopiness.Closed.equals(closedLoop);
   }
 
   protected boolean isOpenLoop() {
-    return ClosedLoop.Open.equals(closedLoop);
+    return Loopiness.Open.equals(closedLoop);
   }
 
   protected boolean isNotLoop() {
-    return ClosedLoop.NotLoop.equals(closedLoop);
+    return Loopiness.NotLoop.equals(closedLoop);
   }
 
   protected SeparatedString withNoLoop() {
-    closedLoop = ClosedLoop.NotLoop;
+    closedLoop = Loopiness.NotLoop;
     return this;
+  }
+
+  private enum Loopiness {
+    Closed, Open, NotLoop;
+
+    private static boolean isClosed(Loopiness closedLoop) {
+      return Closed.equals(closedLoop);
+    }
+
+    private static boolean isOpen(Loopiness closedLoop) {
+      return Open.equals(closedLoop);
+    }
+  }
+
+  private class ParseResults {
+
+    private final List<List<String>> lines = new ArrayList<>();
+    private final List<String> values = new ArrayList<>();
+
+    public List<List<String>> getLines() {
+      return lines;
+    }
+
+    public List<String> getValues() {
+      return values;
+    }
   }
 
 }
