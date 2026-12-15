@@ -569,7 +569,7 @@ public class Builder {
    * @return a SeparateString
    */
   public static Builder byCommasWithQuotedTermsAndBackslashEscape() {
-    return forSeparator(", ")
+    return forSeparator(",")
             .withThisBeforeEachTerm("\"")
             .withThisAfterEachTerm("\"")
             .withEscapeChar("\\");
