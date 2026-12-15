@@ -931,7 +931,6 @@ public class SeparatedString {
    *
    * @param strings elements to be inserted
    * @return this
-   * @throws IndexOutOfBoundsException {@inheritDoc}
    */
   public SeparatedString containing(Object... strings) {
     for (Object string : strings) {
