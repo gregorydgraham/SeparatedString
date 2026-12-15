@@ -137,8 +137,8 @@ public class SeparatedString {
             .forSeparator(", ")
             .withKeyValueSeparator(":=")
             .withEscapeChar("\\")
-            .withPrefix("[")
-            .withSuffix("]")
+            .withPrefix("DESCRIBE:")
+            .withSuffix("!DESCRIBE")
             .encoder();
     for (Field field : fields) {
       try {
@@ -371,7 +371,7 @@ public class SeparatedString {
           sep = "";
         } else {
           // now get the formatted value
-          String entryString = formatStringEntry(entry);
+          String entryString = formatStringEntry(entry, getReplacementSequences());
           if (entryString.isEmpty()) {
             if (trimBlanks) {
               // if it's empty and we're trimming blanks we don't need to handle the value any further
@@ -413,23 +413,35 @@ public class SeparatedString {
     }
   }
 
-  private String formatStringEntry(StringEntry element) {
+  private String formatStringEntry(StringEntry element, List<Escape> replacements) {
     StringBuilder build = new StringBuilder();
     if (element != null) {
-      if (element.hasKey()) {
-        build.append(replaceSequencesInString(element.getKey(), getReplacementSequences()));
-        build.append(getKeyValueSeparator());
-      }
-      build.append(formatEntryValue(element.getValue()));
+      build.append(formatEntryKey(element.getKey(), replacements));
+      build.append(formatEntryValue(element.getValue(), replacements));
     } else {
-      build.append(formatEntryValue(element));
+      build.append(formatEntryValue(element, replacements));
     }
     return build.toString();
   }
 
-  protected <T> String formatEntryValue(T value) {
+  protected <T> String formatEntryValue(T value, List<Escape> replacements) {
     String string = format(value);
-    return replaceSequencesInString(string, getReplacementSequences());
+    return replaceSequencesInString(string, replacements, usesQuotes());
+  }
+
+  protected <T> String formatEntryKey(String key, List<Escape> replacements) {
+    if (key != null) {
+      return replaceSequencesInString(key, replacements, usesQuotes()) + getKeyValueSeparator();
+    } else {
+      return "";
+    }
+  }
+
+  protected boolean usesQuotes() {
+    return wrapAfter != null
+            && wrapBefore != null
+            && !wrapAfter.isEmpty()
+            && !wrapBefore.isEmpty();
   }
 
   /**
@@ -493,7 +505,7 @@ public class SeparatedString {
     return this;
   }
 
-  private synchronized MapList<String, String> getCtrlSequences() {
+  private synchronized List<Escape> getCtrlSequences() {
     // the collection we want could be 
     // a map as its a key/value relationship
     // or a set as we don't want duplicate entries
@@ -502,34 +514,26 @@ public class SeparatedString {
     //
     // the key/value relationship is handled by the <String, String> entry class
     // and duplicate etc handling is covered in addToList()
-    MapList<String, String> list = new MapList<>(8);
-    // the escape sequence needs to be first so we don't escape our own escapes
-    list.add(escapeChar, escapeChar + escapeChar);
-    list.add(separator, escapeChar + separator);
-    list.add(keyValueSeparator, escapeChar + keyValueSeparator);
-    list.add(prefix, escapeChar + prefix);
-    list.add(suffix, escapeChar + suffix);
-    list.add(useWhenEmpty, escapeChar + useWhenEmpty);
-    list.add(wrapAfter, escapeChar + wrapAfter);
-    list.add(wrapBefore, escapeChar + wrapBefore);
-    list.add(wrapBefore, escapeChar + wrapBefore);
+    List<Escape> list = new ArrayList<>(8);
+    list.add(Escape.of(escapeChar, escapeChar+escapeChar));
+    list.add(Escape.insideWrapping(escapeChar, escapeChar+escapeChar));
+    list.add(Escape.of(separator, escapeChar + separator));
+    list.add(Escape.of(keyValueSeparator, escapeChar + keyValueSeparator));
+    list.add(Escape.of(prefix, escapeChar + prefix));
+    list.add(Escape.of(suffix, escapeChar + suffix));
+    list.add(Escape.of(useWhenEmpty, escapeChar + useWhenEmpty));
+    list.add(Escape.insideWrapping(wrapAfter, escapeChar + wrapAfter));
+    list.add(Escape.of(wrapBefore, escapeChar + wrapBefore));
     return list;
   }
 
-  private String replaceSequencesInString(String s, MapList<String, String> sequences) {
+  private String replaceSequencesInString(String s, List<Escape> sequences, boolean isInQuotes) {
     if (s == null) {
       return s;
     } else {
       String result = s;
-      for (var seq : sequences) {
-        final String seqKey = seq.getKey();
-        if (seqKey != null && !seqKey.isEmpty()) {
-          String value = seq.getValue();
-          if (value == null || value.isEmpty()) {
-            value = "";
-          }
-          result = result.replace(seqKey, value);
-        }
+      for (Escape seq : sequences) {
+        result = seq.replace(result, isInQuotes);
       }
       if (trimBlanks) {
         result = result.replaceAll("^ *", "");
@@ -575,6 +579,7 @@ public class SeparatedString {
    */
   public SeparatedString removeAll(List<Object> baddies) {
     final StringEntry[] safeArray = strings.toArray(new StringEntry[]{});
+    final List<Escape> replacements = getReplacementSequences();
     for (StringEntry next : safeArray) {
       if (next.hasKey()) {
         final String key = next.getKey();
@@ -585,7 +590,7 @@ public class SeparatedString {
         final Object value = next.getValue();
         if (value != null && baddies.contains(value)) {
           strings.remove(next);
-        } else if (baddies.contains(formatEntryValue(value))) {
+        } else if (baddies.contains(formatEntryValue(value, replacements))) {
           strings.remove(next);
         }
       }
@@ -1283,7 +1288,7 @@ public class SeparatedString {
         // OK, we checked everything and it still looks like the beginning of a line so jump forward
         // move past the LineStart sequence but remember we'll increment at the end of the loop
         i = i + getLineStart().length() - 1;
-      } else if (hasQuoting && str.startsWith(quoteStart)) {
+      } else if (!isInQuotes && hasQuoting && str.startsWith(quoteStart)) {
         if (quotesAreEqual) {
           // turn the quotes on and off as required
           isInQuotes = !isInQuotes;
@@ -1292,7 +1297,7 @@ public class SeparatedString {
         }
         // move past the escape sequence but remember we'll increment at the end of the loop
         i = i + quoteStart.length() - 1;
-      } else if (hasQuoting && str.startsWith(quoteEnd)) {
+      } else if (isInQuotes && hasQuoting && str.startsWith(quoteEnd)) {
         if (quotesAreEqual) {
           // turn the quotes on and off as required
           isInQuotes = !isInQuotes;
@@ -1396,7 +1401,7 @@ public class SeparatedString {
    * @return the values found
    */
   public String[] parseToArray(String input) {
-    return parseToList(input).toArray(new String[0]);
+    return parseToList(input).toArray(String[]::new);
   }
 
   /**
@@ -1534,7 +1539,7 @@ public class SeparatedString {
    *
    * @return the list of replacement sequences
    */
-  public MapList<String, String> getReplacementSequences() {
+  public List<Escape> getReplacementSequences() {
     return getCtrlSequences();
   }
 

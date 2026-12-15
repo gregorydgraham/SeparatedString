@@ -470,7 +470,7 @@ public class BuilderTest {
   public void testByCommasWithQuotedTermsAndBackslashEscape() {
     Builder builder = Builder.byCommasWithQuotedTermsAndBackslashEscape();
     SeparatedString separatedString = builder.getSeparatedString();
-    MatcherAssert.assertThat(separatedString.getSeparator(), is(", "));
+    MatcherAssert.assertThat(separatedString.getSeparator(), is(","));
     MatcherAssert.assertThat(separatedString.getWrapBefore(), is("\""));
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("\""));
     MatcherAssert.assertThat(separatedString.getEscapeChar(), is("\\"));
