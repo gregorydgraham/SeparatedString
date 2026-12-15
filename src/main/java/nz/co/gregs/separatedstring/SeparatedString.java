@@ -32,7 +32,6 @@ package nz.co.gregs.separatedstring;
 
 import java.lang.reflect.Field;
 import java.util.*;
-import nz.co.gregs.separatedstring.util.MapList;
 import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
