@@ -798,6 +798,24 @@ public class SeparatedString {
   }
 
   /**
+   * Adds all values as a line within this SeparatedString.
+   *
+   * <p>
+   * When multi-line data is being used use add line to insert the values as a whole line.</p>
+   *
+   * @param pairs several strings to be added as values
+   * @return this SeparatedString
+   */
+  public SeparatedString addLine(KeyValue... pairs) {
+    startLine();
+    for (var pair : pairs) {
+      strings.add(new StringEntry(pair.getKey(), pair.getValue()));
+    }
+    endLine();
+    return this;
+  }
+
+  /**
    * Adds a line marker to the current contents of the SeparatedString.
    *
    * <p>
@@ -939,6 +957,20 @@ public class SeparatedString {
       strings.add(null);
     } else {
       strings.add(StringEntry.of(string.toString()));
+    }
+    return this;
+  }
+
+  /**
+   * Inserts the specified element into the list of known values.
+   *
+   * @param pairs all the key/value pairs
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   */
+  public SeparatedString add(KeyValue... pairs) throws IndexOutOfBoundsException{
+    for (KeyValue pair : pairs) {
+      strings.add(StringEntry.of(pair.getKey(), pair.getValue()));
     }
     return this;
   }

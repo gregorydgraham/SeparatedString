@@ -343,6 +343,19 @@ public class EncoderTest {
   }
 
   /**
+   * Check that all of a set can be added.
+   *
+   */
+  @Test
+  public void testAddKeyValueWithKeyValues() {
+    Encoder encoder = Builder.start().withEscapeChar("~").withKeyValueSeparator(":>").encoder();
+    SeparatedString separatedString = encoder.getSeparatedString();
+    assertThat(separatedString.getEscapeChar(), is("~"));
+    encoder.add(KeyValue.of("a", 1), KeyValue.of("b", 2.3), KeyValue.of("c", Instant.EPOCH), KeyValue.of("d", ":>"));
+    assertThat(encoder.encode(), is("a:>1 b:>2.3 c:>1970-01-01T00:00:00Z d:>~:>"));
+  }
+
+  /**
    * Check that a map of key/value pairs can be successfully added and processed when the values are arbitrary objects.
    */
   @Test
@@ -382,12 +395,18 @@ public class EncoderTest {
   @Test
   public void testAddLineStringArray() {
     String line = System.getProperty("line.separator");
-    Encoder encoder = Builder.start().encoder();
+    Encoder encoder = Builder.start().withKeyValueSeparator("=").encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
             .addLine("a", "b", "c", "d", "e")
-            .addLine("1", "2", "3");
-    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + "1 2 3" + line));
+            .addLine("1", "2", "3")
+            .addLine(KeyValue.of("A", "a"), KeyValue.of("B", "b"), KeyValue.of("1"));
+    assertThat(encoder.encode(), is(
+            "a b c d e" + line
+            + "a b c d e" + line
+            + "1 2 3" + line
+            + "A=a B=b 1" + line
+    ));
   }
 
   /**
