@@ -67,6 +67,11 @@
     </properties>
   
     <distributionManagement>
+        <repository>
+            <id>github</id> <!-- Must match the server ID in settings.xml -->
+            <name>GitHub Packages</name>
+            <url>https://github.com</url>
+        </repository>
     </distributionManagement>
   
     <profiles>
