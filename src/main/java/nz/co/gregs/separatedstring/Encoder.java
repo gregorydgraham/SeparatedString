@@ -270,6 +270,36 @@ public class Encoder {
   }
 
   /**
+   * Adds key value pairs to this Encoder as a line.
+   *
+   * <p>
+   * If you're creating a multi-line CSV file (or similar), this will method will correctly terminate and start the
+   * lines.</p>
+   *
+   * <p>
+   * It is not recommend to mix addLine(...) and add(...) in the same code even though {@link #startLine() } and 
+   * {@link #endLine() } are available.</p>
+   *
+   * @param pairs key/value pairs to add as a line
+   * @return this encoder
+   */
+  public Encoder addLine(KeyValue... pairs) {
+    separatedString.addLine(pairs);
+    return this;
+  }
+
+  /**
+   * Adds key value pairs to this Encoder.
+   *
+   * @param pairs key/value pairs to add as a line
+   * @return this encoder
+   */
+  public Encoder add(KeyValue... pairs) {
+    separatedString.add(pairs);
+    return this;
+  }
+
+  /**
    * Adds a blank line to this Encoder as a line.
    *
    * <p>
