@@ -30,14 +30,10 @@
  */
 package nz.co.gregs.separatedstring;
 
-import java.awt.Color;
 import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import org.junit.Test;
@@ -289,17 +285,17 @@ public class DecoderTest {
   @Test
   public void testDecodeToArrayString() {
     Encoder encoder = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").encoder();
-    encoder.add("a", "1");
-    encoder.add("b", "2");
+    encoder.add(Map.entry("a", "1"));
+    encoder.add(Map.entry("b", "2"));
     SeparatedString separatedString = encoder.getSeparatedString();
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
     assertThat(encoder.encode(), is("a=1 b=2"));
 
     encoder = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").encoder();
-    encoder.add("a", "1");
-    encoder.add("b", "2");
-    encoder.add("a", "1");
-    encoder.add("b", "2");
+    encoder.add(Map.entry("a", "1"));
+    encoder.add(Map.entry("b", "2"));
+    encoder.add(Map.entry("a", "1"));
+    encoder.add(Map.entry("b", "2"));
     separatedString = encoder.getSeparatedString();
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
     assertThat(encoder.encode(), is("a=1 b=2"));

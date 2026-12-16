@@ -190,22 +190,39 @@ public class Encoder {
   /**
    * Adds the key/value pair to the values to be encoded.
    *
+   * @deprecated use {@link #addKeyValue(java.lang.String, java.lang.Object)  } instead
    * @param key the label for the value.
    * @param value the value for the key.
    * @return this encoder
+   * @deprecated use {@link #addKeyValue(String, String)} instead
    */
+  @Deprecated
   public Encoder add(String key, String value) {
-    separatedString.add(key, value);
+    separatedString.addKeyValue(key, value);
+    return this;
+  }
+
+  /**
+   * Adds the key/value pair to the values to be encoded.
+   * 
+   * @param key the key for this value
+   * @param value the value for this key
+   * @return this encoder
+   */
+  public Encoder addKeyValue(String key, Object value) {
+    separatedString.addKeyValue(key, value);
     return this;
   }
 
   /**
    * Adds the key/value pair to the values to be encoded.
    *
+   * @deprecated use {@link #addKeyValue(java.lang.String, java.lang.Object)  } instead
    * @param key the label for the value.
    * @param value the value for the key.
    * @return this encoder
    */
+  @Deprecated
   public Encoder add(String key, Object value) {
     separatedString.add(key, value);
     return this;

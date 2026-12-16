@@ -213,6 +213,30 @@ public class EncoderTest {
   }
 
   /**
+   * Check that key/value strings can be added individually.
+   *
+   */
+  @Test
+  public void testAddStringObject() {
+    Encoder encoder = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").encoder();
+    encoder.add("a", 1);
+    encoder.add("b", 2);
+    SeparatedString separatedString = encoder.getSeparatedString();
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(encoder.encode(), is("a=1 b=2"));
+
+    encoder = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").encoder();
+    encoder.add("a", 1);
+    encoder.add("b", 2);
+    encoder.add("a", 1);
+    encoder.add("b", 2);
+    separatedString = encoder.getSeparatedString();
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(encoder.encode(), is("a=1 b=2"));
+
+  }
+
+  /**
    * Check that encoding can have a default.
    *
    */
@@ -220,9 +244,35 @@ public class EncoderTest {
   public void testEncodeOr() {
     Encoder encoder = Builder.start().withKeyValueSeparator("=").encoder();
     assertThat(encoder.encodeOr("this is empty"), is("this is empty"));
-    encoder.add("a", "1");
-    encoder.add("b", "2");
+    encoder.addKeyValue("a", "1");
+    encoder.addKeyValue("b", "2");
     assertThat(encoder.encodeOr("this is empty"), is("a=1 b=2"));
+  }
+
+  /**
+   * Check that toString() encodes.
+   *
+   */
+  @Test
+  public void testToString() {
+    Encoder encoder = Builder.start().withKeyValueSeparator("=").encoder();
+    assertThat(encoder.toString(), is(""));
+    encoder.addKeyValue("a", "1");
+    encoder.addKeyValue("b", "2");
+    assertThat(encoder.toString(), is("a=1 b=2"));
+  }
+
+  /**
+   * Check that encode() encodes.
+   *
+   */
+  @Test
+  public void testEncode() {
+    Encoder encoder = Builder.start().withKeyValueSeparator("=").encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addKeyValue("a", "1");
+    encoder.addKeyValue("b", "2");
+    assertThat(encoder.encode(), is("a=1 b=2"));
   }
 
   /**
@@ -281,14 +331,14 @@ public class EncoderTest {
    *
    */
   @Test
-  public void testAddStringObject() {
+  public void testAddKeyValue() {
     Encoder encoder = Builder.start().withEscapeChar("~").withKeyValueSeparator(":>").encoder();
     SeparatedString separatedString = encoder.getSeparatedString();
     assertThat(separatedString.getEscapeChar(), is("~"));
-    encoder.add("a", 1);
-    encoder.add("b", 2.3);
-    encoder.add("c", Instant.EPOCH);
-    encoder.add("d", ":>");
+    encoder.addKeyValue("a", 1);
+    encoder.addKeyValue("b", 2.3);
+    encoder.addKeyValue("c", Instant.EPOCH);
+    encoder.addKeyValue("d", ":>");
     assertThat(encoder.encode(), is("a:>1 b:>2.3 c:>1970-01-01T00:00:00Z d:>~:>"));
   }
 
@@ -698,6 +748,21 @@ public class EncoderTest {
     Encoder encoder = builder.encoder().addAll("one", "two");
     assertThat(encoder.encode(), is("one two"));
     assertThat(encoder.addLine("three", "four").encode(), is("one two~!three four" + line));
+  }
+
+  /**
+   * check that we can add a line start sequence
+   */
+  @Test
+  public void testStartLine() {
+    Builder builder = Builder.start();
+    builder.withLineStartSequence("~!");
+    SeparatedString separatedString = builder.getSeparatedString();
+    assertThat(separatedString.getLineStart(), is("~!"));
+
+    Encoder encoder = builder.encoder().addAll("one", "two");
+    assertThat(encoder.encode(), is("one two"));
+    assertThat(encoder.startLine().addAll("three", "four").encode(), is("one two~!three four"));
   }
 
   /**

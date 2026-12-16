@@ -683,10 +683,12 @@ public class SeparatedString {
   /**
    * Adds the key and value to the values within this SeparatedString.
    *
+   * @deprecated use {@link #addKeyValue(java.lang.String, java.lang.Object) }
    * @param key the label for the value
    * @param value the value to be stored
    * @return this SeparatedString
    */
+  @Deprecated
   public SeparatedString add(String key, String value) {
     strings.add(StringEntry.of(key, value));
     return this;
@@ -695,10 +697,12 @@ public class SeparatedString {
   /**
    * Adds the key and value to the values within this SeparatedString.
    *
+   * @deprecated  use {@link #addKeyValue(java.lang.String, java.lang.Object) } instead.
    * @param key the label for the value
    * @param value the value to be stored
    * @return this SeparatedString
    */
+  @Deprecated
   public SeparatedString add(String key, Object value) {
     strings.add(StringEntry.of(key, value));
     return this;
@@ -737,7 +741,7 @@ public class SeparatedString {
    */
   public SeparatedString addAll(Map<String, String> parsed) {
     for (Map.Entry<String, String> entry : parsed.entrySet()) {
-      add(entry.getKey(), entry.getValue());
+      addKeyValue(entry.getKey(), entry.getValue());
     }
     return this;
   }
@@ -935,6 +939,23 @@ public class SeparatedString {
       strings.add(null);
     } else {
       strings.add(StringEntry.of(string.toString()));
+    }
+    return this;
+  }
+
+  /**
+   * Inserts the specified element into the list of known values.
+   *
+   * @param key the key for this value
+   * @param value the value for this key
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   */
+  public SeparatedString addKeyValue(String key, Object value) throws IndexOutOfBoundsException{
+    if (key == null) {
+      strings.add(null);
+    } else {
+      strings.add(StringEntry.of(key, value));
     }
     return this;
   }

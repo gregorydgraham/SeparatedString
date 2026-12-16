@@ -95,17 +95,6 @@ public class StringEntry {
    * @param value the value to of this key
    * @return a new StringEntry
    */
-  public static StringEntry of(String key, String value) {
-    return new StringEntry(key, value);
-  }
-
-  /**
-   * Create a new entry with the key and value supplied.
-   *
-   * @param key the key for this value
-   * @param value the value to of this key
-   * @return a new StringEntry
-   */
   public static StringEntry of(String key, Object value) {
     return new StringEntry(key, value);
   }

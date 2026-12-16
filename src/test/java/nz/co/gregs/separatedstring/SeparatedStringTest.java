@@ -293,6 +293,7 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
     assertThat(separatedString.hasAsymetricWrapping(), is(true));
   }
+
   /**
    * Test that wrappingBefore can be set easily
    */
@@ -336,7 +337,7 @@ public class SeparatedStringTest {
     SeparatedString separatedString = builder.getSeparatedString();
     MatcherAssert.assertThat(separatedString.getSuffix(), is("!"));
   }
-  
+
   /**
    * Test that suffix can be set easily
    */
@@ -478,5 +479,51 @@ public class SeparatedStringTest {
     assertThat(describe, startsWith("DESCRIBE:CASE_INSENSITIVE_ORDER:=java.lang.String$CaseInsensitiveComparator"));
     assertThat(describe, containsString(", UNICODE_CASEFOLD_ORDER:=java.lang.String$FoldCaseComparator"));
     assertThat(describe, endsWith("!DESCRIBE"));
+  }
+
+
+  /**
+   * Check that key/value strings can be added individually.
+   *
+   */
+  @Test
+  public void testAddStringString() {
+    SeparatedString separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add("a", "1");
+    separatedString.add("b", "2");
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
+
+    separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add("a", "1");
+    separatedString.add("b", "2");
+    separatedString.add("a", "1");
+    separatedString.add("b", "2");
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
+
+  }
+  
+  /**
+   * Check that key/value strings can be added individually.
+   *
+   */
+  @Test
+  public void testAddStringObject() {
+    SeparatedString separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add("a", 1);
+    separatedString.add("b", 2);
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
+
+    separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add("a", 1);
+    separatedString.add("b", 2);
+    separatedString.add("a", 1);
+    separatedString.add("b", 2);
+    separatedString.add("c", 3);
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
+
   }
 }
