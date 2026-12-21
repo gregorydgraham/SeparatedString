@@ -276,6 +276,23 @@ public class EncoderTest {
   }
 
   /**
+   * Check that encode() encodes.
+   *
+   */
+  @Test
+  public void testEncodeWithBlanksTrimmed() {
+    Encoder encoder = Builder.start().withBlanksTrimmed().encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addAll("a", "1");
+    encoder.add("");
+    encoder.add("");
+    encoder.addAll("b", "2");
+    encoder.addAll("","");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is("a 1 b 2 c 3"));
+  }
+
+  /**
    * Check that all of a list can be added.
    *
    */

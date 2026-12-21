@@ -510,20 +510,28 @@ public class SeparatedStringTest {
    */
   @Test
   public void testAddStringObject() {
-    SeparatedString separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    SeparatedString separatedString = Builder
+            .start()
+            .withOnlyUniqueValues()
+            .withKeyValueSeparator("=")
+            .getSeparatedString();
     separatedString.add("a", 1);
     separatedString.add("b", 2);
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
     assertThat(separatedString.encode(), is("a=1 b=2"));
 
-    separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString = Builder
+            .start()
+            .withOnlyUniqueValues()
+            .withKeyValueSeparator("=")
+            .getSeparatedString();
     separatedString.add("a", 1);
     separatedString.add("b", 2);
     separatedString.add("a", 1);
     separatedString.add("b", 2);
     separatedString.add("c", 3);
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
-    assertThat(separatedString.encode(), is("a=1 b=2"));
+    assertThat(separatedString.encode(), is("a=1 b=2 c=3"));
 
   }
 }

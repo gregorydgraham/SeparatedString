@@ -404,7 +404,7 @@ public class SeparatedString {
           if (entryString.isEmpty()) {
             if (trimBlanks) {
               // if it's empty and we're trimming blanks we don't need to handle the value any further
-              break;
+              continue;
             }
             if (!this.useWhenEmpty.isEmpty()) {
               entryString = useWhenEmpty;
@@ -413,7 +413,7 @@ public class SeparatedString {
           }
           if (isUniqueValuesOnly() && previousElements.contains(entryString)) {
             // this has already occurred so skip to the next loop
-            break;
+            continue;
           } else {
             // in all other cases store the value for future reference
             previousElements.add(entryString);
