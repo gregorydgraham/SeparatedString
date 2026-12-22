@@ -445,8 +445,14 @@ public class SeparatedString {
   private String formatStringEntry(StringEntry element, List<Escape> replacements) {
     StringBuilder build = new StringBuilder();
     if (element != null) {
-      build.append(formatEntryKey(element.getKey(), replacements));
-      build.append(formatEntryValue(element.getValue(), replacements));
+      if (element.getValue() instanceof KeyValue) {
+        var keyValue = (KeyValue)element.getValue();
+        build.append(formatEntryKey(keyValue.getKey(), replacements));
+        build.append(formatEntryValue(keyValue.getValue(), replacements));
+      } else {
+        build.append(formatEntryKey(element.getKey(), replacements));
+        build.append(formatEntryValue(element.getValue(), replacements));
+      }
     } else {
       build.append(formatEntryValue(element, replacements));
     }
@@ -948,15 +954,31 @@ public class SeparatedString {
   /**
    * Inserts the specified element into the list of known values.
    *
-   * @param string element to be inserted
+   * @param value element to be inserted
    * @return this SeparatedString
    * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(Object string) throws IndexOutOfBoundsException{
-    if (string == null) {
+  public SeparatedString add(KeyValue value) throws IndexOutOfBoundsException{
+    if (value == null) {
       strings.add(null);
-    } else {
-      strings.add(StringEntry.of(string.toString()));
+    }else {
+      strings.add(StringEntry.of(value));
+    }
+    return this;
+  }
+
+  /**
+   * Inserts the specified element into the list of known values.
+   *
+   * @param value element to be inserted
+   * @return this SeparatedString
+   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   */
+  public SeparatedString add(Object value) throws IndexOutOfBoundsException{
+    if (value == null) {
+      strings.add(null);
+    }else {
+      strings.add(StringEntry.of(value));
     }
     return this;
   }
@@ -968,9 +990,9 @@ public class SeparatedString {
    * @return this SeparatedString
    * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(KeyValue... pairs) throws IndexOutOfBoundsException{
+  public SeparatedString addAll(KeyValue... pairs) throws IndexOutOfBoundsException{
     for (KeyValue pair : pairs) {
-      strings.add(StringEntry.of(pair.getKey(), pair.getValue()));
+      strings.add(StringEntry.of(pair));
     }
     return this;
   }

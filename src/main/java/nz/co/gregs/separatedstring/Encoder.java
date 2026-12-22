@@ -294,8 +294,8 @@ public class Encoder {
    * @param pairs key/value pairs to add as a line
    * @return this encoder
    */
-  public Encoder add(KeyValue... pairs) {
-    separatedString.add(pairs);
+  public Encoder addAll(KeyValue... pairs) {
+    separatedString.addAll(pairs);
     return this;
   }
 
@@ -388,6 +388,17 @@ public class Encoder {
    */
   public Encoder add(String string) {
     separatedString.add(string);
+    return this;
+  }
+
+  /**
+   * Adds this Object to this Encoder for future {@link #encode() encoding}.
+   *
+   * @param element the String to be inserted
+   * @return this Encoder
+   */
+  public Encoder add(KeyValue element) {
+    separatedString.add(element);
     return this;
   }
 

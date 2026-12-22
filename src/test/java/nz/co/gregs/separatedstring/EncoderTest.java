@@ -281,16 +281,75 @@ public class EncoderTest {
    */
   @Test
   public void testEncodeWithBlanksTrimmed() {
-    Encoder encoder = Builder.start().withBlanksTrimmed().encoder();
+    Encoder encoder = Builder.start().encoder();
     assertThat(encoder.encode(), is(""));
-    encoder.addAll("a", "1");
+    encoder.addAll("a   ", "   1");
     encoder.add("");
     encoder.add("");
-    encoder.addAll("b", "2");
-    encoder.addAll("","");
+    encoder.addAll("   b", "2   ");
+    encoder.addAll("  "," ");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is("a       1      b 2         c 3"));
+    
+    encoder = Builder.start().withBlanksTrimmed().encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addAll("a   ", "   1");
+    encoder.add("");
+    encoder.add("");
+    encoder.addAll("   b", "2   ");
+    encoder.addAll("  "," ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is("a 1 b 2 c 3"));
   }
+
+  /**
+   * Check that encode() encodes.
+   *
+   */
+  @Test
+  public void testLineSeparatedEncodeWithBlanksTrimmed() {
+    Encoder encoder = Builder.start()
+            .lineSeparated()
+            .withBlanksTrimmed()
+            .encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addAll("a ", " 1");
+    encoder.add("");
+    encoder.add("");
+    encoder.addAll("b ", " 2");
+    encoder.addAll("  "," ");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is(
+            "a" + System.lineSeparator()
+            + "1" + System.lineSeparator()
+            + "b" + System.lineSeparator()
+            + "2" + System.lineSeparator()
+            + "c" + System.lineSeparator()
+            + "3"));
+  }
+  
+  /**
+   * Check that encode() encodes.
+   *
+   */
+  @Test
+  public void testEncodeWithKeyValueObjects() {
+    Encoder encoder = Builder
+            .forSeparator(", ")
+            .withKeyValueSeparator("=:=")
+            .withPrefix("{")
+            .withSuffix("}")
+            .withEmptyStringAs("{}")
+//            .setFormatFor(KeyValue.class, (kv)->kv.getKey()+":="+kv.getValue())
+            .encoder();
+
+    encoder.add(KeyValue.of("a", "1"));
+    encoder.add(KeyValue.of("b", "2"));
+    encoder.addKeyValue("c", "3");
+    assertThat(encoder.encode(), is("{a=:=1, b=:=2, c=:=3}"));
+  }
+
+  		
 
   /**
    * Check that all of a list can be added.
@@ -368,7 +427,7 @@ public class EncoderTest {
     Encoder encoder = Builder.start().withEscapeChar("~").withKeyValueSeparator(":>").encoder();
     SeparatedString separatedString = encoder.getSeparatedString();
     assertThat(separatedString.getEscapeChar(), is("~"));
-    encoder.add(KeyValue.of("a", 1), KeyValue.of("b", 2.3), KeyValue.of("c", Instant.EPOCH), KeyValue.of("d", ":>"));
+    encoder.addAll(KeyValue.of("a", 1), KeyValue.of("b", 2.3), KeyValue.of("c", Instant.EPOCH), KeyValue.of("d", ":>"));
     assertThat(encoder.encode(), is("a:>1 b:>2.3 c:>1970-01-01T00:00:00Z d:>~:>"));
   }
 

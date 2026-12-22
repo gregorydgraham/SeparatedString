@@ -30,6 +30,8 @@
  */
 package nz.co.gregs.separatedstring.util;
 
+import nz.co.gregs.separatedstring.KeyValue;
+
 /**
  * StringEntry is a simple Key + Value store where both key and value are assumed to be strings.
  *
@@ -86,6 +88,16 @@ public class StringEntry {
    */
   public static StringEntry of(Object value) {
     return new StringEntry(value);
+  }
+
+  /**
+   * Create a new entry with no key and the value supplied.
+   *
+   * @param keyValue the value to include in this StringEntry
+   * @return a new StringEntry
+   */
+  public static StringEntry of(KeyValue keyValue) {
+    return new StringEntry(keyValue.getKey(), keyValue.getValue());
   }
 
   /**
