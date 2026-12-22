@@ -368,14 +368,13 @@ public class EncoderTest {
    */
   @Test
   public void testLineSeparatedEncodeWithBlanksSkipped() {
-    final Builder builder = Builder
+    Encoder encoder = Builder
             .lineSeparated()
-            .withBlanksTrimmed();
-    Encoder encoder = builder
+            .withBlanksTrimmed()
             .withSkippingBlanks()
             .encoder();
     assertThat(encoder.encode(), is(""));
-    assertThat(encoder.getSeparatedString().getSkippingBlanks(), is(SeparatedString.SkipBlanks.Skip));
+    assertThat(encoder.getSeparatedString().getSkippingBlanks(), is(SeparatedString.Skip.Skip));
     encoder.addAll("a ", " 1");
     encoder.add("");
     encoder.add("");
@@ -561,6 +560,30 @@ public class EncoderTest {
             .addLine()
             .addLine("1", "2", "3");
     assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
+  }
+
+  /**
+   * Check that blank lines can be added to the encoder.
+   */
+  @Test
+  public void testBlankLinesCanBeSkipped() {
+    String line = System.getProperty("line.separator");
+    Encoder encoder = Builder.start().encoder();
+    encoder
+            .addLine("a", "b", "c", "d", "e")
+            .addLine("a", "b", "c", "d", "e")
+            .addLine()
+            .addLine("1", "2", "3");
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
+    
+    
+    encoder = Builder.start().withEmptyLinesSkipped().encoder();
+    encoder
+            .addLine("a", "b", "c", "d", "e")
+            .addLine("a", "b", "c", "d", "e")
+            .addLine()
+            .addLine("1", "2", "3");
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + "1 2 3" + line));
   }
 
   /**

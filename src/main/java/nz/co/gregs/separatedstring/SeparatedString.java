@@ -89,7 +89,9 @@ public class SeparatedString {
   private boolean uniqueValuesOnly = false;
   private String lineEnd = "";
   private String lineStart = "";
-  private SkipBlanks skipBlanks = SkipBlanks.Keep;
+  private Skip skipBlanks = Skip.Keep;
+  private EmptyOrNot lineIsEmpty = EmptyOrNot.Empty;
+  private Skip skipEmptyLines = Skip.Keep;
 
   SeparatedString() {
   }
@@ -148,6 +150,7 @@ public class SeparatedString {
     newVersion.lineEnd = sepString.lineEnd;
     newVersion.lineStart = sepString.lineStart;
     newVersion.skipBlanks = sepString.skipBlanks;
+    newVersion.skipEmptyLines = sepString.skipEmptyLines;
     return newVersion;
   }
 
@@ -389,6 +392,12 @@ public class SeparatedString {
         // Handle the 2 special cases first
         if (StringEntry.isEndOfLineMarker(entry)) {
           // END OF LINE
+          // check for skipping of empty lines
+          if (lineIsEmpty.isEmpty()) {
+            if (skipEmptyLines.isSkip()) {
+              continue;
+            }
+          }
           // Append the line ending to the ultimate result
           strs.append(getLineEnd());
           // blank the separator because we're starting a new line
@@ -398,9 +407,12 @@ public class SeparatedString {
           // START OF LINE
           // Append the line starter to the ultimate result
           strs.append(getLineStart());
+          // Update the line contents
+          lineIsEmpty = EmptyOrNot.Empty;
           // blank the separator because we're starting a new line
           sep = "";
         } else {
+          lineIsEmpty = EmptyOrNot.HasContent;
           // now get the formatted value
           String entryString = formatStringEntry(entry, getReplacementSequences());
           if (entryString.isEmpty()) {
@@ -448,7 +460,7 @@ public class SeparatedString {
     StringBuilder build = new StringBuilder();
     if (element != null) {
       if (element.getValue() instanceof KeyValue) {
-        var keyValue = (KeyValue)element.getValue();
+        var keyValue = (KeyValue) element.getValue();
         build.append(formatEntryKey(keyValue.getKey(), replacements));
         build.append(formatEntryValue(keyValue.getValue(), replacements));
       } else {
@@ -705,7 +717,7 @@ public class SeparatedString {
   /**
    * Adds the key and value to the values within this SeparatedString.
    *
-   * @deprecated  use {@link #addKeyValue(java.lang.String, java.lang.Object) } instead.
+   * @deprecated use {@link #addKeyValue(java.lang.String, java.lang.Object) } instead.
    * @param key the label for the value
    * @param value the value to be stored
    * @return this SeparatedString
@@ -958,12 +970,12 @@ public class SeparatedString {
    *
    * @param value element to be inserted
    * @return this SeparatedString
-   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(KeyValue value) throws IndexOutOfBoundsException{
+  public SeparatedString add(KeyValue value) throws IndexOutOfBoundsException {
     if (value == null) {
       strings.add(null);
-    }else {
+    } else {
       strings.add(StringEntry.of(value));
     }
     return this;
@@ -974,12 +986,12 @@ public class SeparatedString {
    *
    * @param value element to be inserted
    * @return this SeparatedString
-   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString add(Object value) throws IndexOutOfBoundsException{
+  public SeparatedString add(Object value) throws IndexOutOfBoundsException {
     if (value == null) {
       strings.add(null);
-    }else {
+    } else {
       strings.add(StringEntry.of(value));
     }
     return this;
@@ -990,9 +1002,9 @@ public class SeparatedString {
    *
    * @param pairs all the key/value pairs
    * @return this SeparatedString
-   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString addAll(KeyValue... pairs) throws IndexOutOfBoundsException{
+  public SeparatedString addAll(KeyValue... pairs) throws IndexOutOfBoundsException {
     for (KeyValue pair : pairs) {
       strings.add(StringEntry.of(pair));
     }
@@ -1005,9 +1017,9 @@ public class SeparatedString {
    * @param key the key for this value
    * @param value the value for this key
    * @return this SeparatedString
-   * @throws IndexOutOfBoundsException  if the index is out of range (index &lt; 0 || index &gt; size())
+   * @throws IndexOutOfBoundsException if the index is out of range (index &lt; 0 || index &gt; size())
    */
-  public SeparatedString addKeyValue(String key, Object value) throws IndexOutOfBoundsException{
+  public SeparatedString addKeyValue(String key, Object value) throws IndexOutOfBoundsException {
     if (key == null) {
       strings.add(null);
     } else {
@@ -1770,24 +1782,59 @@ public class SeparatedString {
    * @return this SeparatedString.
    */
   public SeparatedString withSkippingBlanks() {
-    this.skipBlanks = SkipBlanks.Skip;
+    this.skipBlanks = Skip.Skip;
     return this;
   }
+
   /**
    * Report whether this SeparatedString will print blank values.
    *
    * @return this the SkipBlanks setting.
    */
-  public SkipBlanks getSkippingBlanks() {
+  public Skip getSkippingBlanks() {
     return skipBlanks;
   }
-  
-  public enum SkipBlanks{
+
+  /**
+   * Change this SeparatedString so that it does NOT print blank lines.
+   *
+   * @return this SeparatedString.
+   */
+  public SeparatedString withEmptyLinesSkipped() {
+    this.skipEmptyLines = Skip.Skip;
+    return this;
+  }
+
+  /**
+   * Change this SeparatedString so that it does print blank lines.
+   *
+   * @return this SeparatedString.
+   */
+  public SeparatedString withEmptyLinesKept() {
+    this.skipEmptyLines = Skip.Keep;
+    return this;
+  }
+
+  private static enum EmptyOrNot {
+
+    Empty, HasContent;
+
+    public boolean isEmpty() {
+      return this.equals(Empty);
+    }
+
+    public boolean isNotEmpty() {
+      return !isEmpty();
+    }
+  }
+
+  public enum Skip {
     Skip, Keep;
 
     public boolean isSkip() {
       return this.equals(Skip);
     }
+
     public boolean isKeep() {
       return this.equals(Keep);
     }

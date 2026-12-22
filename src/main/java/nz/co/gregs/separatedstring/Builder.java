@@ -699,4 +699,18 @@ public class Builder {
     return this;
   }
 
+  /**
+   * Indicates that blank lines should be treated as non-existent and skipped completely.
+   *
+   * <p>
+   * This means that Builder.byCommas().withEmptyLinesSkipped().encoder().addLine().addLine().addLine().encode() would return "",
+   * rather than "\n\n"</p>
+   *
+   * @return this Builder
+   */
+  public Builder withEmptyLinesSkipped() {
+    this.separatedString.withEmptyLinesSkipped();
+    return this;
+  }
+
 }
