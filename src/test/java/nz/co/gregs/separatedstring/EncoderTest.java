@@ -281,6 +281,7 @@ public class EncoderTest {
    */
   @Test
   public void testEncodeWithBlanksTrimmed() {
+    // check that trimming is NOT normal
     Encoder encoder = Builder.start().encoder();
     assertThat(encoder.encode(), is(""));
     encoder.addAll("a   ", "   1");
@@ -291,6 +292,15 @@ public class EncoderTest {
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is("a       1      b 2         c 3"));
     
+    // check that trimming happens when requested
+    encoder = Builder.start().withBlanksTrimmed().encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addAll("a   ", "   1");
+    encoder.addAll("   b", "2   ");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is("a 1 b 2 c 3"));
+    
+    // check that trimming doesn't remove values
     encoder = Builder.start().withBlanksTrimmed().encoder();
     assertThat(encoder.encode(), is(""));
     encoder.addAll("a   ", "   1");
@@ -299,7 +309,7 @@ public class EncoderTest {
     encoder.addAll("   b", "2   ");
     encoder.addAll("  "," ");
     encoder.addAll("c", "3");
-    assertThat(encoder.encode(), is("a 1 b 2 c 3"));
+    assertThat(encoder.encode(), is("a 1   b 2   c 3"));
   }
 
   /**
@@ -308,11 +318,64 @@ public class EncoderTest {
    */
   @Test
   public void testLineSeparatedEncodeWithBlanksTrimmed() {
-    Encoder encoder = Builder.start()
+    Encoder encoder = Builder
             .lineSeparated()
             .withBlanksTrimmed()
             .encoder();
     assertThat(encoder.encode(), is(""));
+    encoder.addAll("a ", " 1");
+    encoder.add("");
+    encoder.add("");
+    encoder.addAll("b ", " 2");
+    encoder.addAll("  "," ");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is(
+            "a" + System.lineSeparator()
+            + "1" + System.lineSeparator()
+            + "" + System.lineSeparator()
+            + "" + System.lineSeparator()
+            + "b" + System.lineSeparator()
+            + "2" + System.lineSeparator()
+            + "" + System.lineSeparator()
+            + "" + System.lineSeparator()
+            + "c" + System.lineSeparator()
+            + "3"));
+    
+    encoder = Builder
+            .lineSeparated()
+            .withBlanksTrimmed()
+            .withSkippingBlanks()
+            .encoder();
+    assertThat(encoder.encode(), is(""));
+    encoder.addAll("a ", " 1");
+    encoder.add("");
+    encoder.add("");
+    encoder.addAll("b ", " 2");
+    encoder.addAll("  "," ");
+    encoder.addAll("c", "3");
+    assertThat(encoder.encode(), is(
+            "a" + System.lineSeparator()
+            + "1" + System.lineSeparator()
+            + "b" + System.lineSeparator()
+            + "2" + System.lineSeparator()
+            + "c" + System.lineSeparator()
+            + "3"));
+  }
+
+  /**
+   * Check that encode() encodes.
+   *
+   */
+  @Test
+  public void testLineSeparatedEncodeWithBlanksSkipped() {
+    final Builder builder = Builder
+            .lineSeparated()
+            .withBlanksTrimmed();
+    Encoder encoder = builder
+            .withSkippingBlanks()
+            .encoder();
+    assertThat(encoder.encode(), is(""));
+    assertThat(encoder.getSeparatedString().getSkippingBlanks(), is(SeparatedString.SkipBlanks.Skip));
     encoder.addAll("a ", " 1");
     encoder.add("");
     encoder.add("");

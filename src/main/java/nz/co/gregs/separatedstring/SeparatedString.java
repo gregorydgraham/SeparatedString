@@ -89,6 +89,7 @@ public class SeparatedString {
   private boolean uniqueValuesOnly = false;
   private String lineEnd = "";
   private String lineStart = "";
+  private SkipBlanks skipBlanks = SkipBlanks.Keep;
 
   SeparatedString() {
   }
@@ -146,6 +147,7 @@ public class SeparatedString {
     newVersion.uniqueValuesOnly = sepString.isUniqueValuesOnly();
     newVersion.lineEnd = sepString.lineEnd;
     newVersion.lineStart = sepString.lineStart;
+    newVersion.skipBlanks = sepString.skipBlanks;
     return newVersion;
   }
 
@@ -171,7 +173,7 @@ public class SeparatedString {
     for (Field field : fields) {
       try {
         field.setAccessible(true);
-        encoder.add(field.getName(), field.get(object).toString());
+        encoder.addKeyValue(field.getName(), field.get(object).toString());
       } catch (java.lang.reflect.InaccessibleObjectException ex) {
         // do nothing because it's protected harder than usual and thus none of our business
       } catch (IllegalArgumentException | IllegalAccessException ex) {
@@ -402,8 +404,8 @@ public class SeparatedString {
           // now get the formatted value
           String entryString = formatStringEntry(entry, getReplacementSequences());
           if (entryString.isEmpty()) {
-            if (trimBlanks) {
-              // if it's empty and we're trimming blanks we don't need to handle the value any further
+            if (skipBlanks.isSkip()) {
+              // if it's empty and we're skipping blanks we don't need to handle the value any further
               continue;
             }
             if (!this.useWhenEmpty.isEmpty()) {
@@ -1760,6 +1762,35 @@ public class SeparatedString {
   public SeparatedString withNoLoop() {
     loop = Loopiness.NotLoop;
     return this;
+  }
+
+  /**
+   * Change this SeparatedString so that it does not print blank values.
+   *
+   * @return this SeparatedString.
+   */
+  public SeparatedString withSkippingBlanks() {
+    this.skipBlanks = SkipBlanks.Skip;
+    return this;
+  }
+  /**
+   * Report whether this SeparatedString will print blank values.
+   *
+   * @return this the SkipBlanks setting.
+   */
+  public SkipBlanks getSkippingBlanks() {
+    return skipBlanks;
+  }
+  
+  public enum SkipBlanks{
+    Skip, Keep;
+
+    public boolean isSkip() {
+      return this.equals(Skip);
+    }
+    public boolean isKeep() {
+      return this.equals(Keep);
+    }
   }
 
   private enum Loopiness {

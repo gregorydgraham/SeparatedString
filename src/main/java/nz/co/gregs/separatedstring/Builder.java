@@ -36,8 +36,9 @@ import java.util.function.Function;
  * Simple access to creating a string of a variety of strings separated by a common character or sequence.
  *
  * <p>
- * A common pattern is to add string elements to a longer string with a format similar to: prefix|element1|separator|element2|suffix. For instance a file path
- * has prefix "/", separator "/", and suffix "". This class allows for convenient object-oriented processing of this pattern.</p>
+ * A common pattern is to add string elements to a longer string with a format similar to:
+ * prefix|element1|separator|element2|suffix. For instance a file path has prefix "/", separator "/", and suffix "".
+ * This class allows for convenient object-oriented processing of this pattern.</p>
  *
  * <p>
  * Advanced features allow for proper CSV formatting including quoting and escaping.</p>
@@ -51,7 +52,8 @@ import java.util.function.Function;
  * The default separator is a space (" "). All other defaults are empty.</p>
  *
  * <p>
- * Supports string separator, prefix, suffix, quoting, before quote, after quote, escaping, maps, and is a fluent API.</p>
+ * Supports string separator, prefix, suffix, quoting, before quote, after quote, escaping, maps, and is a fluent
+ * API.</p>
  *
  * @author Gregory Graham
  */
@@ -93,7 +95,7 @@ public class Builder {
 
   /**
    * create a builder from an existing SeparatedString.
-   * 
+   *
    * @param separatedString the existing SeparatedString to base this Builder on
    */
   protected Builder(SeparatedString separatedString) {
@@ -102,9 +104,10 @@ public class Builder {
 
   /**
    * Used to create the writer for the separated string.
-   * 
-   * <p>the encoder provides all the methods for producing the actual string based on the builder's settings</p>
-   * 
+   *
+   * <p>
+   * the encoder provides all the methods for producing the actual string based on the builder's settings</p>
+   *
    * @return a new separated string encoder based on the builder's settings
    */
   public Encoder encoder() {
@@ -113,11 +116,14 @@ public class Builder {
 
   /**
    * Used to create the parser for the separated string.
-   * 
-   * <p>the encoder provides all the methods for deciphering the actual strings using builder's settings</p>
-   * 
-   * <p>Be warned: not all builder settings will produce readable output, there is a reason there are so many file formats out there.</p>
-   * 
+   *
+   * <p>
+   * the encoder provides all the methods for deciphering the actual strings using builder's settings</p>
+   *
+   * <p>
+   * Be warned: not all builder settings will produce readable output, there is a reason there are so many file formats
+   * out there.</p>
+   *
    * @return a new separated string encoder based on the builder's settings
    */
   public Decoder decoder() {
@@ -151,7 +157,8 @@ public class Builder {
    * The main reason this library, and class, exists. Sets the separator to use when processing.</p>
    *
    * <p>
-   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").encode()} will produce a string like "alice,bob,claire".
+   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").encode()} will produce a
+   * string like "alice,bob,claire".
    *
    * @param separator the character(s) to be placed between each element
    * @return this SeparatedString with the separator set
@@ -168,10 +175,11 @@ public class Builder {
    * While not vital, it is recommended that you set an escape sequence</p>
    *
    * <p>
-   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").withEscapeChar("\\").encode()} will produce a string like
-   * "alice,bob,claire". A more useful example though would be
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEscapeChar("\\").encode()} which would produce
-   * "smith\, alice,staines\, bob,sullivan\, claire" allowing the {@link Decoder#decode(java.lang.String)  } to faithfully reproduce the correct values.</p>
+   * for instance {@code separatedString.addAll("alice","bob", "claire").separatedBy(",").withEscapeChar("\\").encode()}
+   * will produce a string like "alice,bob,claire". A more useful example though would be
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEscapeChar("\\").encode()}
+   * which would produce "smith\, alice,staines\, bob,sullivan\, claire" allowing the {@link Decoder#decode(java.lang.String)
+   * } to faithfully reproduce the correct values.</p>
    *
    * @param esc the character(s) to be placed before special character sequences
    * @return this SeparatedString
@@ -181,7 +189,6 @@ public class Builder {
     return this;
   }
 
-
   /**
    * Sets the key/value separator during processing.
    *
@@ -189,9 +196,10 @@ public class Builder {
    * For use with maps</p>
    *
    * <p>
-   * For maps to be reasonably encoded there needs to be a relationship between the key and the value. SeparatedString uses the keyValueSeparator to encode this
-   * relationship. Assuming a map of (mother-&gt;Alice, father-&gt;Bob) {@code separatedString.addAll(map).withKeyValueSeparator("=").separatedBy(",")} would
-   * produce "mother=Alice,father=Bob".</p>
+   * For maps to be reasonably encoded there needs to be a relationship between the key and the value. SeparatedString
+   * uses the keyValueSeparator to encode this relationship. Assuming a map of (mother-&gt;Alice, father-&gt;Bob)
+   * {@code separatedString.addAll(map).withKeyValueSeparator("=").separatedBy(",")} would produce
+   * "mother=Alice,father=Bob".</p>
    *
    * @param probablyEquals the character(s) to be placed between each key and it's associated value
    * @return this separatedString
@@ -205,7 +213,8 @@ public class Builder {
    * Sets the formatter to use for the object.
    *
    * <p>
-   * Normally the toString() method is called on the object, when that does not produce the correct results use this method to supply a better method.</p>
+   * Normally the toString() method is called on the object, when that does not produce the correct results use this
+   * method to supply a better method.</p>
    *
    * @param <T> the type of the object to be formatted
    * @param clazz the class of the object to formatted
@@ -235,7 +244,8 @@ public class Builder {
    * Instructs the SeparatedString to repeat the first element at the end if necessary.
    *
    * <p>
-   * While closed loops are unusual for most applications, this is useful when defining polygons in some GIS systems.</p>
+   * While closed loops are unusual for most applications, this is useful when defining polygons in some GIS
+   * systems.</p>
    *
    * <p>
    * Note: that for the list 1,2,3 this option will produce 1,2,3,1 as the trailing 1 is "closing the loop".</p>
@@ -267,13 +277,14 @@ public class Builder {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermPrecededAndFollowedWith("|").encode()} would
-   * produce "|smith, alice|,|staines, bob|,|sullivan, claire|" allowing {@link Decoder#decode(java.lang.String)
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermPrecededAndFollowedWith("|").encode()}
+   * would produce "|smith, alice|,|staines, bob|,|sullivan, claire|" allowing {@link Decoder#decode(java.lang.String)
    * } to report the values correctly.</p>
    *
    * @param wrapAroundEachTerm the character sequence to be placed before and after every value
@@ -283,17 +294,19 @@ public class Builder {
     separatedString.withEachTermPrecededAndFollowedWith(wrapAroundEachTerm);
     return this;
   }
+
   /**
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermWrappedWith("{","}").encode()} would produce
-   * "{smith, alice},{staines, bob},{sullivan, claire}" allowing {@link Decoder#decode(java.lang.String)
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withEachTermWrappedWith("{","}").encode()}
+   * would produce "{smith, alice},{staines, bob},{sullivan, claire}" allowing {@link Decoder#decode(java.lang.String)
    * } to report the values correctly.</p>
    *
    * @param beforeEachTerm the character sequence to be placed before every value
@@ -304,17 +317,20 @@ public class Builder {
     separatedString.withEachTermWrappedWith(beforeEachTerm, afterEachTerm);
     return this;
   }
+
   /**
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term null
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisBeforeEachTerm("[").encode()} would produce
-   * "[smith, alice,[staines, bob,[sullivan, claire" allowing {@link Decoder#decode(java.lang.String)} to report the values correctly.</p>
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisBeforeEachTerm("[").encode()}
+   * would produce "[smith, alice,[staines, bob,[sullivan, claire" allowing {@link Decoder#decode(java.lang.String)} to
+   * report the values correctly.</p>
    *
    * <p>
    * You should probably also use {@link #withThisAfterEachTerm(java.lang.String)
@@ -333,13 +349,15 @@ public class Builder {
    * Implements support for quoting values to distinguish them from the other elements of the SeparatedString.
    *
    * <p>
-   * for instance {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would produce "smith,
-   * alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
+   * for instance
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").encode()} would
+   * produce "smith, alice,staines, bob,sullivan, claire" forcing {@link Decoder#decode(java.lang.String)
    * } to report the values as ("smith", " alice","staines", " bob", "sullivan", " claire").</p>
    * <p>
    * using a wraparound term null
-   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisAfterEachTerm("]").encode()} would produce
-   * "smith, alice],staines, bob],sullivan, claire]" allowing {@link Decoder#decode(java.lang.String)} to report the values correctly.</p>
+   * {@code separatedString.addAll("smith, alice","staines, bob", "sullivan, claire").separatedBy(",").withThisAfterEachTerm("]").encode()}
+   * would produce "smith, alice],staines, bob],sullivan, claire]" allowing {@link Decoder#decode(java.lang.String)} to
+   * report the values correctly.</p>
    *
    * <p>
    * You should probably also use {@link #withThisBeforeEachTerm(java.lang.String)
@@ -358,7 +376,8 @@ public class Builder {
    * Adds a value to be placed at the beginning of the string before any values.
    *
    * <p>
-   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code> for example.</p>
+   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code>
+   * for example.</p>
    *
    * @param placeAtTheBeginningOfTheString the very first item in the encoded result
    * @return this SeparatedString
@@ -372,7 +391,8 @@ public class Builder {
    * Adds a value to be placed at the very end of the encoded string/
    *
    * <p>
-   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code> for example.</p>
+   * to encode an array of values as "[a,b,c,d,e]" use <code>withPrefix("[").withSeparator(",").withsuffix("]")</code>
+   * for example.</p>
    *
    * @param placeAtTheEndOfTheString the last item in the encode result
    * @return this SeparatedString
@@ -388,7 +408,8 @@ public class Builder {
    * <p>
    * Defaults to false.</p>
    *
-   * @param addNullsAsNull TRUE if null values should be added as "null" empty strings, FALSE if null values should be replaced with the empty string "".
+   * @param addNullsAsNull TRUE if null values should be added as "null" empty strings, FALSE if null values should be
+   * replaced with the empty string "".
    * @return this SeparatedString
    */
   public Builder withNullsRetained(boolean addNullsAsNull) {
@@ -409,8 +430,8 @@ public class Builder {
 
   /**
    * The character sequence that should be at the beginning of every line, probably nothing.
-   * 
-   * @param lineStartSequence the sequence used at the beginning of a line 
+   *
+   * @param lineStartSequence the sequence used at the beginning of a line
    * @return the builder
    */
   public Builder withLineStartSequence(String lineStartSequence) {
@@ -420,7 +441,7 @@ public class Builder {
 
   /**
    * The character sequence that should be at the end of every line, probably \n.
-   * 
+   *
    * @param lineEndSequence the sequence used at the end of a line
    * @return the builder
    */
@@ -433,8 +454,8 @@ public class Builder {
    * Creates a Builder with recommended values for creating and consuming a CSV file.
    *
    * <p>
-   * Please note: CSV file implementations vary wildly and this SeparatedString may not process for all CSV files, however it will produce reliable CSV files
-   * and is recommended.</p>
+   * Please note: CSV file implementations vary wildly and this SeparatedString may not process for all CSV files,
+   * however it will produce reliable CSV files and is recommended.</p>
    *
    * @return a Builder
    */
@@ -450,8 +471,8 @@ public class Builder {
    * Creates a SeparatedString with recommended values for creating and consuming a TSV (tab separated value file) file
    *
    * <p>
-   * Please note: TSV file implementations vary wildly and this SeparatedString may not process for all TSV files, however it will produce reliable TSV files
-   * and is recommended.</p>
+   * Please note: TSV file implementations vary wildly and this SeparatedString may not process for all TSV files,
+   * however it will produce reliable TSV files and is recommended.</p>
    *
    * @return a SeparatedString
    */
@@ -482,8 +503,8 @@ public class Builder {
    * Creates a new SeparatedString that starts with provided value.
    *
    * <p>
-   * This adds a prefix to the separated string result. For instance SeparatedString.byCommas().startsWith("LIST=").addAll("1","2","3") will produce
-   * "LIST=1,2,3"
+   * This adds a prefix to the separated string result. For instance
+   * SeparatedString.byCommas().startsWith("LIST=").addAll("1","2","3") will produce "LIST=1,2,3"
    *
    * @param precedingString the string to include at the very beginning of the generated separated string
    * @return a SeparatedString that will have precedingString at the beginning of the output
@@ -496,10 +517,10 @@ public class Builder {
    * Creates a new SeparatedString that ends with provided value.
    *
    * <p>
-   * This adds a prefix to the separated string result. For instance SeparatedString.byCommas().endsWith("=LIST").addAll("1","2","3") will produce
-   * "1,2,3=LIST"
+   * This adds a prefix to the separated string result. For instance
+   * SeparatedString.byCommas().endsWith("=LIST").addAll("1","2","3") will produce "1,2,3=LIST"
    *
-   * @param followingString  the string to include at the very end of the generated separated string
+   * @param followingString the string to include at the very end of the generated separated string
    * @return a Builder that will have follwingString at the end of the output
    */
   public Builder endsWith(String followingString) {
@@ -547,8 +568,8 @@ public class Builder {
   }
 
   /**
-   * Creates a SeparatedString that separates the values with a single comma, but also encapsulating each value in quotes and defining backslash as an escape
-   * sequence.
+   * Creates a SeparatedString that separates the values with a single comma, but also encapsulating each value in
+   * quotes and defining backslash as an escape sequence.
    *
    * <p>
    * This is a more robust SeparateString definition than byCommas().</p>
@@ -563,7 +584,8 @@ public class Builder {
   }
 
   /**
-   * Creates a SeparatedString that separates the values with a single comma, but also encapsulating each value in quotes and defining \\ as an escape sequence.
+   * Creates a SeparatedString that separates the values with a single comma, but also encapsulating each value in
+   * quotes and defining \\ as an escape sequence.
    *
    * <p>
    * This is a more robust SeparateString definition than byCommas().</p>
@@ -634,7 +656,7 @@ public class Builder {
   /**
    * Creates a SeparatedString that separates the values with a new line character.
    *
-   * @return a SeparateString
+   * @return this Builder
    */
   public static Builder lineSeparated() {
     return byLines();
@@ -650,15 +672,30 @@ public class Builder {
   }
 
   /**
-   * Instructs the SeparatedString to not modify the end of the list to conform with any looping system, this is the default.
+   * Instructs the SeparatedString to not modify the end of the list to conform with any looping system, this is the
+   * default.
    *
    * <p>
    * While loops are unusual for most applications, they are useful when defining polygons in some GIS systems.</p>
    *
-   * @return this SeparatedString
+   * @return this Builder
    */
   public Builder withNoLoop() {
     separatedString.withNoLoop();
+    return this;
+  }
+
+  /**
+   * Indicates that blank entries should be treated as non-existent and skipped completely.
+   *
+   * <p>
+   * This means that Builder.byCommas().withSkippingBlanks().encoder().addAll("1", " ", "2).encode() would return "1,2",
+   * rather than "1, ,2"</p>
+   *
+   * @return this Builder
+   */
+  public Builder withSkippingBlanks() {
+    this.separatedString.withSkippingBlanks();
     return this;
   }
 
