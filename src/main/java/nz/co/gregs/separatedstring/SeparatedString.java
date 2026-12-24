@@ -33,8 +33,6 @@ package nz.co.gregs.separatedstring;
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.function.Function;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import nz.co.gregs.separatedstring.util.StringEntry;
 
@@ -177,12 +175,9 @@ public class SeparatedString {
       try {
         field.setAccessible(true);
         encoder.addKeyValue(field.getName(), field.get(object).toString());
-      } catch (java.lang.reflect.InaccessibleObjectException ex) {
-        // do nothing because it's protected harder than usual and thus none of our business
-      } catch (IllegalArgumentException | IllegalAccessException ex) {
-        System.out.println("WHOOPS: " + field.getName() + " threw " + ex.getLocalizedMessage());
-        Logger.getLogger(Encoder.class.getName()).log(Level.SEVERE, null, ex);
-      }
+      } catch (java.lang.reflect.InaccessibleObjectException | IllegalArgumentException | IllegalAccessException ex) {
+        // do nothing because we're here to do an "easy" description, not an exhaustive one. 
+      }      
     }
     return encoder.encode();
   }
