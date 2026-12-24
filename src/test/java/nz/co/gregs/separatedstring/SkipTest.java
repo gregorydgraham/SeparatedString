@@ -95,10 +95,10 @@ public class SkipTest {
    */
   @Test
   public void testIsSkip() {
-    assertThat(Ignore.isSkip(), is(true));
-    assertThat(Ask.isSkip(), is(false));
-    assertThat(Keep.isSkip(), is(false));
-    assertThat(Undecided.isSkip(), is(false));
+    assertThat(Ignore.isIgnore(), is(true));
+    assertThat(Ask.isIgnore(), is(false));
+    assertThat(Keep.isIgnore(), is(false));
+    assertThat(Undecided.isIgnore(), is(false));
   }
 
   /**
