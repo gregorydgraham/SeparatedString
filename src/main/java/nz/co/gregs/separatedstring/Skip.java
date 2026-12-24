@@ -33,6 +33,12 @@ package nz.co.gregs.separatedstring;
 /**
  * Enum to replace boolean as it's a cursed type and doesn't communicate the meaning of true/false.
  *
+ * <p>
+ * The basic idea is that an irrelevant element can be tagged as{@link #Skip} and ignored or removed in later
+ * processing. This kind of assumes that the default should be {@link #Keep} but there is also {@link #Ask} and
+ * {@link #Undecided} available.
+ * </p>
+ *
  * @author greg
  */
 public enum Skip {
@@ -43,7 +49,15 @@ public enum Skip {
   /**
    * Use to indicate that the value should be kept.
    */
-  Keep;
+  Keep,
+  /**
+   * An option to ask the end user.
+   */
+  Ask,
+  /**
+   * Indicates that the system can not work out whether to keep or skip.
+   */
+  Undecided;
 
   /**
    * Quick and easy way to check if a skip is indicated.
@@ -55,7 +69,7 @@ public enum Skip {
   }
 
   /**
-   * Quick and easy way to check if a skip is contra-indicated.
+   * Quick and easy way to check if the tagged value should be kept.
    *
    * @return true if the Skip indicates that a keep action should happen
    */
