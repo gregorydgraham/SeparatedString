@@ -1515,15 +1515,11 @@ public class SeparatedString {
       }
     } else {
       for (String str : parseList) {
-        if (keyValueSep.isEmpty()) {
-          map.put(str, "");
-        } else {
-          String[] split = str.split(keyValueSep);
-          if (split.length == 2) {
-            map.put(split[0], split[1]);
-          } else if (split.length == 1) {
-            map.put(split[0], "");
-          }
+        String[] split = str.split(keyValueSep);
+        if (split.length == 2) {
+          map.put(split[0], split[1]);
+        } else if (split.length == 1) {
+          map.put(split[0], "");
         }
       }
     }
