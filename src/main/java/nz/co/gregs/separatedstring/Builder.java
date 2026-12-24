@@ -703,8 +703,8 @@ public class Builder {
    * Indicates that blank lines should be treated as non-existent and skipped completely.
    *
    * <p>
-   * This means that Builder.byCommas().withEmptyLinesSkipped().encoder().addLine().addLine().addLine().encode() would return "",
-   * rather than "\n\n"</p>
+   * This means that Builder.byCommas().withEmptyLinesSkipped().encoder().addLine().addLine().addLine().encode() would
+   * return "", rather than "\n\n"</p>
    *
    * @return this Builder
    */
@@ -713,4 +713,20 @@ public class Builder {
     return this;
   }
 
+  /**
+   * Indicates that blank lines should be treated as relevant and valid and processed like any other line.
+   *
+   * <p>
+   * This is the default behaviour</p>
+   *
+   * <p>
+   * This means that Builder.byCommas().withEmptyLinesKept().encoder().addLine().addLine().addLine().encode() would
+   * return "\n\n", rather than ""</p>
+   *
+   * @return this Builder
+   */
+  public Builder withEmptyLinesKept() {
+    this.separatedString.withEmptyLinesKept();
+    return this;
+  }
 }
