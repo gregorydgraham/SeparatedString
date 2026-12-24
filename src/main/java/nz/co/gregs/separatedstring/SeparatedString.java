@@ -90,7 +90,7 @@ public class SeparatedString {
   private String lineEnd = "";
   private String lineStart = "";
   private Skip skipBlanks = Skip.Keep;
-  private EmptyOrNot lineIsEmpty = EmptyOrNot.Empty;
+  private EmptyOrFull lineIsEmpty = EmptyOrFull.Empty;
   private Skip skipEmptyLines = Skip.Keep;
 
   SeparatedString() {
@@ -394,7 +394,7 @@ public class SeparatedString {
           // END OF LINE
           // check for skipping of empty lines
           if (lineIsEmpty.isEmpty()) {
-            if (skipEmptyLines.isSkip()) {
+            if (skipEmptyLines.isIgnore()) {
               continue;
             }
           }
@@ -408,15 +408,15 @@ public class SeparatedString {
           // Append the line starter to the ultimate result
           strs.append(getLineStart());
           // Update the line contents
-          lineIsEmpty = EmptyOrNot.Empty;
+          lineIsEmpty = EmptyOrFull.Empty;
           // blank the separator because we're starting a new line
           sep = "";
         } else {
-          lineIsEmpty = EmptyOrNot.HasContent;
+          lineIsEmpty = EmptyOrFull.HasContent;
           // now get the formatted value
           String entryString = formatStringEntry(entry, getReplacementSequences());
           if (entryString.isEmpty()) {
-            if (skipBlanks.isSkip()) {
+            if (skipBlanks.isIgnore()) {
               // if it's empty and we're skipping blanks we don't need to handle the value any further
               continue;
             }
@@ -459,14 +459,8 @@ public class SeparatedString {
   private String formatStringEntry(StringEntry element, List<Escape> replacements) {
     StringBuilder build = new StringBuilder();
     if (element != null) {
-      if (element.getValue() instanceof KeyValue) {
-        var keyValue = (KeyValue) element.getValue();
-        build.append(formatEntryKey(keyValue.getKey(), replacements));
-        build.append(formatEntryValue(keyValue.getValue(), replacements));
-      } else {
-        build.append(formatEntryKey(element.getKey(), replacements));
-        build.append(formatEntryValue(element.getValue(), replacements));
-      }
+      build.append(formatEntryKey(element.getKey(), replacements));
+      build.append(formatEntryValue(element.getValue(), replacements));
     } else {
       build.append(formatEntryValue(element, replacements));
     }
@@ -1782,7 +1776,7 @@ public class SeparatedString {
    * @return this SeparatedString.
    */
   public SeparatedString withSkippingBlanks() {
-    this.skipBlanks = Skip.Skip;
+    this.skipBlanks = Skip.Ignore;
     return this;
   }
 
@@ -1801,7 +1795,7 @@ public class SeparatedString {
    * @return this SeparatedString.
    */
   public SeparatedString withEmptyLinesSkipped() {
-    this.skipEmptyLines = Skip.Skip;
+    this.skipEmptyLines = Skip.Ignore;
     return this;
   }
 
@@ -1814,20 +1808,6 @@ public class SeparatedString {
     this.skipEmptyLines = Skip.Keep;
     return this;
   }
-
-  private static enum EmptyOrNot {
-
-    Empty, HasContent;
-
-    public boolean isEmpty() {
-      return this.equals(Empty);
-    }
-
-    public boolean isNotEmpty() {
-      return !isEmpty();
-    }
-  }
-
 
   private enum Loopiness {
     Closed, Open, NotLoop;
