@@ -1015,7 +1015,7 @@ public class SeparatedString {
    */
   public SeparatedString addKeyValue(String key, Object value) throws IndexOutOfBoundsException {
     if (key == null) {
-      strings.add(null);
+      strings.add(StringEntry.of(value));
     } else {
       strings.add(StringEntry.of(key, value));
     }
