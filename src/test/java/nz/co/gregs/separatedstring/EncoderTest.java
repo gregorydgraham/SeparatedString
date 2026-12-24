@@ -288,10 +288,10 @@ public class EncoderTest {
     encoder.add("");
     encoder.add("");
     encoder.addAll("   b", "2   ");
-    encoder.addAll("  "," ");
+    encoder.addAll("  ", " ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is("a       1      b 2         c 3"));
-    
+
     // check that trimming happens when requested
     encoder = Builder.start().withBlanksTrimmed().encoder();
     assertThat(encoder.encode(), is(""));
@@ -299,7 +299,7 @@ public class EncoderTest {
     encoder.addAll("   b", "2   ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is("a 1 b 2 c 3"));
-    
+
     // check that trimming doesn't remove values
     encoder = Builder.start().withBlanksTrimmed().encoder();
     assertThat(encoder.encode(), is(""));
@@ -307,7 +307,7 @@ public class EncoderTest {
     encoder.add("");
     encoder.add("");
     encoder.addAll("   b", "2   ");
-    encoder.addAll("  "," ");
+    encoder.addAll("  ", " ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is("a 1   b 2   c 3"));
   }
@@ -327,7 +327,7 @@ public class EncoderTest {
     encoder.add("");
     encoder.add("");
     encoder.addAll("b ", " 2");
-    encoder.addAll("  "," ");
+    encoder.addAll("  ", " ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is(
             "a" + System.lineSeparator()
@@ -340,7 +340,7 @@ public class EncoderTest {
             + "" + System.lineSeparator()
             + "c" + System.lineSeparator()
             + "3"));
-    
+
     encoder = Builder
             .lineSeparated()
             .withBlanksTrimmed()
@@ -351,7 +351,7 @@ public class EncoderTest {
     encoder.add("");
     encoder.add("");
     encoder.addAll("b ", " 2");
-    encoder.addAll("  "," ");
+    encoder.addAll("  ", " ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is(
             "a" + System.lineSeparator()
@@ -374,12 +374,12 @@ public class EncoderTest {
             .withSkippingBlanks()
             .encoder();
     assertThat(encoder.encode(), is(""));
-    assertThat(encoder.getSeparatedString().getSkippingBlanks(), is(SeparatedString.Skip.Skip));
+    assertThat(encoder.getSeparatedString().getSkippingBlanks(), is(Skip.Ignore));
     encoder.addAll("a ", " 1");
     encoder.add("");
     encoder.add("");
     encoder.addAll("b ", " 2");
-    encoder.addAll("  "," ");
+    encoder.addAll("  ", " ");
     encoder.addAll("c", "3");
     assertThat(encoder.encode(), is(
             "a" + System.lineSeparator()
@@ -389,7 +389,7 @@ public class EncoderTest {
             + "c" + System.lineSeparator()
             + "3"));
   }
-  
+
   /**
    * Check that encode() encodes.
    *
@@ -402,7 +402,7 @@ public class EncoderTest {
             .withPrefix("{")
             .withSuffix("}")
             .withEmptyStringAs("{}")
-//            .setFormatFor(KeyValue.class, (kv)->kv.getKey()+":="+kv.getValue())
+            //            .setFormatFor(KeyValue.class, (kv)->kv.getKey()+":="+kv.getValue())
             .encoder();
 
     encoder.add(KeyValue.of("a", "1"));
@@ -410,8 +410,6 @@ public class EncoderTest {
     encoder.addKeyValue("c", "3");
     assertThat(encoder.encode(), is("{a=:=1, b=:=2, c=:=3}"));
   }
-
-  		
 
   /**
    * Check that all of a list can be added.
@@ -563,7 +561,7 @@ public class EncoderTest {
   }
 
   /**
-   * Check that blank lines can be added to the encoder.
+   * Check that blank lines can be removed by the encoder.
    */
   @Test
   public void testBlankLinesCanBeSkipped() {
@@ -575,8 +573,7 @@ public class EncoderTest {
             .addLine()
             .addLine("1", "2", "3");
     assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
-    
-    
+
     encoder = Builder.start().withEmptyLinesSkipped().encoder();
     encoder
             .addLine("a", "b", "c", "d", "e")
@@ -584,6 +581,29 @@ public class EncoderTest {
             .addLine()
             .addLine("1", "2", "3");
     assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + "1 2 3" + line));
+  }
+
+  /**
+   * Check that blank lines can be added to the encoder.
+   */
+  @Test
+  public void testBlankLinesCanBeKept() {
+    String line = System.getProperty("line.separator");
+    Encoder encoder = Builder.start().encoder();
+    encoder
+            .addLine("a", "b", "c", "d", "e")
+            .addLine("a", "b", "c", "d", "e")
+            .addLine()
+            .addLine("1", "2", "3");
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
+
+    encoder = Builder.start().withEmptyLinesKept().encoder();
+    encoder
+            .addLine("a", "b", "c", "d", "e")
+            .addLine("a", "b", "c", "d", "e")
+            .addLine()
+            .addLine("1", "2", "3");
+    assertThat(encoder.encode(), is("a b c d e" + line + "a b c d e" + line + line + "1 2 3" + line));
   }
 
   /**
