@@ -85,6 +85,43 @@ public class SeparatedStringTest {
   }
 
   /**
+   * Test that the default builder has the correct defaults.
+   *
+   */
+  @Test
+  public void testCopy() {
+    Builder builder = SeparatedString.builder();
+
+    MatcherAssert.assertThat(builder, notNullValue(Builder.class));
+    final var formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mmZ").withZone(ZoneOffset.UTC);
+    final Function<Instant, String> formatterFunction = (input) -> formatter.format(input);
+    builder.setFormatFor(Instant.class, formatterFunction);
+
+    SeparatedString separatedString = SeparatedString.copy(builder.getSeparatedString());
+
+    MatcherAssert.assertThat(separatedString.getEmptyValue(), is(""));
+    MatcherAssert.assertThat(separatedString.getEscapeChar(), is(""));
+    MatcherAssert.assertThat(separatedString.getKeyValueSeparator(), is(""));
+    MatcherAssert.assertThat(separatedString.getLineEnd(), is(""));
+    MatcherAssert.assertThat(separatedString.getLineStart(), is(""));
+    MatcherAssert.assertThat(separatedString.getNullRepresentation(), is("null"));
+    MatcherAssert.assertThat(separatedString.getPrefix(), is(""));
+    MatcherAssert.assertThat(separatedString.getSeparator(), is(" "));
+    MatcherAssert.assertThat(separatedString.getSuffix(), is(""));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is(""));
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is(""));
+    MatcherAssert.assertThat(separatedString.isClosedLoop(), is(false));
+    MatcherAssert.assertThat(separatedString.isEmpty(), is(true));
+    MatcherAssert.assertThat(separatedString.isNotLoop(), is(true));
+    MatcherAssert.assertThat(separatedString.isOpenLoop(), is(false));
+    MatcherAssert.assertThat(separatedString.isRetainingNulls(), is(false));
+    MatcherAssert.assertThat(separatedString.isTrimBlanks(), is(false));
+    MatcherAssert.assertThat(separatedString.isUniqueValuesOnly(), is(false));
+    MatcherAssert.assertThat(separatedString.getFormatterFor(Instant.class), is(formatterFunction));
+    MatcherAssert.assertThat(separatedString.getFormatterFor(Instant.now()), is(formatterFunction));
+  }
+
+  /**
    * Test that an encoder can be made from a builder.
    */
   @Test

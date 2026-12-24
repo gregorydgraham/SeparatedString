@@ -537,6 +537,18 @@ public class SeparatedString {
   }
 
   /**
+   * Return the formatter that will be used to format objects of type T.
+   *
+   * @param <T> the Class of the object to be formatted
+   * @param clazz the object to be formatted
+   * @return the formatter function that will be used to format objects of type T
+   */
+  @SuppressWarnings("unchecked")
+  protected <T> Function<T, String> getFormatterFor(Class<T> clazz) {
+    return (Function<T, String>) formatters.get(clazz);
+  }
+
+  /**
    * Sets the SeparatedString to retain values and report them using the specified value.
    *
    * <p>
