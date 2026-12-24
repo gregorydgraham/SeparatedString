@@ -32,6 +32,7 @@ package nz.co.gregs.separatedstring;
 
 import java.time.Instant;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -316,22 +317,24 @@ public class DecoderTest {
    */
   @Test
   public void testDecodeToMap() {
-    Encoder encoder = Builder.start().withKeyValueSeparator("~").encoder();
-    SeparatedString separatedString = encoder.getSeparatedString();
+    var encoder = Builder.start().withKeyValueSeparator("~").encoder();
+    var separatedString = encoder.getSeparatedString();
     assertThat(separatedString.getKeyValueSeparator(), is("~"));
-    Map<String, Object> map = new HashMap<>();
+    var map = new HashMap<String, Object>();
     map.put("a", 1);
     map.put("b", 2.3);
     map.put("c", Instant.EPOCH);
     map.put("d", ":>");
+    map.put("e", "");
     encoder.addAllObjectMap(map);
-    assertThat(encoder.encode(), is("a~1 b~2.3 c~1970-01-01T00:00:00Z d~:>"));
+    final String encode = encoder.encode();
+    assertThat(encode, is("a~1 b~2.3 c~1970-01-01T00:00:00Z d~:> e~"));
 
     Decoder decoder = encoder.decoder();
     // test the simplest case
     assertThat(decoder.decodeToMap("").isEmpty(), is(true));
 
-    final Map<String, String> decodeToMap = decoder.decodeToMap(encoder.encode());
+    var decodeToMap = decoder.decodeToMap(encode);
 
     assertThat(decodeToMap.size(), is(map.size()));
     for (Map.Entry<String, Object> entry : map.entrySet()) {
@@ -339,6 +342,20 @@ public class DecoderTest {
       assertThat(decodeToMap.containsKey(key), is(true));
       Object value = entry.getValue();
       assertThat(decodeToMap.get(key), is(value.toString()));
+    }
+
+    decoder = Builder.start().withKeyValueSeparator("").decoder();
+    // test the simplest case
+    assertThat(decoder.decodeToMap("").isEmpty(), is(true));
+
+    decodeToMap = decoder.decodeToMap(encode);
+
+    assertThat(decodeToMap.size(), is(map.size()));
+    for (Map.Entry<String, Object> entry : map.entrySet()) {
+      System.out.println("ORIGINAL: "+entry.toString());
+      String key = entry.getKey();
+      Object value = entry.getValue();
+      assertThat(decodeToMap.containsKey(key+"~"+value.toString()), is(true));
     }
 
   }
