@@ -34,8 +34,28 @@ package nz.co.gregs.separatedstring;
  *
  * @author greg
  */
- enum EmptyOrFull {
-  Empty, HasContent, Full, Overfull;
+enum EmptyOrFull {
+  /**
+   * Indicates that the tagged value is empty.
+   */
+  Empty,
+  /**
+   * Indicates that the tagged value has contents but is not "full".
+   */
+  HasContent,
+  /**
+   * Indicates that the value is "full", what "full" means is up to the applications.
+   * <p>
+   * Not used by SeparatedString</p>
+   */
+  Full,
+  /**
+   * Indicates that the value has managed to exceed the full value and moved into "overfull" territory.
+   *
+   * <p>
+   * Not used by SeparatedString</p>
+   */
+  Overfull;
 
   public boolean isEmpty() {
     return this.equals(Empty);
@@ -44,5 +64,5 @@ package nz.co.gregs.separatedstring;
   public boolean isNotEmpty() {
     return !isEmpty();
   }
-  
+
 }
