@@ -34,7 +34,7 @@ package nz.co.gregs.separatedstring;
  * Enum to replace boolean as it's a cursed type and doesn't communicate the meaning of true/false.
  *
  * <p>
- * The basic idea is that an irrelevant element can be tagged as{@link #Skip} and ignored or removed in later
+ * The basic idea is that an irrelevant element can be tagged as{@link #Ignore} and ignored or removed in later
  * processing. This kind of assumes that the default should be {@link #Keep} but there is also {@link #Ask} and
  * {@link #Undecided} available.
  * </p>
@@ -45,7 +45,7 @@ public enum Skip {
   /**
    * a skip action is indicated.
    */
-  Skip,
+  Ignore,
   /**
    * Use to indicate that the value should be kept.
    */
@@ -64,8 +64,8 @@ public enum Skip {
    *
    * @return true if the Skip indicates that a skip should happen
    */
-  public boolean isSkip() {
-    return this.equals(Skip);
+  public boolean isIgnore() {
+    return this.equals(Ignore);
   }
 
   /**
