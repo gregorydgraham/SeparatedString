@@ -596,13 +596,18 @@ public class SeparatedStringTest {
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
     assertThat(separatedString.encode(), is("a=1 b=2"));
 
-    separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString = Builder.start()
+            .withOnlyUniqueValues()
+            .withKeyValueSeparator("=")
+            .withNullsAs("NULL")
+            .getSeparatedString();
     separatedString.add(KeyValue.of("a", "1"));
     separatedString.add(KeyValue.of("b", "2"));
     separatedString.add(KeyValue.of("a", "1"));
     separatedString.add(KeyValue.of("b", "2"));
+    separatedString.addKeyValue(null, "3");
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
-    assertThat(separatedString.encode(), is("a=1 b=2"));
+    assertThat(separatedString.encode(), is("a=1 b=2 3"));
 
   }
 }
