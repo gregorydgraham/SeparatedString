@@ -1828,17 +1828,6 @@ public class SeparatedString {
     }
   }
 
-  public enum Skip {
-    Skip, Keep;
-
-    public boolean isSkip() {
-      return this.equals(Skip);
-    }
-
-    public boolean isKeep() {
-      return this.equals(Keep);
-    }
-  }
 
   private enum Loopiness {
     Closed, Open, NotLoop;
