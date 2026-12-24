@@ -33,8 +33,6 @@ package nz.co.gregs.separatedstring;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.function.Function;
 import org.hamcrest.MatcherAssert;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -267,6 +265,41 @@ public class SeparatedStringTest {
     MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
     MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
     assertThat(separatedString.hasSymetricWrapping(), is(true));
+    
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith("~", "~");
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
+    assertThat(separatedString.hasSymetricWrapping(), is(true));
+    
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith("~", "!~");
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!~"));
+    assertThat(separatedString.hasSymetricWrapping(), is(false));
+    
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith(null, null);
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), nullValue());
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), nullValue());
+    assertThat(separatedString.hasSymetricWrapping(), is(true));
+    
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith("~", null);
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), nullValue());
+    assertThat(separatedString.hasSymetricWrapping(), is(false));
+    
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith(null, "~");
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), nullValue());
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("~"));
+    assertThat(separatedString.hasSymetricWrapping(), is(false));
   }
 
   /**
@@ -509,6 +542,21 @@ public class SeparatedStringTest {
    *
    */
   @Test
+  public void testAddWithNullValues() {
+    SeparatedString separatedString = Builder.start().withNullsAs("NULL").getSeparatedString();
+    separatedString.add((String)null);
+    separatedString.add((KeyValue)null);
+    separatedString.add((Object)null);
+    separatedString.add("1");
+    separatedString.add("2");
+    assertThat(separatedString.encode(), is("NULL NULL NULL 1 2"));
+  }
+  
+  /**
+   * Check that key/value strings can be added individually.
+   *
+   */
+  @Test
   public void testAddStringObject() {
     SeparatedString separatedString = Builder
             .start()
@@ -532,6 +580,29 @@ public class SeparatedStringTest {
     separatedString.add("c", 3);
     assertThat(separatedString.isUniqueValuesOnly(), is(true));
     assertThat(separatedString.encode(), is("a=1 b=2 c=3"));
+
+  }
+
+
+  /**
+   * Check that key/value strings can be added as KeyValues.
+   *
+   */
+  @Test
+  public void testAddKeyValue() {
+    SeparatedString separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add(KeyValue.of("a", "1"));
+    separatedString.add(KeyValue.of("b", "2"));
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
+
+    separatedString = Builder.start().withOnlyUniqueValues().withKeyValueSeparator("=").getSeparatedString();
+    separatedString.add(KeyValue.of("a", "1"));
+    separatedString.add(KeyValue.of("b", "2"));
+    separatedString.add(KeyValue.of("a", "1"));
+    separatedString.add(KeyValue.of("b", "2"));
+    assertThat(separatedString.isUniqueValuesOnly(), is(true));
+    assertThat(separatedString.encode(), is("a=1 b=2"));
 
   }
 }
