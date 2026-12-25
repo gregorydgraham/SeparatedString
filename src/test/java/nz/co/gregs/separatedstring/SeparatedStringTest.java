@@ -357,11 +357,20 @@ public class SeparatedStringTest {
   @Test
   public void testHasAsymetricWrapping() {
     Builder builder = SeparatedString.builder();
-    builder.withEachTermWrappedWith("~", "!");
+    final String tilde = "~";
+    final String bang = "!";
+    builder.withEachTermWrappedWith(tilde, bang);
     SeparatedString separatedString = builder.getSeparatedString();
-    MatcherAssert.assertThat(separatedString.getWrapBefore(), is("~"));
-    MatcherAssert.assertThat(separatedString.getWrapAfter(), is("!"));
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is(tilde));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is(bang));
     assertThat(separatedString.hasAsymetricWrapping(), is(true));
+
+    builder = SeparatedString.builder();
+    builder.withEachTermWrappedWith(tilde, tilde);
+    separatedString = builder.getSeparatedString();
+    MatcherAssert.assertThat(separatedString.getWrapBefore(), is(tilde));
+    MatcherAssert.assertThat(separatedString.getWrapAfter(), is(tilde));
+    assertThat(separatedString.hasAsymetricWrapping(), is(false));
   }
 
   /**

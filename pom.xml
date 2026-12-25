@@ -210,22 +210,16 @@
                                 <!-- implementation is needed only for Maven 2 -->
                                 <rule implementation="org.jacoco.maven.RuleConfiguration">
                                     <element>METHOD</element>
-                                    <excludes>
-                                        <exclude>*SeparatedStringBuilder*</exclude>
-                                    </excludes>
                                     <limits><!-- implementation is needed only for Maven 2 -->
                                         <limit implementation="org.jacoco.report.check.Limit">
                                             <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.50</minimum>
+                                            <minimum>0.90</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
                                 <rule implementation="org.jacoco.maven.RuleConfiguration">
                                     <element>CLASS</element>
-                                    <excludes>
-                                        <exclude>*SeparatedStringBuilder*</exclude>
-                                    </excludes>
                                     <limits>
                                         <limit>
                                             <counter>LINE</counter>
@@ -237,9 +231,6 @@
                                 <!-- implementation is needed only for Maven 2 -->
                                 <rule implementation="org.jacoco.maven.RuleConfiguration">
                                     <element>PACKAGE</element>
-                                    <excludes>
-                                        <exclude>*SeparatedStringBuilder*</exclude>
-                                    </excludes>
                                     <limits><!-- implementation is needed only for Maven 2 -->
                                         <limit implementation="org.jacoco.report.check.Limit">
                                             <counter>INSTRUCTION</counter>
@@ -251,9 +242,6 @@
                                 <!-- implementation is needed only for Maven 2 -->
                                 <rule implementation="org.jacoco.maven.RuleConfiguration">
                                     <element>BUNDLE</element>
-                                    <excludes>
-                                        <exclude>*SeparatedStringBuilder*</exclude>
-                                    </excludes>
                                     <limits><!-- implementation is needed only for Maven 2 -->
                                         <limit implementation="org.jacoco.report.check.Limit">
                                             <counter>INSTRUCTION</counter>
