@@ -352,7 +352,6 @@ public class DecoderTest {
 
     assertThat(decodeToMap.size(), is(map.size()));
     for (Map.Entry<String, Object> entry : map.entrySet()) {
-      System.out.println("ORIGINAL: "+entry.toString());
       String key = entry.getKey();
       Object value = entry.getValue();
       assertThat(decodeToMap.containsKey(key+"~"+value.toString()), is(true));
